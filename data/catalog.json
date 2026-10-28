@@ -1,0 +1,7391 @@
+{
+ "powers": [
+  {
+   "id": "2Spg7W6biFQUWzO8",
+   "name": "Camouflage",
+   "level": null,
+   "automations": [
+    {
+     "name": "Camouflage",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 0
+    }
+   ],
+   "changes": [
+    {
+     "key": "bonus.intuiton",
+     "type": "add",
+     "value": -1,
+     "disabled": false,
+     "transfer": false,
+     "effect": "Illusion - Major"
+    }
+   ],
+   "category": "Modification",
+   "coverage": "numeric"
+  },
+  {
+   "id": "2heyD7VodT7K82N6",
+   "name": "Dimensional Travel",
+   "level": null,
+   "automations": [
+    {
+     "name": "Dimensional Travel",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 0
+    }
+   ],
+   "changes": [],
+   "category": "Control",
+   "coverage": "automation-only"
+  },
+  {
+   "id": "3H2Ffnja128ZtvDo",
+   "name": "Earthquake",
+   "level": null,
+   "automations": [
+    {
+     "name": "Earthquake - Basic",
+     "type": "rollAttack",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "attribute": [
+      "agility"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": false,
+     "rollBonus": 2,
+     "baseDamage": 2,
+     "minRange": 0,
+     "maxRange": 0,
+     "actualDamage": true,
+     "stressCost": 0,
+     "conditionToApply": null,
+     "bypassArmor": false,
+     "postExecution": null
+    },
+    {
+     "name": "Earthquake - Major",
+     "type": "rollAttack",
+     "showAsSelection": false,
+     "extraConfiguration": "",
+     "attribute": [
+      "agility"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": false,
+     "rollBonus": 2,
+     "baseDamage": 3,
+     "minRange": 0,
+     "maxRange": 0,
+     "actualDamage": true,
+     "stressCost": 0,
+     "conditionToApply": null,
+     "bypassArmor": false,
+     "postExecution": null
+    },
+    {
+     "name": "Earthquake - Massive",
+     "type": "rollAttack",
+     "showAsSelection": false,
+     "extraConfiguration": "",
+     "attribute": [
+      "agility"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": false,
+     "rollBonus": 2,
+     "baseDamage": 4,
+     "minRange": 0,
+     "maxRange": 0,
+     "actualDamage": true,
+     "stressCost": 0,
+     "conditionToApply": null,
+     "bypassArmor": false,
+     "postExecution": null
+    },
+    {
+     "name": "Earthquake - Monstrous",
+     "type": "rollAttack",
+     "showAsSelection": false,
+     "extraConfiguration": "",
+     "attribute": [
+      "agility"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": false,
+     "rollBonus": 2,
+     "baseDamage": 5,
+     "minRange": 0,
+     "maxRange": 0,
+     "actualDamage": true,
+     "stressCost": 0,
+     "conditionToApply": null,
+     "bypassArmor": false,
+     "postExecution": null
+    }
+   ],
+   "changes": [],
+   "category": "Control",
+   "coverage": "numeric"
+  },
+  {
+   "id": "3Slhcn3o0CPD2FvO",
+   "name": "Electricity Control",
+   "level": null,
+   "automations": [
+    {
+     "name": "Electricity Control - Basic",
+     "type": "rollAttack",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "attribute": [
+      "agility"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": false,
+     "rollBonus": 0,
+     "baseDamage": 3,
+     "minRange": 0,
+     "maxRange": 1,
+     "actualDamage": true,
+     "stressCost": 0,
+     "conditionToApply": null,
+     "bypassArmor": false,
+     "postExecution": null
+    },
+    {
+     "name": "Electricity Control - Major",
+     "type": "rollAttack",
+     "showAsSelection": false,
+     "extraConfiguration": "",
+     "attribute": [
+      "agility"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": false,
+     "rollBonus": 0,
+     "baseDamage": 4,
+     "minRange": 0,
+     "maxRange": 2,
+     "actualDamage": true,
+     "stressCost": 0,
+     "conditionToApply": null,
+     "bypassArmor": false,
+     "postExecution": null
+    },
+    {
+     "name": "Electricity Control - Massive",
+     "type": "rollAttack",
+     "showAsSelection": false,
+     "extraConfiguration": "",
+     "attribute": [
+      "agility"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": false,
+     "rollBonus": 0,
+     "baseDamage": 5,
+     "minRange": 0,
+     "maxRange": 3,
+     "actualDamage": true,
+     "stressCost": 0,
+     "conditionToApply": null,
+     "bypassArmor": false,
+     "postExecution": null
+    },
+    {
+     "name": "Electricity Control - Monstrous",
+     "type": "rollAttack",
+     "showAsSelection": false,
+     "extraConfiguration": "",
+     "attribute": [
+      "agility"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": false,
+     "rollBonus": 0,
+     "baseDamage": 6,
+     "minRange": 0,
+     "maxRange": 4,
+     "actualDamage": true,
+     "stressCost": 0,
+     "conditionToApply": null,
+     "bypassArmor": false,
+     "postExecution": null
+    },
+    {
+     "name": "Stun - Basic",
+     "type": "rollAttack",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "attribute": [
+      "agility"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": false,
+     "rollBonus": 0,
+     "stressCost": 0,
+     "baseDamage": 3,
+     "minRange": 0,
+     "maxRange": 1,
+     "actualDamage": false,
+     "conditionToApply": "Compendium.invincible-core.effects.ActiveEffect.RtIA1Oxc1RulGpKx",
+     "bypassArmor": false,
+     "postExecution": null
+    },
+    {
+     "name": "Electricity Control",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 0
+    },
+    {
+     "name": "Stun - Major",
+     "type": "rollAttack",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "attribute": [
+      "agility"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": false,
+     "rollBonus": 0,
+     "stressCost": 0,
+     "baseDamage": 4,
+     "minRange": 0,
+     "maxRange": 1,
+     "actualDamage": false,
+     "conditionToApply": "Compendium.invincible-core.effects.ActiveEffect.RtIA1Oxc1RulGpKx",
+     "bypassArmor": false,
+     "postExecution": null
+    },
+    {
+     "name": "Stun - Massive",
+     "type": "rollAttack",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "attribute": [
+      "agility"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": false,
+     "rollBonus": 0,
+     "stressCost": 0,
+     "baseDamage": 5,
+     "minRange": 0,
+     "maxRange": 1,
+     "actualDamage": false,
+     "conditionToApply": "Compendium.invincible-core.effects.ActiveEffect.RtIA1Oxc1RulGpKx",
+     "bypassArmor": false,
+     "postExecution": null
+    },
+    {
+     "name": "Stun - Monstrous",
+     "type": "rollAttack",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "attribute": [
+      "agility"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": false,
+     "rollBonus": 0,
+     "stressCost": 0,
+     "baseDamage": 6,
+     "minRange": 0,
+     "maxRange": 1,
+     "actualDamage": false,
+     "conditionToApply": "Compendium.invincible-core.effects.ActiveEffect.RtIA1Oxc1RulGpKx",
+     "bypassArmor": false,
+     "postExecution": null
+    }
+   ],
+   "changes": [],
+   "category": "Control",
+   "coverage": "numeric"
+  },
+  {
+   "id": "44r3cDwO6LvcPT8J",
+   "name": "Extra Limb(s)",
+   "level": "major",
+   "automations": [
+    {
+     "name": "Grapple",
+     "type": "toggleActiveEffect",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 0,
+     "activeEffectUuid": null
+    }
+   ],
+   "changes": [
+    {
+     "key": "bonus.grapple",
+     "type": "add",
+     "value": 3,
+     "disabled": false,
+     "transfer": true,
+     "effect": "Major Extra Limb(s)"
+    }
+   ],
+   "category": "Modification",
+   "coverage": "numeric"
+  },
+  {
+   "id": "60xT0tfR9306RCtA",
+   "name": "Swinging",
+   "level": null,
+   "automations": [
+    {
+     "name": "Swinging - 2 zones",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 0
+    },
+    {
+     "name": "Swinging - 4 zones",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 1
+    },
+    {
+     "name": "Pull",
+     "type": "rollAttack",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "attribute": [
+      "agility"
+     ],
+     "requireAttribute": true,
+     "rollBonus": 0,
+     "stressCost": 0,
+     "baseDamage": 0,
+     "minRange": 0,
+     "maxRange": 1,
+     "actualDamage": false,
+     "conditionToApply": null,
+     "bypassArmor": false,
+     "postExecution": null
+    }
+   ],
+   "changes": [],
+   "category": "Movement",
+   "coverage": "numeric"
+  },
+  {
+   "id": "61lHKyolsI3hofjP",
+   "name": "Size Alteration",
+   "level": "massive",
+   "automations": [
+    {
+     "name": "Size Alteration",
+     "type": "toggleActiveEffect",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 0,
+     "activeEffectUuid": null
+    }
+   ],
+   "changes": [
+    {
+     "key": "system.attributes.agility.value",
+     "type": "add",
+     "value": -4,
+     "disabled": true,
+     "transfer": true,
+     "effect": "Grow"
+    },
+    {
+     "key": "system.attributes.strength.value",
+     "type": "add",
+     "value": 4,
+     "disabled": true,
+     "transfer": true,
+     "effect": "Grow"
+    },
+    {
+     "key": "system.attributes.agility.value",
+     "type": "add",
+     "value": 4,
+     "disabled": true,
+     "transfer": true,
+     "effect": "Shrink"
+    },
+    {
+     "key": "system.attributes.strength.value",
+     "type": "add",
+     "value": -4,
+     "disabled": true,
+     "transfer": true,
+     "effect": "Shrink"
+    }
+   ],
+   "category": "Modification",
+   "coverage": "numeric"
+  },
+  {
+   "id": "6IWySeMnq5uwhZ3u",
+   "name": "Swimming",
+   "level": null,
+   "automations": [
+    {
+     "name": "Swimming - 2 zones",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 0
+    },
+    {
+     "name": "Swimming - 4 zones",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 1
+    }
+   ],
+   "changes": [],
+   "category": "Movement",
+   "coverage": "automation-only"
+  },
+  {
+   "id": "73LEhD2LoySLQc7n",
+   "name": "Sorcery",
+   "level": null,
+   "automations": [
+    {
+     "name": "Copy Power",
+     "type": "rollAttribute",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "attribute": [
+      "presence"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": true,
+     "rollBonus": 0,
+     "stressCost": 0
+    },
+    {
+     "name": "Use copied power",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 1
+    }
+   ],
+   "changes": [],
+   "category": "Control",
+   "coverage": "automation-only"
+  },
+  {
+   "id": "8A5ztbl8GBnnEfqX",
+   "name": "Light Control",
+   "level": null,
+   "automations": [
+    {
+     "name": "Light Control",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 0
+    },
+    {
+     "name": "Light Control - Attack",
+     "type": "rollAttack",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "attribute": [
+      "agility"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": true,
+     "rollBonus": 0,
+     "stressCost": 0,
+     "baseDamage": 0,
+     "minRange": 0,
+     "maxRange": 1,
+     "actualDamage": false,
+     "conditionToApply": null,
+     "bypassArmor": true,
+     "postExecution": null
+    }
+   ],
+   "changes": [],
+   "category": "Control",
+   "coverage": "numeric"
+  },
+  {
+   "id": "8WQHXAE2vmLC6PzS",
+   "name": "Duplication",
+   "level": null,
+   "automations": [
+    {
+     "name": "Create Copies",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 1
+    },
+    {
+     "name": "Full Action / Additional Attack",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 1
+    }
+   ],
+   "changes": [],
+   "category": "Modification",
+   "coverage": "automation-only"
+  },
+  {
+   "id": "8wJ7WiatmSsAJYsJ",
+   "name": "Burrowing",
+   "level": null,
+   "automations": [
+    {
+     "name": "Burrowing - 2 zones",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 0
+    },
+    {
+     "name": "Burrowing - 4 zones",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 1
+    }
+   ],
+   "changes": [],
+   "category": "Movement",
+   "coverage": "automation-only"
+  },
+  {
+   "id": "ABYOzxnR4rQCSK2F",
+   "name": "Gravity Control",
+   "level": null,
+   "automations": [
+    {
+     "name": "Gravity Control",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 0
+    }
+   ],
+   "changes": [],
+   "category": "Control",
+   "coverage": "automation-only"
+  },
+  {
+   "id": "AUGYjGLfa9X3OpKo",
+   "name": "Signature Item",
+   "level": null,
+   "automations": [
+    {
+     "name": "Signature Item",
+     "type": "toggleActiveEffect",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 0,
+     "activeEffectUuid": null
+    }
+   ],
+   "changes": [
+    {
+     "key": "bonus.[attribute]",
+     "type": "add",
+     "value": 2,
+     "disabled": false,
+     "transfer": true,
+     "effect": "Signature Item"
+    }
+   ],
+   "category": "Modification",
+   "coverage": "numeric"
+  },
+  {
+   "id": "CNI4TTNePUV9suN5",
+   "name": "Precognition",
+   "level": null,
+   "automations": [
+    {
+     "name": "Ask Short Question",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 1
+    },
+    {
+     "name": "Visions of the Future",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 3
+    }
+   ],
+   "changes": [],
+   "category": "Sensory",
+   "coverage": "automation-only"
+  },
+  {
+   "id": "CbjHmJd4ccHuHel8",
+   "name": "Empathy",
+   "level": null,
+   "automations": [
+    {
+     "name": "Empathy (Lying)",
+     "type": "rollAttribute",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "attribute": [
+      "intuition"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": true,
+     "rollBonus": 3,
+     "stressCost": 0
+    },
+    {
+     "name": "Implant emotion",
+     "type": "rollAttribute",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "attribute": [
+      "presence"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": true,
+     "rollBonus": 0
+    }
+   ],
+   "changes": [],
+   "category": "Sensory",
+   "coverage": "automation-only"
+  },
+  {
+   "id": "DOpFJmo1V7Md6Z50",
+   "name": "Nullification",
+   "level": null,
+   "automations": [
+    {
+     "name": "Nullification",
+     "type": "rollAttribute",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "attribute": [
+      "presence"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": true,
+     "rollBonus": 0
+    }
+   ],
+   "changes": [],
+   "category": "Control",
+   "coverage": "automation-only"
+  },
+  {
+   "id": "Dc8n1vdaz6QWYn9r",
+   "name": "Transformation",
+   "level": null,
+   "automations": [
+    {
+     "name": "Transformation - Basic",
+     "type": "rollAttack",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "attribute": [
+      "agility"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": false,
+     "rollBonus": 0,
+     "baseDamage": 3,
+     "minRange": 0,
+     "maxRange": 0,
+     "actualDamage": true,
+     "stressCost": 0,
+     "conditionToApply": null,
+     "bypassArmor": true,
+     "postExecution": null
+    },
+    {
+     "name": "Transformation - Major",
+     "type": "rollAttack",
+     "showAsSelection": false,
+     "extraConfiguration": "",
+     "attribute": [
+      "agility"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": false,
+     "rollBonus": 0,
+     "baseDamage": 4,
+     "minRange": 0,
+     "maxRange": 0,
+     "actualDamage": true,
+     "stressCost": 0,
+     "conditionToApply": null,
+     "bypassArmor": true,
+     "postExecution": null
+    },
+    {
+     "name": "Transformation - Massive",
+     "type": "rollAttack",
+     "showAsSelection": false,
+     "extraConfiguration": "",
+     "attribute": [
+      "agility"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": false,
+     "rollBonus": 0,
+     "baseDamage": 5,
+     "minRange": 0,
+     "maxRange": 0,
+     "actualDamage": true,
+     "stressCost": 0,
+     "conditionToApply": null,
+     "bypassArmor": true,
+     "postExecution": null
+    },
+    {
+     "name": "Transformation - Monstrous",
+     "type": "rollAttack",
+     "showAsSelection": false,
+     "extraConfiguration": "",
+     "attribute": [
+      "agility"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": false,
+     "rollBonus": 0,
+     "baseDamage": 6,
+     "minRange": 0,
+     "maxRange": 0,
+     "actualDamage": true,
+     "stressCost": 0,
+     "conditionToApply": null,
+     "bypassArmor": true,
+     "postExecution": null
+    }
+   ],
+   "changes": [],
+   "category": "Modification",
+   "coverage": "numeric"
+  },
+  {
+   "id": "DlXHPiGaiheggCKi",
+   "name": "Enhanced Senses",
+   "level": null,
+   "automations": [
+    {
+     "name": "Enhanced Senses",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 0
+    },
+    {
+     "name": "Interpret",
+     "type": "rollAttribute",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "attribute": [
+      "intuition"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": true,
+     "rollBonus": 0,
+     "stressCost": 0
+    }
+   ],
+   "changes": [],
+   "category": "Sensory",
+   "coverage": "automation-only"
+  },
+  {
+   "id": "Dr9cRgXiQo9qL1P9",
+   "name": "Postcognition",
+   "level": null,
+   "automations": [
+    {
+     "name": "Postcognition",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 0
+    }
+   ],
+   "changes": [],
+   "category": "Sensory",
+   "coverage": "automation-only"
+  },
+  {
+   "id": "E6B4T5jbhoxFOqRC",
+   "name": "Flight",
+   "level": null,
+   "automations": [
+    {
+     "name": "basic Flight - 2 zones",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 0
+    },
+    {
+     "name": "basic Flight - 4 zones",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 1
+    },
+    {
+     "name": "Major Flight - 4 zones",
+     "type": "usePower",
+     "showAsSelection": false,
+     "extraConfiguration": "",
+     "stressCost": 0
+    },
+    {
+     "name": "Major Flight - 8 zones",
+     "type": "usePower",
+     "showAsSelection": false,
+     "extraConfiguration": "",
+     "stressCost": 1
+    },
+    {
+     "name": "Massive Flight - 08 zones",
+     "type": "usePower",
+     "showAsSelection": false,
+     "extraConfiguration": "",
+     "stressCost": 0
+    },
+    {
+     "name": "Massive Flight - 16 zones",
+     "type": "usePower",
+     "showAsSelection": false,
+     "extraConfiguration": "",
+     "stressCost": 1
+    },
+    {
+     "name": "Monstrous Flight - 16 zones",
+     "type": "usePower",
+     "showAsSelection": false,
+     "extraConfiguration": "",
+     "stressCost": 0
+    },
+    {
+     "name": "Monstrous Flight - 32 zones",
+     "type": "usePower",
+     "showAsSelection": false,
+     "extraConfiguration": "",
+     "stressCost": 1
+    }
+   ],
+   "changes": [],
+   "category": "Movement",
+   "coverage": "automation-only"
+  },
+  {
+   "id": "FXL4hOMMi9jqxZNY",
+   "name": "Size Alteration",
+   "level": "basic",
+   "automations": [
+    {
+     "name": "Size Alteration",
+     "type": "toggleActiveEffect",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 0,
+     "activeEffectUuid": null
+    }
+   ],
+   "changes": [
+    {
+     "key": "system.attributes.agility.value",
+     "type": "add",
+     "value": -2,
+     "disabled": true,
+     "transfer": true,
+     "effect": "Grow"
+    },
+    {
+     "key": "system.attributes.strength.value",
+     "type": "add",
+     "value": 2,
+     "disabled": true,
+     "transfer": true,
+     "effect": "Grow"
+    },
+    {
+     "key": "system.attributes.agility.value",
+     "type": "add",
+     "value": 2,
+     "disabled": true,
+     "transfer": true,
+     "effect": "Shrink"
+    },
+    {
+     "key": "system.attributes.strength.value",
+     "type": "add",
+     "value": -2,
+     "disabled": true,
+     "transfer": true,
+     "effect": "Shrink"
+    }
+   ],
+   "category": "Modification",
+   "coverage": "numeric"
+  },
+  {
+   "id": "FYQeHGl0SSaQKi93",
+   "name": "Adaptation",
+   "level": null,
+   "automations": [
+    {
+     "name": "Adaptation",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 1
+    }
+   ],
+   "changes": [],
+   "category": "Defense",
+   "coverage": "automation-only"
+  },
+  {
+   "id": "FqUqVcp3QpsAHZP4",
+   "name": "Detection",
+   "level": null,
+   "automations": [
+    {
+     "name": "Detection",
+     "type": "rollAttribute",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "attribute": [
+      "intuition"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": true,
+     "rollBonus": 0
+    }
+   ],
+   "changes": [],
+   "category": "Sensory",
+   "coverage": "automation-only"
+  },
+  {
+   "id": "GoJpXp0zqxsIDcIv",
+   "name": "Snare",
+   "level": null,
+   "automations": [
+    {
+     "name": "Snare - Basic",
+     "type": "rollAttack",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "attribute": [
+      "agility"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": false,
+     "rollBonus": 0,
+     "baseDamage": 0,
+     "minRange": 0,
+     "maxRange": 1,
+     "actualDamage": false,
+     "stressCost": 0,
+     "conditionToApply": "Compendium.invincible-core.effects.ActiveEffect.NqrwuTIe7C8erRMO",
+     "bypassArmor": false,
+     "postExecution": null
+    },
+    {
+     "name": "Snare - Major",
+     "type": "rollAttack",
+     "showAsSelection": false,
+     "extraConfiguration": "",
+     "attribute": [
+      "agility"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": false,
+     "rollBonus": 0,
+     "baseDamage": 0,
+     "minRange": 0,
+     "maxRange": 1,
+     "actualDamage": false,
+     "stressCost": 0,
+     "conditionToApply": "Compendium.invincible-core.effects.ActiveEffect.OdA78zscFVqL7ykK",
+     "bypassArmor": false,
+     "postExecution": null
+    },
+    {
+     "name": "Snare - Massive",
+     "type": "rollAttack",
+     "showAsSelection": false,
+     "extraConfiguration": "",
+     "attribute": [
+      "agility"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": false,
+     "rollBonus": 0,
+     "baseDamage": 0,
+     "minRange": 0,
+     "maxRange": 1,
+     "actualDamage": false,
+     "stressCost": 0,
+     "conditionToApply": "Compendium.invincible-core.effects.ActiveEffect.wvyZVsftSI4OfaUz",
+     "bypassArmor": false,
+     "postExecution": null
+    },
+    {
+     "name": "Snare - Monstrous",
+     "type": "rollAttack",
+     "showAsSelection": false,
+     "extraConfiguration": "",
+     "attribute": [
+      "agility"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": false,
+     "rollBonus": 0,
+     "baseDamage": 0,
+     "minRange": 0,
+     "maxRange": 1,
+     "actualDamage": false,
+     "stressCost": 0,
+     "conditionToApply": "Compendium.invincible-core.effects.ActiveEffect.3V90Ko4KZqw2IFfT",
+     "bypassArmor": false,
+     "postExecution": null
+    }
+   ],
+   "changes": [],
+   "category": "Attack",
+   "coverage": "numeric"
+  },
+  {
+   "id": "GsGtsCX0wJalQzQH",
+   "name": "Invisibility",
+   "level": null,
+   "automations": [
+    {
+     "name": "Invisibility",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 0
+    }
+   ],
+   "changes": [],
+   "category": "Sensory",
+   "coverage": "automation-only"
+  },
+  {
+   "id": "H5YGglotSRyN1kHf",
+   "name": "Animal Control",
+   "level": null,
+   "automations": [
+    {
+     "name": "Control Actions",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 0
+    },
+    {
+     "name": "Animal Control",
+     "type": "rollAttribute",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "attribute": [
+      "presence"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": true,
+     "rollBonus": 0,
+     "stressCost": 0
+    }
+   ],
+   "changes": [],
+   "category": "Control",
+   "coverage": "automation-only"
+  },
+  {
+   "id": "HVMKIRWxhMC1UVHG",
+   "name": "Life Support",
+   "level": null,
+   "automations": [
+    {
+     "name": "Life Support",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 1
+    }
+   ],
+   "changes": [],
+   "category": "Modification",
+   "coverage": "automation-only"
+  },
+  {
+   "id": "IF7ZX3NnvvYFQiRr",
+   "name": "Stun",
+   "level": null,
+   "automations": [
+    {
+     "name": "Stun",
+     "type": "rollAttack",
+     "showAsSelection": true,
+     "extraConfiguration": "automation.allowedStunts = [\"DoubleDamage\"];\nreturn automation;",
+     "attribute": [
+      "agility"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": false,
+     "rollBonus": 0,
+     "baseDamage": 3,
+     "minRange": 0,
+     "maxRange": 3,
+     "actualDamage": false,
+     "stressCost": 0,
+     "conditionToApply": "Compendium.invincible-core.effects.ActiveEffect.KXyxuxFidJOgTXgC",
+     "bypassArmor": true,
+     "postExecution": null
+    }
+   ],
+   "changes": [],
+   "category": "Attack",
+   "coverage": "numeric"
+  },
+  {
+   "id": "JF2xW7FG7pZXveBm",
+   "name": "Cold Control",
+   "level": null,
+   "automations": [
+    {
+     "name": "Cold Control - Basic",
+     "type": "rollAttack",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "attribute": [
+      "agility"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": false,
+     "rollBonus": 0,
+     "baseDamage": 2,
+     "minRange": 0,
+     "maxRange": 1,
+     "actualDamage": true,
+     "stressCost": 0,
+     "conditionToApply": null,
+     "bypassArmor": false,
+     "postExecution": null
+    },
+    {
+     "name": "Cold Control - Major",
+     "type": "rollAttack",
+     "showAsSelection": false,
+     "extraConfiguration": "",
+     "attribute": [
+      "agility"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": false,
+     "rollBonus": 0,
+     "baseDamage": 3,
+     "minRange": 0,
+     "maxRange": 2,
+     "actualDamage": true,
+     "stressCost": 0,
+     "conditionToApply": null,
+     "bypassArmor": false,
+     "postExecution": null
+    },
+    {
+     "name": "Cold Control - Massive",
+     "type": "rollAttack",
+     "showAsSelection": false,
+     "extraConfiguration": "",
+     "attribute": [
+      "agility"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": false,
+     "rollBonus": 0,
+     "baseDamage": 4,
+     "minRange": 0,
+     "maxRange": 3,
+     "actualDamage": true,
+     "stressCost": 0,
+     "conditionToApply": null,
+     "bypassArmor": false,
+     "postExecution": null
+    },
+    {
+     "name": "Cold Control - Monstrous",
+     "type": "rollAttack",
+     "showAsSelection": false,
+     "extraConfiguration": "",
+     "attribute": [
+      "agility"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": false,
+     "rollBonus": 0,
+     "baseDamage": 5,
+     "minRange": 0,
+     "maxRange": 4,
+     "actualDamage": true,
+     "stressCost": 0,
+     "conditionToApply": null,
+     "bypassArmor": false,
+     "postExecution": null
+    },
+    {
+     "name": "Immobilize Target",
+     "type": "rollAttack",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "attribute": [
+      "strength"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": false,
+     "rollBonus": 0,
+     "baseDamage": 0,
+     "minRange": 0,
+     "maxRange": 0,
+     "actualDamage": false,
+     "stressCost": 0,
+     "conditionToApply": null,
+     "bypassArmor": false,
+     "postExecution": null
+    },
+    {
+     "name": "Cold Control",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 0
+    }
+   ],
+   "changes": [],
+   "category": "Control",
+   "coverage": "numeric"
+  },
+  {
+   "id": "JJiW15w3OPe7yjys",
+   "name": "Guidance",
+   "level": null,
+   "automations": [
+    {
+     "name": "Guidance",
+     "type": "rollAttribute",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "attribute": [
+      "presence"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": true,
+     "rollBonus": 0
+    }
+   ],
+   "changes": [],
+   "category": "Control",
+   "coverage": "automation-only"
+  },
+  {
+   "id": "JeaiOHbh5MSrPakm",
+   "name": "Teleportation",
+   "level": null,
+   "automations": [
+    {
+     "name": "basic Teleportation - 2 zones",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 0
+    },
+    {
+     "name": "basic Teleportation - 4 zones",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 1
+    },
+    {
+     "name": "Major Teleportation - 4 zones",
+     "type": "usePower",
+     "showAsSelection": false,
+     "extraConfiguration": "",
+     "stressCost": 0
+    },
+    {
+     "name": "Major Teleportation - 8 zones",
+     "type": "usePower",
+     "showAsSelection": false,
+     "extraConfiguration": "",
+     "stressCost": 1
+    },
+    {
+     "name": "Massive Teleportation - 08 zones",
+     "type": "usePower",
+     "showAsSelection": false,
+     "extraConfiguration": "",
+     "stressCost": 0
+    },
+    {
+     "name": "Massive Teleportation - 16 zones",
+     "type": "usePower",
+     "showAsSelection": false,
+     "extraConfiguration": "",
+     "stressCost": 1
+    },
+    {
+     "name": "Monstrous Teleportation - 16 zones",
+     "type": "usePower",
+     "showAsSelection": false,
+     "extraConfiguration": "",
+     "stressCost": 0
+    },
+    {
+     "name": "Monstrous Teleportation - 32 zones",
+     "type": "usePower",
+     "showAsSelection": false,
+     "extraConfiguration": "",
+     "stressCost": 1
+    }
+   ],
+   "changes": [],
+   "category": "Movement",
+   "coverage": "automation-only"
+  },
+  {
+   "id": "Jo7gKMKeJXVRcgqH",
+   "name": "Matter Control",
+   "level": null,
+   "automations": [
+    {
+     "name": "Matter Control - Basic",
+     "type": "rollAttack",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "attribute": [
+      "agility"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": false,
+     "rollBonus": 0,
+     "baseDamage": 3,
+     "minRange": 0,
+     "maxRange": 1,
+     "actualDamage": true,
+     "stressCost": 0,
+     "conditionToApply": null,
+     "bypassArmor": false,
+     "postExecution": null
+    },
+    {
+     "name": "Matter Control - Major",
+     "type": "rollAttack",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "attribute": [
+      "agility"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": false,
+     "rollBonus": 0,
+     "baseDamage": 4,
+     "minRange": 0,
+     "maxRange": 1,
+     "actualDamage": true,
+     "stressCost": 0,
+     "conditionToApply": null,
+     "bypassArmor": false,
+     "postExecution": null
+    },
+    {
+     "name": "Matter Control - Massive",
+     "type": "rollAttack",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "attribute": [
+      "agility"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": false,
+     "rollBonus": 0,
+     "baseDamage": 5,
+     "minRange": 0,
+     "maxRange": 1,
+     "actualDamage": true,
+     "stressCost": 0,
+     "conditionToApply": null,
+     "bypassArmor": false,
+     "postExecution": null
+    },
+    {
+     "name": "Matter Control - Monstrous",
+     "type": "rollAttack",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "attribute": [
+      "agility"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": false,
+     "rollBonus": 0,
+     "baseDamage": 6,
+     "minRange": 0,
+     "maxRange": 1,
+     "actualDamage": true,
+     "stressCost": 0,
+     "conditionToApply": null,
+     "bypassArmor": false,
+     "postExecution": null
+    },
+    {
+     "name": "Matter Control",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 0
+    },
+    {
+     "name": "Area Effect",
+     "type": "modifyUsePower",
+     "extraConfiguration": "",
+     "autoModify": true,
+     "stressCost": 1
+    },
+    {
+     "name": "Wreck Zone",
+     "type": "modifyRollAttack",
+     "extraConfiguration": "",
+     "attribute": [],
+     "actualDamage": -1,
+     "conditionToApply": null,
+     "bypassArmor": -1,
+     "autoModify": true,
+     "rollBonus": 2,
+     "baseDamage": null,
+     "additionalDamage": null,
+     "minRange": null,
+     "maxRange": null,
+     "stressCost": null
+    }
+   ],
+   "changes": [],
+   "category": "Control",
+   "coverage": "numeric"
+  },
+  {
+   "id": "KMuJK0A5A4gE1Pe5",
+   "name": "Regeneration",
+   "level": null,
+   "automations": [
+    {
+     "name": "Regeneration",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 0
+    }
+   ],
+   "changes": [],
+   "category": "Defense",
+   "coverage": "automation-only"
+  },
+  {
+   "id": "KO7XdrommpRV6dU6",
+   "name": "Blast",
+   "level": null,
+   "automations": [
+    {
+     "name": "Blast - Basic",
+     "type": "rollAttack",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "attribute": [
+      "agility"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": false,
+     "rollBonus": 0,
+     "baseDamage": 3,
+     "minRange": 0,
+     "maxRange": 3,
+     "actualDamage": true,
+     "stressCost": 0,
+     "conditionToApply": null,
+     "bypassArmor": false,
+     "postExecution": null
+    },
+    {
+     "name": "Blast - Major",
+     "type": "rollAttack",
+     "showAsSelection": false,
+     "extraConfiguration": "",
+     "attribute": [
+      "agility"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": false,
+     "rollBonus": 0,
+     "baseDamage": 4,
+     "minRange": 0,
+     "maxRange": 4,
+     "actualDamage": true,
+     "stressCost": 0,
+     "conditionToApply": null,
+     "bypassArmor": false,
+     "postExecution": null
+    },
+    {
+     "name": "Blast - Massive",
+     "type": "rollAttack",
+     "showAsSelection": false,
+     "extraConfiguration": "",
+     "attribute": [
+      "agility"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": false,
+     "rollBonus": 0,
+     "baseDamage": 5,
+     "minRange": 0,
+     "maxRange": 5,
+     "actualDamage": true,
+     "stressCost": 0,
+     "conditionToApply": null,
+     "bypassArmor": false,
+     "postExecution": null
+    },
+    {
+     "name": "Blast - Monstrous",
+     "type": "rollAttack",
+     "showAsSelection": false,
+     "extraConfiguration": "",
+     "attribute": [
+      "agility"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": true,
+     "rollBonus": 0,
+     "baseDamage": 6,
+     "minRange": 0,
+     "maxRange": 6,
+     "actualDamage": true,
+     "stressCost": 0,
+     "conditionToApply": null,
+     "bypassArmor": false,
+     "postExecution": null
+    }
+   ],
+   "changes": [],
+   "category": "Attack",
+   "coverage": "numeric"
+  },
+  {
+   "id": "LJUVIOqiF65e7hQi",
+   "name": "Intangibility",
+   "level": null,
+   "automations": [
+    {
+     "name": "Intangibility",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 0
+    },
+    {
+     "name": "Quick Phase",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 1
+    }
+   ],
+   "changes": [],
+   "category": "Modification",
+   "coverage": "automation-only"
+  },
+  {
+   "id": "MLBadT7yUfpBerzT",
+   "name": "Immunity",
+   "level": null,
+   "automations": [
+    {
+     "name": "Immunity",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 0
+    }
+   ],
+   "changes": [],
+   "category": "Defense",
+   "coverage": "automation-only"
+  },
+  {
+   "id": "OPEPVSVz1kPyuVBG",
+   "name": "Emanation",
+   "level": null,
+   "automations": [
+    {
+     "name": "Emanation",
+     "type": "toggleActiveEffect",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 0,
+     "activeEffectUuid": null
+    }
+   ],
+   "changes": [
+    {
+     "key": "system.derived.slugfest.damage",
+     "type": "add",
+     "value": 2,
+     "disabled": true,
+     "transfer": true,
+     "effect": "Emanation"
+    }
+   ],
+   "category": "Attack",
+   "coverage": "numeric"
+  },
+  {
+   "id": "QeM9FgUR0U3iCd5m",
+   "name": "Super-Speed",
+   "level": null,
+   "automations": [
+    {
+     "name": "basic Super-Speed - 2 zones",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 0
+    },
+    {
+     "name": "basic Super-Speed - 4 zones",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 1
+    },
+    {
+     "name": "Major Super-Speed - 4 zones",
+     "type": "usePower",
+     "showAsSelection": false,
+     "extraConfiguration": "",
+     "stressCost": 0
+    },
+    {
+     "name": "Major Super-Speed - 8 zones",
+     "type": "usePower",
+     "showAsSelection": false,
+     "extraConfiguration": "",
+     "stressCost": 1
+    },
+    {
+     "name": "Massive Super-Speed - 08 zones",
+     "type": "usePower",
+     "showAsSelection": false,
+     "extraConfiguration": "",
+     "stressCost": 0
+    },
+    {
+     "name": "Massive Super-Speed - 16 zones",
+     "type": "usePower",
+     "showAsSelection": false,
+     "extraConfiguration": "",
+     "stressCost": 1
+    },
+    {
+     "name": "Monstrous Super-Speed - 16 zones",
+     "type": "usePower",
+     "showAsSelection": false,
+     "extraConfiguration": "",
+     "stressCost": 0
+    },
+    {
+     "name": "Monstrous Super-Speed - 32 zones",
+     "type": "usePower",
+     "showAsSelection": false,
+     "extraConfiguration": "",
+     "stressCost": 1
+    }
+   ],
+   "changes": [],
+   "category": "Movement",
+   "coverage": "automation-only"
+  },
+  {
+   "id": "Qf5qAWAN5MrEclrX",
+   "name": "Weather Control",
+   "level": null,
+   "automations": [
+    {
+     "name": "Weather Control - Basic",
+     "type": "rollAttack",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "attribute": [
+      "agility"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": false,
+     "rollBonus": 0,
+     "baseDamage": 3,
+     "minRange": 0,
+     "maxRange": 1,
+     "actualDamage": true,
+     "stressCost": 0,
+     "conditionToApply": null,
+     "bypassArmor": false,
+     "postExecution": null
+    },
+    {
+     "name": "Weather Control - Major",
+     "type": "rollAttack",
+     "showAsSelection": false,
+     "extraConfiguration": "",
+     "attribute": [
+      "agility"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": false,
+     "rollBonus": 0,
+     "baseDamage": 4,
+     "minRange": 0,
+     "maxRange": 2,
+     "actualDamage": true,
+     "stressCost": 0,
+     "conditionToApply": null,
+     "bypassArmor": false,
+     "postExecution": null
+    },
+    {
+     "name": "Weather Control - Massive",
+     "type": "rollAttack",
+     "showAsSelection": false,
+     "extraConfiguration": "",
+     "attribute": [
+      "agility"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": false,
+     "rollBonus": 0,
+     "baseDamage": 5,
+     "minRange": 0,
+     "maxRange": 3,
+     "actualDamage": true,
+     "stressCost": 0,
+     "conditionToApply": null,
+     "bypassArmor": false,
+     "postExecution": null
+    },
+    {
+     "name": "Weather Control - Monstrous",
+     "type": "rollAttack",
+     "showAsSelection": false,
+     "extraConfiguration": "",
+     "attribute": [
+      "agility"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": false,
+     "rollBonus": 0,
+     "baseDamage": 6,
+     "minRange": 0,
+     "maxRange": 4,
+     "actualDamage": true,
+     "stressCost": 0,
+     "conditionToApply": null,
+     "bypassArmor": false,
+     "postExecution": null
+    },
+    {
+     "name": "Weather Control",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 0
+    }
+   ],
+   "changes": [],
+   "category": "Control",
+   "coverage": "numeric"
+  },
+  {
+   "id": "QnStMasOLvU4TAPU",
+   "name": "Extra Limb(s)",
+   "level": "massive",
+   "automations": [
+    {
+     "name": "Grapple",
+     "type": "toggleActiveEffect",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 0,
+     "activeEffectUuid": null
+    }
+   ],
+   "changes": [
+    {
+     "key": "bonus.grapple",
+     "type": "add",
+     "value": 4,
+     "disabled": false,
+     "transfer": true,
+     "effect": "Massive Extra Limb(s)"
+    }
+   ],
+   "category": "Modification",
+   "coverage": "numeric"
+  },
+  {
+   "id": "RTHyF1oZUFkFWV2H",
+   "name": "Extra Limb(s)",
+   "level": "monstrous",
+   "automations": [
+    {
+     "name": "Grapple",
+     "type": "toggleActiveEffect",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 0,
+     "activeEffectUuid": null
+    }
+   ],
+   "changes": [
+    {
+     "key": "bonus.grapple",
+     "type": "add",
+     "value": 5,
+     "disabled": false,
+     "transfer": true,
+     "effect": "Monstrous Extra Limb(s)"
+    }
+   ],
+   "category": "Modification",
+   "coverage": "numeric"
+  },
+  {
+   "id": "RlRZTQESppXonPiN",
+   "name": "Strike",
+   "level": "massive",
+   "automations": [
+    {
+     "name": "Strike - Normal",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 0
+    },
+    {
+     "name": "Strike - Reduce Armor",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 1
+    }
+   ],
+   "changes": [
+    {
+     "key": "system.derived.slugfest.damage",
+     "type": "add",
+     "value": 3,
+     "disabled": false,
+     "transfer": true,
+     "effect": "Strike"
+    }
+   ],
+   "category": "Attack",
+   "coverage": "numeric"
+  },
+  {
+   "id": "TLjytb116d4Onrqe",
+   "name": "Illusion",
+   "level": null,
+   "automations": [
+    {
+     "name": "Illusion",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 0
+    }
+   ],
+   "changes": [],
+   "category": "Control",
+   "coverage": "automation-only"
+  },
+  {
+   "id": "Tvb8mqx52FupdFkv",
+   "name": "Protection",
+   "level": "massive",
+   "automations": [
+    {
+     "name": "Protection",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 0
+    }
+   ],
+   "changes": [
+    {
+     "key": "bonus.armorProtection",
+     "type": "add",
+     "value": 4,
+     "disabled": false,
+     "transfer": true,
+     "effect": "Massive Protection"
+    }
+   ],
+   "category": "Defense",
+   "coverage": "numeric"
+  },
+  {
+   "id": "UwhPNyu7EzlZypD1",
+   "name": "Strike",
+   "level": "basic",
+   "automations": [
+    {
+     "name": "Strike - Normal",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 0
+    },
+    {
+     "name": "Strike - Reduce Armor",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 1
+    }
+   ],
+   "changes": [
+    {
+     "key": "system.derived.slugfest.damage",
+     "type": "add",
+     "value": 1,
+     "disabled": false,
+     "transfer": true,
+     "effect": "Strike"
+    }
+   ],
+   "category": "Attack",
+   "coverage": "numeric"
+  },
+  {
+   "id": "VXCocvUBiLvhYps1",
+   "name": "Protection",
+   "level": "basic",
+   "automations": [
+    {
+     "name": "Protection",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 0
+    }
+   ],
+   "changes": [
+    {
+     "key": "bonus.armorProtection",
+     "type": "add",
+     "value": 2,
+     "disabled": false,
+     "transfer": true,
+     "effect": "Protection"
+    }
+   ],
+   "category": "Defense",
+   "coverage": "numeric"
+  },
+  {
+   "id": "X0GwhmQvPywdjqqe",
+   "name": "Adhesion",
+   "level": null,
+   "automations": [
+    {
+     "name": "Adhesion",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 0
+    }
+   ],
+   "changes": [],
+   "category": "Modification",
+   "coverage": "automation-only"
+  },
+  {
+   "id": "XH6BNrsuvt6H7BvT",
+   "name": "Leaping",
+   "level": null,
+   "automations": [
+    {
+     "name": "basic Leaping - 2 zones",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 0
+    },
+    {
+     "name": "basic Leaping - 4 zones",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 1
+    },
+    {
+     "name": "major Leaping - 8 zones",
+     "type": "usePower",
+     "showAsSelection": false,
+     "extraConfiguration": "",
+     "stressCost": 1
+    },
+    {
+     "name": "major Leaping - 4 zones",
+     "type": "usePower",
+     "showAsSelection": false,
+     "extraConfiguration": "",
+     "stressCost": 1
+    },
+    {
+     "name": "Massive Leaping - 16 zones",
+     "type": "usePower",
+     "showAsSelection": false,
+     "extraConfiguration": "",
+     "stressCost": 1
+    },
+    {
+     "name": "Massive Leaping - 08 zones",
+     "type": "usePower",
+     "showAsSelection": false,
+     "extraConfiguration": "",
+     "stressCost": 0
+    },
+    {
+     "name": "Monstrous Leaping - 16 zones",
+     "type": "usePower",
+     "showAsSelection": false,
+     "extraConfiguration": "",
+     "stressCost": 0
+    },
+    {
+     "name": "Monstrous Leaping - 32 zones",
+     "type": "usePower",
+     "showAsSelection": false,
+     "extraConfiguration": "",
+     "stressCost": 1
+    },
+    {
+     "name": "Charge bonus",
+     "type": "toggleActiveEffect",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 0,
+     "activeEffectUuid": null
+    }
+   ],
+   "changes": [
+    {
+     "key": "bonus.charge",
+     "type": "add",
+     "value": 2,
+     "disabled": false,
+     "transfer": true,
+     "effect": "Leaping"
+    }
+   ],
+   "category": "Movement",
+   "coverage": "numeric"
+  },
+  {
+   "id": "XmGEBfgYZ9V1u8D7",
+   "name": "Protection",
+   "level": "major",
+   "automations": [
+    {
+     "name": "Protection",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 0
+    }
+   ],
+   "changes": [
+    {
+     "key": "bonus.armorProtection",
+     "type": "add",
+     "value": 3,
+     "disabled": false,
+     "transfer": true,
+     "effect": "Major Protection"
+    }
+   ],
+   "category": "Defense",
+   "coverage": "numeric"
+  },
+  {
+   "id": "YWDxeNFbpvQG8mIZ",
+   "name": "Fire Control",
+   "level": null,
+   "automations": [
+    {
+     "name": "Fire Control - Basic",
+     "type": "rollAttack",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "attribute": [
+      "agility"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": false,
+     "rollBonus": 0,
+     "baseDamage": 3,
+     "minRange": 0,
+     "maxRange": 1,
+     "actualDamage": true,
+     "stressCost": 0,
+     "conditionToApply": null,
+     "bypassArmor": false,
+     "postExecution": null
+    },
+    {
+     "name": "Fire Control - Major",
+     "type": "rollAttack",
+     "showAsSelection": false,
+     "extraConfiguration": "",
+     "attribute": [
+      "agility"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": false,
+     "rollBonus": 0,
+     "baseDamage": 4,
+     "minRange": 0,
+     "maxRange": 2,
+     "actualDamage": true,
+     "stressCost": 0,
+     "conditionToApply": null,
+     "bypassArmor": false,
+     "postExecution": null
+    },
+    {
+     "name": "Fire Control - Massive",
+     "type": "rollAttack",
+     "showAsSelection": false,
+     "extraConfiguration": "",
+     "attribute": [
+      "agility"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": false,
+     "rollBonus": 0,
+     "baseDamage": 5,
+     "minRange": 0,
+     "maxRange": 3,
+     "actualDamage": true,
+     "stressCost": 0,
+     "conditionToApply": null,
+     "bypassArmor": false,
+     "postExecution": null
+    },
+    {
+     "name": "Fire Control - Monstrous",
+     "type": "rollAttack",
+     "showAsSelection": false,
+     "extraConfiguration": "",
+     "attribute": [
+      "agility"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": false,
+     "rollBonus": 0,
+     "baseDamage": 6,
+     "minRange": 0,
+     "maxRange": 4,
+     "actualDamage": true,
+     "stressCost": 0,
+     "conditionToApply": null,
+     "bypassArmor": false,
+     "postExecution": null
+    },
+    {
+     "name": "Fire Control",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 0
+    }
+   ],
+   "changes": [],
+   "category": "Control",
+   "coverage": "numeric"
+  },
+  {
+   "id": "ahQ0FneTW1o5lUp7",
+   "name": "Magnetism Control",
+   "level": null,
+   "automations": [
+    {
+     "name": "Magnetism Control - Basic",
+     "type": "rollAttack",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "attribute": [
+      "agility"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": false,
+     "rollBonus": 0,
+     "baseDamage": 3,
+     "minRange": 0,
+     "maxRange": 2,
+     "actualDamage": true,
+     "stressCost": 0,
+     "conditionToApply": null,
+     "bypassArmor": false,
+     "postExecution": null
+    },
+    {
+     "name": "Magnetism Control - Major",
+     "type": "rollAttack",
+     "showAsSelection": false,
+     "extraConfiguration": "",
+     "attribute": [
+      "agility"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": false,
+     "rollBonus": 0,
+     "baseDamage": 4,
+     "minRange": 0,
+     "maxRange": 3,
+     "actualDamage": true,
+     "stressCost": 0,
+     "conditionToApply": null,
+     "bypassArmor": false,
+     "postExecution": null
+    },
+    {
+     "name": "Magnetism Control - Massive",
+     "type": "rollAttack",
+     "showAsSelection": false,
+     "extraConfiguration": "",
+     "attribute": [
+      "agility"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": false,
+     "rollBonus": 0,
+     "baseDamage": 5,
+     "minRange": 0,
+     "maxRange": 4,
+     "actualDamage": true,
+     "stressCost": 0,
+     "conditionToApply": null,
+     "bypassArmor": false,
+     "postExecution": null
+    },
+    {
+     "name": "Magnetism Control - Monstrous",
+     "type": "rollAttack",
+     "showAsSelection": false,
+     "extraConfiguration": "",
+     "attribute": [
+      "agility"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": false,
+     "rollBonus": 0,
+     "baseDamage": 6,
+     "minRange": 0,
+     "maxRange": 5,
+     "actualDamage": true,
+     "stressCost": 0,
+     "conditionToApply": null,
+     "bypassArmor": false,
+     "postExecution": null
+    },
+    {
+     "name": "Magnetism Control",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 0
+    }
+   ],
+   "changes": [],
+   "category": "Control",
+   "coverage": "numeric"
+  },
+  {
+   "id": "aqtUYL2iZUnVXYqO",
+   "name": "Barrier",
+   "level": null,
+   "automations": [
+    {
+     "name": "Barrier",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 0
+    }
+   ],
+   "changes": [],
+   "category": "Defense",
+   "coverage": "automation-only"
+  },
+  {
+   "id": "bHlYKTKJJd21E2Q6",
+   "name": "Technology Control",
+   "level": null,
+   "automations": [
+    {
+     "name": "Technology Control",
+     "type": "rollAttribute",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "attribute": [
+      "reason"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": true,
+     "rollBonus": 0
+    },
+    {
+     "name": "Technology Control",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 0
+    }
+   ],
+   "changes": [],
+   "category": "Control",
+   "coverage": "automation-only"
+  },
+  {
+   "id": "cGUBqse0GstEta1A",
+   "name": "Immortality",
+   "level": null,
+   "automations": [],
+   "changes": [],
+   "category": "Defense",
+   "coverage": "prose"
+  },
+  {
+   "id": "cWmxvhA5hjjzdqrv",
+   "name": "Shapeshifting",
+   "level": null,
+   "automations": [
+    {
+     "name": "Shapeshifting",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 0
+    }
+   ],
+   "changes": [],
+   "category": "Modification",
+   "coverage": "automation-only"
+  },
+  {
+   "id": "eGeyJuXpVMk1VzmU",
+   "name": "Defiance",
+   "level": null,
+   "automations": [
+    {
+     "name": "Defiance",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 0
+    }
+   ],
+   "changes": [],
+   "category": "Defense",
+   "coverage": "automation-only"
+  },
+  {
+   "id": "ecK9nVwqcee8cd0A",
+   "name": "Telepathy",
+   "level": null,
+   "automations": [
+    {
+     "name": "Read Surface Thoughts",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 0
+    },
+    {
+     "name": "Read Deeper Thoughts",
+     "type": "rollAttribute",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "attribute": [
+      "intuition"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": true,
+     "rollBonus": 0,
+     "stressCost": 0
+    }
+   ],
+   "changes": [],
+   "category": "Sensory",
+   "coverage": "automation-only"
+  },
+  {
+   "id": "eyFmbYZUs5SprJGi",
+   "name": "Action Plan",
+   "level": null,
+   "automations": [
+    {
+     "name": "Action Plan",
+     "type": "rollAttribute",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "attribute": [
+      "reason"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": true,
+     "rollBonus": 0
+    }
+   ],
+   "changes": [],
+   "category": "Control",
+   "coverage": "automation-only"
+  },
+  {
+   "id": "ezqjX8aLiaRIut20",
+   "name": "Affliction",
+   "level": null,
+   "automations": [
+    {
+     "name": "Affliction",
+     "type": "rollAttack",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "attribute": [
+      "agility"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": false,
+     "rollBonus": 0,
+     "baseDamage": 3,
+     "minRange": 0,
+     "maxRange": 1,
+     "actualDamage": false,
+     "stressCost": 0,
+     "conditionToApply": "Compendium.invincible-core.effects.ActiveEffect.utsMr74aw9gUdoLA",
+     "bypassArmor": false,
+     "postExecution": null
+    }
+   ],
+   "changes": [],
+   "category": "Attack",
+   "coverage": "numeric"
+  },
+  {
+   "id": "fudpV0iK0D15TpvN",
+   "name": "Summoning",
+   "level": null,
+   "automations": [
+    {
+     "name": "Summoning",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 0
+    }
+   ],
+   "changes": [],
+   "category": "Control",
+   "coverage": "automation-only"
+  },
+  {
+   "id": "gzuvW8mvAyCwMXM8",
+   "name": "Strike",
+   "level": "monstrous",
+   "automations": [
+    {
+     "name": "Strike - Normal",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 0
+    },
+    {
+     "name": "Strike - Reduce Armor",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 1
+    }
+   ],
+   "changes": [
+    {
+     "key": "system.derived.slugfest.damage",
+     "type": "add",
+     "value": 4,
+     "disabled": false,
+     "transfer": true,
+     "effect": "Strike"
+    }
+   ],
+   "category": "Attack",
+   "coverage": "numeric"
+  },
+  {
+   "id": "hjbEBwnARHWO6Gqj",
+   "name": "Sound Control",
+   "level": null,
+   "automations": [
+    {
+     "name": "imitate a Sound",
+     "type": "rollAttribute",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "attribute": [
+      "presence"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": true,
+     "rollBonus": 0,
+     "stressCost": 0
+    },
+    {
+     "name": "Sonic Burst",
+     "type": "rollAttack",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "attribute": [
+      "agility"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": false,
+     "rollBonus": 0,
+     "baseDamage": 0,
+     "minRange": 0,
+     "maxRange": 1,
+     "actualDamage": false,
+     "stressCost": 0,
+     "conditionToApply": null,
+     "bypassArmor": true,
+     "postExecution": null
+    },
+    {
+     "name": "Sound Control",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 0
+    }
+   ],
+   "changes": [],
+   "category": "Control",
+   "coverage": "numeric"
+  },
+  {
+   "id": "kpXSRG0naC7AKHpL",
+   "name": "Mind Control",
+   "level": null,
+   "automations": [
+    {
+     "name": "Mind Control",
+     "type": "rollAttribute",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "attribute": [
+      "presence"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": true,
+     "rollBonus": 0
+    }
+   ],
+   "changes": [],
+   "category": "Control",
+   "coverage": "automation-only"
+  },
+  {
+   "id": "m60iaQA8isZydx20",
+   "name": "Elongation",
+   "level": null,
+   "automations": [
+    {
+     "name": "Elongation",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 0
+    }
+   ],
+   "changes": [],
+   "category": "Modification",
+   "coverage": "automation-only"
+  },
+  {
+   "id": "ovYUQ3HHFgHSKodd",
+   "name": "Telekinesis",
+   "level": null,
+   "automations": [
+    {
+     "name": "Telekinesis - Basic",
+     "type": "rollAttack",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "attribute": [
+      "agility"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": false,
+     "rollBonus": 0,
+     "baseDamage": 3,
+     "minRange": 0,
+     "maxRange": 2,
+     "actualDamage": true,
+     "stressCost": 0,
+     "conditionToApply": null,
+     "bypassArmor": false,
+     "postExecution": null
+    },
+    {
+     "name": "Telekinesis - Major",
+     "type": "rollAttack",
+     "showAsSelection": false,
+     "extraConfiguration": "",
+     "attribute": [
+      "agility"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": false,
+     "rollBonus": 0,
+     "baseDamage": 4,
+     "minRange": 0,
+     "maxRange": 3,
+     "actualDamage": true,
+     "stressCost": 0,
+     "conditionToApply": null,
+     "bypassArmor": false,
+     "postExecution": null
+    },
+    {
+     "name": "Telekinesis - Massive",
+     "type": "rollAttack",
+     "showAsSelection": false,
+     "extraConfiguration": "",
+     "attribute": [
+      "agility"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": false,
+     "rollBonus": 0,
+     "baseDamage": 5,
+     "minRange": 0,
+     "maxRange": 4,
+     "actualDamage": true,
+     "stressCost": 0,
+     "conditionToApply": null,
+     "bypassArmor": false,
+     "postExecution": null
+    },
+    {
+     "name": "Telekinesis - Monstrous",
+     "type": "rollAttack",
+     "showAsSelection": false,
+     "extraConfiguration": "",
+     "attribute": [
+      "agility"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": false,
+     "rollBonus": 0,
+     "baseDamage": 5,
+     "minRange": 0,
+     "maxRange": 6,
+     "actualDamage": true,
+     "stressCost": 0,
+     "conditionToApply": null,
+     "bypassArmor": false,
+     "postExecution": null
+    },
+    {
+     "name": "Throw Target",
+     "type": "rollAttribute",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "attribute": [
+      "agility"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": true,
+     "rollBonus": 0,
+     "stressCost": 0
+    },
+    {
+     "name": "Telekinesis",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 0
+    }
+   ],
+   "changes": [],
+   "category": "Control",
+   "coverage": "numeric"
+  },
+  {
+   "id": "pd7UYFlsPNjrjiZL",
+   "name": "Strike",
+   "level": "major",
+   "automations": [
+    {
+     "name": "Strike - Normal",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 0
+    },
+    {
+     "name": "Strike - Reduce Armor",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 1
+    }
+   ],
+   "changes": [
+    {
+     "key": "system.derived.slugfest.damage",
+     "type": "add",
+     "value": 2,
+     "disabled": false,
+     "transfer": true,
+     "effect": "Strike"
+    }
+   ],
+   "category": "Attack",
+   "coverage": "numeric"
+  },
+  {
+   "id": "qD0ud7LGyo1MmxhP",
+   "name": "Healing",
+   "level": null,
+   "automations": [
+    {
+     "name": "Healing",
+     "type": "rollAttribute",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "attribute": [
+      "presence"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": true,
+     "rollBonus": 0
+    }
+   ],
+   "changes": [],
+   "category": "Modification",
+   "coverage": "automation-only"
+  },
+  {
+   "id": "qkaSGqjp7NcruRQS",
+   "name": "Quickness",
+   "level": null,
+   "automations": [
+    {
+     "name": "Quickness",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 1
+    }
+   ],
+   "changes": [],
+   "category": "Modification",
+   "coverage": "automation-only"
+  },
+  {
+   "id": "rIrQONrfOXR63aiU",
+   "name": "Darkness Control",
+   "level": null,
+   "automations": [
+    {
+     "name": "Darkness Control",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 0
+    }
+   ],
+   "changes": [],
+   "category": "Control",
+   "coverage": "automation-only"
+  },
+  {
+   "id": "rMxkdoGXnp19U9NE",
+   "name": "Clairvoyance",
+   "level": null,
+   "automations": [
+    {
+     "name": "Clairvoyance",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 0
+    },
+    {
+     "name": "Examine area",
+     "type": "rollAttribute",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "attribute": [
+      "intuition"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": true,
+     "rollBonus": 0,
+     "stressCost": 0
+    }
+   ],
+   "changes": [],
+   "category": "Sensory",
+   "coverage": "automation-only"
+  },
+  {
+   "id": "rukuKLgTGn8i8SAH",
+   "name": "Size Alteration",
+   "level": "monstrous",
+   "automations": [
+    {
+     "name": "Size Alteration",
+     "type": "toggleActiveEffect",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 0,
+     "activeEffectUuid": null
+    }
+   ],
+   "changes": [
+    {
+     "key": "system.attributes.agility.value",
+     "type": "add",
+     "value": -5,
+     "disabled": true,
+     "transfer": true,
+     "effect": "Grow"
+    },
+    {
+     "key": "system.attributes.strength.value",
+     "type": "add",
+     "value": 5,
+     "disabled": true,
+     "transfer": true,
+     "effect": "Grow"
+    },
+    {
+     "key": "system.attributes.agility.value",
+     "type": "add",
+     "value": 5,
+     "disabled": true,
+     "transfer": true,
+     "effect": "Shrink"
+    },
+    {
+     "key": "system.attributes.strength.value",
+     "type": "add",
+     "value": -5,
+     "disabled": true,
+     "transfer": true,
+     "effect": "Shrink"
+    }
+   ],
+   "category": "Modification",
+   "coverage": "numeric"
+  },
+  {
+   "id": "tF0eq958xH6mpQm9",
+   "name": "Water Control",
+   "level": null,
+   "automations": [
+    {
+     "name": "Water Control - Basic",
+     "type": "rollAttack",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "attribute": [
+      "agility"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": false,
+     "rollBonus": 0,
+     "baseDamage": 1,
+     "minRange": 0,
+     "maxRange": 1,
+     "actualDamage": true,
+     "stressCost": 0,
+     "conditionToApply": null,
+     "bypassArmor": false,
+     "postExecution": null
+    },
+    {
+     "name": "Water Control - Major",
+     "type": "rollAttack",
+     "showAsSelection": false,
+     "extraConfiguration": "",
+     "attribute": [
+      "agility"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": false,
+     "rollBonus": 0,
+     "baseDamage": 3,
+     "minRange": 0,
+     "maxRange": 2,
+     "actualDamage": true,
+     "stressCost": 0,
+     "conditionToApply": null,
+     "bypassArmor": false,
+     "postExecution": null
+    },
+    {
+     "name": "Water Control - Massive",
+     "type": "rollAttack",
+     "showAsSelection": false,
+     "extraConfiguration": "",
+     "attribute": [
+      "agility"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": false,
+     "rollBonus": 0,
+     "baseDamage": 4,
+     "minRange": 0,
+     "maxRange": 3,
+     "actualDamage": true,
+     "stressCost": 0,
+     "conditionToApply": null,
+     "bypassArmor": false,
+     "postExecution": null
+    },
+    {
+     "name": "Water Control - Monstrous",
+     "type": "rollAttack",
+     "showAsSelection": false,
+     "extraConfiguration": "",
+     "attribute": [
+      "agility"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": false,
+     "rollBonus": 0,
+     "baseDamage": 5,
+     "minRange": 0,
+     "maxRange": 4,
+     "actualDamage": true,
+     "stressCost": 0,
+     "conditionToApply": null,
+     "bypassArmor": false,
+     "postExecution": null
+    },
+    {
+     "name": "Water Control",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 0
+    },
+    {
+     "name": "Area Effect",
+     "type": "modifyUsePower",
+     "extraConfiguration": "",
+     "autoModify": false,
+     "stressCost": 1
+    }
+   ],
+   "changes": [],
+   "category": "Control",
+   "coverage": "numeric"
+  },
+  {
+   "id": "tFQsRZ1fnJUOQtXS",
+   "name": "Mimicry",
+   "level": null,
+   "automations": [
+    {
+     "name": "Mimicry",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 0
+    }
+   ],
+   "changes": [],
+   "category": "Control",
+   "coverage": "automation-only"
+  },
+  {
+   "id": "uWdmvj38Wn7GeIPg",
+   "name": "Distress",
+   "level": null,
+   "automations": [
+    {
+     "name": "Distress - Basic",
+     "type": "rollAttack",
+     "showAsSelection": true,
+     "extraConfiguration": "automation.allowedStunts = [\"DoubleDamage\"];\nautomation.damageResolve = true;\nreturn automation;",
+     "attribute": [
+      "agility"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": false,
+     "rollBonus": 0,
+     "baseDamage": 3,
+     "minRange": 0,
+     "maxRange": 3,
+     "actualDamage": false,
+     "stressCost": 0,
+     "conditionToApply": null,
+     "bypassArmor": true,
+     "postExecution": null
+    },
+    {
+     "name": "Distress - Major",
+     "type": "rollAttack",
+     "showAsSelection": false,
+     "extraConfiguration": "automation.allowedStunts = [\"DoubleDamage\"];\nautomation.damageResolve = true;\nreturn automation;",
+     "attribute": [
+      "agility"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": true,
+     "rollBonus": 0,
+     "baseDamage": 4,
+     "minRange": 0,
+     "maxRange": 4,
+     "actualDamage": false,
+     "stressCost": 0,
+     "conditionToApply": null,
+     "bypassArmor": true,
+     "postExecution": null
+    },
+    {
+     "name": "Distress - Massive",
+     "type": "rollAttack",
+     "showAsSelection": false,
+     "extraConfiguration": "automation.allowedStunts = [\"DoubleDamage\"];\nautomation.damageResolve = true;\nreturn automation;",
+     "attribute": [
+      "agility"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": false,
+     "rollBonus": 0,
+     "baseDamage": 5,
+     "minRange": 0,
+     "maxRange": 5,
+     "actualDamage": false,
+     "stressCost": 0,
+     "conditionToApply": null,
+     "bypassArmor": true,
+     "postExecution": null
+    },
+    {
+     "name": "Distress - Monstrous",
+     "type": "rollAttack",
+     "showAsSelection": false,
+     "extraConfiguration": "automation.allowedStunts = [\"DoubleDamage\"];\nautomation.damageResolve = true;\nreturn automation;",
+     "attribute": [
+      "agility"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": false,
+     "rollBonus": 0,
+     "baseDamage": 6,
+     "minRange": 0,
+     "maxRange": 6,
+     "actualDamage": false,
+     "stressCost": 0,
+     "conditionToApply": null,
+     "bypassArmor": true,
+     "postExecution": null
+    }
+   ],
+   "changes": [],
+   "category": "Attack",
+   "coverage": "numeric"
+  },
+  {
+   "id": "uzsF5Y8BZ4wJEFUW",
+   "name": "Size Alteration",
+   "level": "major",
+   "automations": [
+    {
+     "name": "Size Alteration",
+     "type": "toggleActiveEffect",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 0,
+     "activeEffectUuid": null
+    }
+   ],
+   "changes": [
+    {
+     "key": "system.attributes.agility.value",
+     "type": "add",
+     "value": -3,
+     "disabled": true,
+     "transfer": true,
+     "effect": "Grow"
+    },
+    {
+     "key": "system.attributes.strength.value",
+     "type": "add",
+     "value": 3,
+     "disabled": true,
+     "transfer": true,
+     "effect": "Grow"
+    },
+    {
+     "key": "system.attributes.agility.value",
+     "type": "add",
+     "value": 3,
+     "disabled": true,
+     "transfer": true,
+     "effect": "Shrink"
+    },
+    {
+     "key": "system.attributes.strength.value",
+     "type": "add",
+     "value": -3,
+     "disabled": true,
+     "transfer": true,
+     "effect": "Shrink"
+    }
+   ],
+   "category": "Modification",
+   "coverage": "numeric"
+  },
+  {
+   "id": "xQtVRDBUKM51IiXb",
+   "name": "Extra Limb(s)",
+   "level": "basic",
+   "automations": [
+    {
+     "name": "Grapple",
+     "type": "toggleActiveEffect",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 0,
+     "activeEffectUuid": null
+    }
+   ],
+   "changes": [
+    {
+     "key": "bonus.grapple",
+     "type": "add",
+     "value": 2,
+     "disabled": false,
+     "transfer": true,
+     "effect": "Basic Extra Limb(s)"
+    }
+   ],
+   "category": "Modification",
+   "coverage": "numeric"
+  },
+  {
+   "id": "xcUyCGJqcwiyvHxO",
+   "name": "Danger Sense",
+   "level": null,
+   "automations": [
+    {
+     "name": "Danger Sense",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 0
+    }
+   ],
+   "changes": [],
+   "category": "Sensory",
+   "coverage": "automation-only"
+  },
+  {
+   "id": "yZ4d5FCdPTxjcHdc",
+   "name": "Plant Control",
+   "level": null,
+   "automations": [
+    {
+     "name": "Plant Control - Basic",
+     "type": "rollAttack",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "attribute": [
+      "fighting"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": false,
+     "rollBonus": 0,
+     "baseDamage": 3,
+     "minRange": 0,
+     "maxRange": 0,
+     "actualDamage": true,
+     "stressCost": 0,
+     "conditionToApply": null,
+     "bypassArmor": false,
+     "postExecution": null
+    },
+    {
+     "name": "Plant Control - Major",
+     "type": "rollAttack",
+     "showAsSelection": false,
+     "extraConfiguration": "",
+     "attribute": [
+      "fighting"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": false,
+     "rollBonus": 0,
+     "baseDamage": 4,
+     "minRange": 0,
+     "maxRange": 0,
+     "actualDamage": true,
+     "stressCost": 0,
+     "conditionToApply": null,
+     "bypassArmor": false,
+     "postExecution": null
+    },
+    {
+     "name": "Plant Control - Massive",
+     "type": "rollAttack",
+     "showAsSelection": false,
+     "extraConfiguration": "",
+     "attribute": [
+      "fighting"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": false,
+     "rollBonus": 0,
+     "baseDamage": 5,
+     "minRange": 0,
+     "maxRange": 0,
+     "actualDamage": true,
+     "stressCost": 0,
+     "conditionToApply": null,
+     "bypassArmor": false,
+     "postExecution": null
+    },
+    {
+     "name": "Plant Control - Monstrous",
+     "type": "rollAttack",
+     "showAsSelection": false,
+     "extraConfiguration": "",
+     "attribute": [
+      "fighting"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": false,
+     "rollBonus": 0,
+     "baseDamage": 6,
+     "minRange": 0,
+     "maxRange": 0,
+     "actualDamage": true,
+     "stressCost": 0,
+     "conditionToApply": null,
+     "bypassArmor": false,
+     "postExecution": null
+    },
+    {
+     "name": "Plant Control",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 0
+    }
+   ],
+   "changes": [],
+   "category": "Control",
+   "coverage": "numeric"
+  },
+  {
+   "id": "zbZMASgbOp73XJvt",
+   "name": "Luck Control",
+   "level": null,
+   "automations": [
+    {
+     "name": "Luck Control",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 1
+    }
+   ],
+   "changes": [],
+   "category": "Control",
+   "coverage": "automation-only"
+  },
+  {
+   "id": "zdmYwtXFRbGc3A6z",
+   "name": "Protection",
+   "level": "monstrous",
+   "automations": [
+    {
+     "name": "Protection",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 0
+    }
+   ],
+   "changes": [
+    {
+     "key": "bonus.armorProtection",
+     "type": "add",
+     "value": 5,
+     "disabled": false,
+     "transfer": true,
+     "effect": "Monstrous Protection"
+    }
+   ],
+   "category": "Defense",
+   "coverage": "numeric"
+  }
+ ],
+ "talents": [
+  {
+   "id": "09wInUOq3wbYlVRO",
+   "name": "Warning Call",
+   "level": null,
+   "automations": [],
+   "changes": [],
+   "coverage": "prose"
+  },
+  {
+   "id": "0tTREeIF6oHAeUps",
+   "name": "Stealthy",
+   "level": null,
+   "automations": [],
+   "changes": [],
+   "coverage": "prose"
+  },
+  {
+   "id": "0z7rPnHNdePNBgIB",
+   "name": "Knowledgeable",
+   "level": null,
+   "automations": [
+    {
+     "name": "Knowledgeable",
+     "type": "rollAttribute",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "attribute": [
+      "reason"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": true,
+     "rollBonus": 3
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "1LhqiVYEwqyNLlXV",
+   "name": "Indomitable",
+   "level": null,
+   "automations": [],
+   "changes": [],
+   "coverage": "prose"
+  },
+  {
+   "id": "20ceUMuBrf8qJHdv",
+   "name": "Leader",
+   "level": null,
+   "automations": [
+    {
+     "name": "Leader",
+     "type": "rollAttribute",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "attribute": [
+      "presence"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": true,
+     "rollBonus": 0,
+     "stressCost": 1
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "3KMayirhMvPmp6Pn",
+   "name": "Combat Veteran",
+   "level": null,
+   "automations": [],
+   "changes": [],
+   "coverage": "prose"
+  },
+  {
+   "id": "3yLnQqkDG6m3mfIj",
+   "name": "Loner",
+   "level": null,
+   "automations": [],
+   "changes": [],
+   "coverage": "prose"
+  },
+  {
+   "id": "4d4K7NwrghpFd9rL",
+   "name": "Determined",
+   "level": null,
+   "automations": [],
+   "changes": [
+    {
+     "key": "system.derived.resolve.bonus",
+     "type": "add",
+     "value": 2,
+     "disabled": false,
+     "transfer": true,
+     "effect": "Determined"
+    }
+   ],
+   "coverage": "numeric"
+  },
+  {
+   "id": "8974UEofMJ7GMQDH",
+   "name": "Bigger They Are",
+   "level": null,
+   "automations": [
+    {
+     "name": "Bigger They Are",
+     "type": "toggleActiveEffect",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 0,
+     "activeEffectUuid": null
+    }
+   ],
+   "changes": [
+    {
+     "key": "system.derived.slugfest.bonus",
+     "type": "add",
+     "value": 2,
+     "disabled": true,
+     "transfer": true,
+     "effect": "Bigger They Are"
+    }
+   ],
+   "coverage": "numeric"
+  },
+  {
+   "id": "8D7gsSCdgODuwUHH",
+   "name": "Lucky Break",
+   "level": null,
+   "automations": [],
+   "changes": [],
+   "coverage": "prose"
+  },
+  {
+   "id": "8FwmdxkMfhXscxWq",
+   "name": "Coordinated",
+   "level": null,
+   "automations": [],
+   "changes": [
+    {
+     "key": "system.maxPush.agility",
+     "type": "add",
+     "value": 2,
+     "disabled": false,
+     "transfer": true,
+     "effect": "Coordinated"
+    }
+   ],
+   "coverage": "numeric"
+  },
+  {
+   "id": "AQ33RgPkXPW44T0W",
+   "name": "Rapid Fire",
+   "level": null,
+   "automations": [
+    {
+     "name": "Rapid Fire",
+     "type": "toggleActiveEffect",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 0,
+     "activeEffectUuid": null
+    }
+   ],
+   "changes": [
+    {
+     "key": "bonus.agility",
+     "type": "add",
+     "value": -2,
+     "disabled": true,
+     "transfer": true,
+     "effect": "Rapid Fire"
+    }
+   ],
+   "coverage": "numeric"
+  },
+  {
+   "id": "B3TnOSrUttAwZt2r",
+   "name": "Medic",
+   "level": null,
+   "automations": [
+    {
+     "name": "Medic",
+     "type": "rollAttribute",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "attribute": [
+      "reason"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": true,
+     "rollBonus": 2,
+     "stressCost": 0
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "BC827ZVvIyaB70BW",
+   "name": "Defensive",
+   "level": null,
+   "automations": [],
+   "changes": [],
+   "coverage": "prose"
+  },
+  {
+   "id": "BOZ8bSyG9YPNsXbf",
+   "name": "Commander",
+   "level": null,
+   "automations": [
+    {
+     "name": "Commander",
+     "type": "rollAttribute",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "attribute": [
+      "presence"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": true,
+     "rollBonus": 0
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "BnXU7PtrnBlnnIjd",
+   "name": "Subdue",
+   "level": null,
+   "automations": [],
+   "changes": [
+    {
+     "key": "bonus.grapple",
+     "type": "add",
+     "value": 2,
+     "disabled": false,
+     "transfer": true,
+     "effect": "Subdue"
+    }
+   ],
+   "coverage": "numeric"
+  },
+  {
+   "id": "BtX9Q9R1Rr2oxcUw",
+   "name": "Menacing",
+   "level": null,
+   "automations": [
+    {
+     "name": "Menacing",
+     "type": "rollAttribute",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "attribute": [
+      "strength"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": true,
+     "rollBonus": 2,
+     "stressCost": 0
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "C0yPHqcKAesevWfJ",
+   "name": "Evasive",
+   "level": null,
+   "automations": [],
+   "changes": [
+    {
+     "key": "bonus.dodge",
+     "type": "add",
+     "value": 2,
+     "disabled": false,
+     "transfer": true,
+     "effect": "Evasive"
+    }
+   ],
+   "coverage": "numeric"
+  },
+  {
+   "id": "C5mM0cjZ1IZFl3X3",
+   "name": "Durable",
+   "level": null,
+   "automations": [],
+   "changes": [
+    {
+     "key": "system.derived.health.bonus",
+     "type": "add",
+     "value": 2,
+     "disabled": false,
+     "transfer": true,
+     "effect": "Durable"
+    }
+   ],
+   "coverage": "numeric"
+  },
+  {
+   "id": "ChVG2XVnRvvLvzTA",
+   "name": "Mighty",
+   "level": null,
+   "automations": [],
+   "changes": [
+    {
+     "key": "system.maxPush.strength",
+     "type": "add",
+     "value": 2,
+     "disabled": false,
+     "transfer": true,
+     "effect": "Mighty"
+    }
+   ],
+   "coverage": "numeric"
+  },
+  {
+   "id": "GryeaX7ay7HWjeVV",
+   "name": "Killer",
+   "level": null,
+   "automations": [],
+   "changes": [],
+   "coverage": "prose"
+  },
+  {
+   "id": "H0NMHUqgg5oEbWHx",
+   "name": "Knowledgeable (Social Sciences)",
+   "level": null,
+   "automations": [
+    {
+     "name": "Knowledgeable (Social Sciences)",
+     "type": "rollAttribute",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "attribute": [
+      "reason"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": true,
+     "rollBonus": 3
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "Ic7V4B0fa9BXUieF",
+   "name": "Streetwise",
+   "level": null,
+   "automations": [
+    {
+     "name": "Find information",
+     "type": "rollAttribute",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "attribute": [
+      "presence"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": true,
+     "rollBonus": 2,
+     "stressCost": 0
+    },
+    {
+     "name": "Spot Surprise Attack",
+     "type": "rollAttribute",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "attribute": [
+      "intuition"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": true,
+     "rollBonus": 2,
+     "stressCost": 0
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "IhLfOlUKayXRGqzY",
+   "name": "Knowledgeable (Humanities)",
+   "level": null,
+   "automations": [
+    {
+     "name": "Knowledgeable (Humanities)",
+     "type": "rollAttribute",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "attribute": [
+      "reason"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": true,
+     "rollBonus": 3
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "KwytStqmmLy8ukLw",
+   "name": "Motivator",
+   "level": null,
+   "automations": [
+    {
+     "name": "Motivator",
+     "type": "rollAttribute",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "attribute": [
+      "presence"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": true,
+     "rollBonus": 2
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "LhNNzSbKvOzTp0eJ",
+   "name": "Resilience",
+   "level": null,
+   "automations": [],
+   "changes": [],
+   "coverage": "prose"
+  },
+  {
+   "id": "LmRACnqKTgx6gaM7",
+   "name": "Compelling",
+   "level": null,
+   "automations": [],
+   "changes": [
+    {
+     "key": "system.maxPush.presence",
+     "type": "add",
+     "value": 2,
+     "disabled": false,
+     "transfer": true,
+     "effect": "Compelling"
+    }
+   ],
+   "coverage": "numeric"
+  },
+  {
+   "id": "M59JWcPAGlM4kCH7",
+   "name": "Knowledgeable (Natural Sciences)",
+   "level": null,
+   "automations": [
+    {
+     "name": "Knowledgeable (Natural Sciences)",
+     "type": "rollAttribute",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "attribute": [
+      "reason"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": true,
+     "rollBonus": 3
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "NWZaiSGUPqTJDWem",
+   "name": "Duck & Weave",
+   "level": null,
+   "automations": [],
+   "changes": [],
+   "coverage": "prose"
+  },
+  {
+   "id": "NYT3GS8igycFEaMo",
+   "name": "Supportive",
+   "level": null,
+   "automations": [],
+   "changes": [],
+   "coverage": "prose"
+  },
+  {
+   "id": "OPPiebjgKY2cjgzm",
+   "name": "Investigator",
+   "level": null,
+   "automations": [
+    {
+     "name": "Investigator",
+     "type": "rollAttribute",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "attribute": [
+      "intuition"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": true,
+     "rollBonus": 0
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "QpkGznr0Vqdtz6pe",
+   "name": "Windfall",
+   "level": null,
+   "automations": [
+    {
+     "name": "Windfall",
+     "type": "toggleActiveEffect",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 0,
+     "activeEffectUuid": null
+    }
+   ],
+   "changes": [
+    {
+     "key": "system.resources",
+     "type": "add",
+     "value": 2,
+     "disabled": false,
+     "transfer": true,
+     "effect": "Windfall"
+    }
+   ],
+   "coverage": "numeric"
+  },
+  {
+   "id": "ToeFRuETzXAGNq8b",
+   "name": "Find Weakness",
+   "level": null,
+   "automations": [],
+   "changes": [],
+   "coverage": "prose"
+  },
+  {
+   "id": "Ub7m5DCwBRgidH4o",
+   "name": "Merciless",
+   "level": null,
+   "automations": [],
+   "changes": [],
+   "coverage": "prose"
+  },
+  {
+   "id": "VqiC1EXqDnLxLcZ9",
+   "name": "Pilot",
+   "level": null,
+   "automations": [
+    {
+     "name": "Pilot",
+     "type": "rollAttribute",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "attribute": [
+      "agility"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": true,
+     "rollBonus": 2,
+     "stressCost": 0
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "Yk9YQBn7K8oLla5q",
+   "name": "Hard Hitter",
+   "level": null,
+   "automations": [
+    {
+     "name": "Hard Hitter",
+     "type": "toggleActiveEffect",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 0,
+     "activeEffectUuid": null
+    }
+   ],
+   "changes": [
+    {
+     "key": "system.derived.slugfest.bonus",
+     "type": "add",
+     "value": 2,
+     "disabled": true,
+     "transfer": true,
+     "effect": "Hard Hitter"
+    }
+   ],
+   "coverage": "numeric"
+  },
+  {
+   "id": "aYeAvC1RX8hbhpyk",
+   "name": "Knowledgeable (Esoteric Lore)",
+   "level": null,
+   "automations": [
+    {
+     "name": "Knowledgeable (Esoteric Lore)",
+     "type": "rollAttribute",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "attribute": [
+      "reason"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": true,
+     "rollBonus": 3
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "bAVFZE0qRomvspoR",
+   "name": "Renowned",
+   "level": null,
+   "automations": [
+    {
+     "name": "Renowned",
+     "type": "toggleActiveEffect",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 0,
+     "activeEffectUuid": null
+    }
+   ],
+   "changes": [
+    {
+     "key": "system.reputation",
+     "type": "add",
+     "value": 3,
+     "disabled": false,
+     "transfer": true,
+     "effect": "Renowned"
+    }
+   ],
+   "coverage": "numeric"
+  },
+  {
+   "id": "c6uLHKOypCxBBBxf",
+   "name": "Sniper",
+   "level": null,
+   "automations": [
+    {
+     "name": "Sniper",
+     "type": "toggleActiveEffect",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 0,
+     "activeEffectUuid": null
+    }
+   ],
+   "changes": [
+    {
+     "key": "bonus.agility",
+     "type": "add",
+     "value": 2,
+     "disabled": true,
+     "transfer": true,
+     "effect": "Sniper"
+    }
+   ],
+   "coverage": "numeric"
+  },
+  {
+   "id": "cfWewxWMSjM385XP",
+   "name": "Fast Reflexes",
+   "level": null,
+   "automations": [],
+   "changes": [
+    {
+     "key": "system.initiativeSize",
+     "type": "add",
+     "value": 2,
+     "disabled": false,
+     "transfer": true,
+     "effect": "Fast Reflexes"
+    }
+   ],
+   "coverage": "numeric"
+  },
+  {
+   "id": "cxH4GWCToX0WsI4q",
+   "name": "Cunning",
+   "level": null,
+   "automations": [],
+   "changes": [
+    {
+     "key": "system.maxPush.reason",
+     "type": "add",
+     "value": 2,
+     "disabled": false,
+     "transfer": true,
+     "effect": "Cunning"
+    }
+   ],
+   "coverage": "numeric"
+  },
+  {
+   "id": "ggBzBIIfojOGnD6L",
+   "name": "Knowledgeable (Technology)",
+   "level": null,
+   "automations": [
+    {
+     "name": "Knowledgeable (Technology)",
+     "type": "rollAttribute",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "attribute": [
+      "reason"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": true,
+     "rollBonus": 3,
+     "stressCost": 0
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "iKLDPnvvNix9Xcet",
+   "name": "Deflection",
+   "level": null,
+   "automations": [],
+   "changes": [],
+   "coverage": "prose"
+  },
+  {
+   "id": "ilQ6PWQfmzZ3RN1a",
+   "name": "Unconventional Wisdom",
+   "level": null,
+   "automations": [
+    {
+     "name": "Unconventional Wisdom",
+     "type": "rollAttribute",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "attribute": [
+      "intuition"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": true,
+     "rollBonus": 0
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "jLW7BxwJF4xsER9D",
+   "name": "Formidable",
+   "level": null,
+   "automations": [],
+   "changes": [
+    {
+     "key": "system.maxPush.fighting",
+     "type": "add",
+     "value": 2,
+     "disabled": false,
+     "transfer": true,
+     "effect": "Formidable"
+    }
+   ],
+   "coverage": "numeric"
+  },
+  {
+   "id": "k05sJHAZhopgCDJM",
+   "name": "Insightful",
+   "level": null,
+   "automations": [],
+   "changes": [
+    {
+     "key": "system.maxPush.intuition",
+     "type": "add",
+     "value": 2,
+     "disabled": false,
+     "transfer": true,
+     "effect": "Insightful"
+    }
+   ],
+   "coverage": "numeric"
+  },
+  {
+   "id": "lMgERyj4E0ohznqQ",
+   "name": "Analysis",
+   "level": null,
+   "automations": [
+    {
+     "name": "Analysis",
+     "type": "rollAttribute",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "attribute": [
+      "reason"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": true,
+     "rollBonus": 0
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "lb8GwX4unmDeUtgL",
+   "name": "Tactical Support",
+   "level": null,
+   "automations": [],
+   "changes": [],
+   "coverage": "prose"
+  },
+  {
+   "id": "nGBmNTRoKpeSWW4Q",
+   "name": "Martial Arts",
+   "level": null,
+   "automations": [
+    {
+     "name": "Martial Arts",
+     "type": "toggleActiveEffect",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 0,
+     "activeEffectUuid": null
+    }
+   ],
+   "changes": [
+    {
+     "key": "system.derived.slugfest.bonus",
+     "type": "add",
+     "value": -2,
+     "disabled": true,
+     "transfer": true,
+     "effect": "Martial Arts"
+    }
+   ],
+   "coverage": "numeric"
+  },
+  {
+   "id": "oZ9sW91TIvZ7GFd8",
+   "name": "Guardian",
+   "level": null,
+   "automations": [
+    {
+     "name": "Guardian",
+     "type": "rollAttribute",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "attribute": [
+      "fighting",
+      "agility"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": true,
+     "rollBonus": 0
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "p4GjxE2a59wBxkkD",
+   "name": "Charger",
+   "level": null,
+   "automations": [],
+   "changes": [
+    {
+     "key": "bonus.charge",
+     "type": "add",
+     "value": 2,
+     "disabled": false,
+     "transfer": true,
+     "effect": "Charger"
+    }
+   ],
+   "coverage": "numeric"
+  },
+  {
+   "id": "q8evZ7broW0hfdek",
+   "name": "Sharp-Tongued",
+   "level": null,
+   "automations": [
+    {
+     "name": "Sharp-Tongued",
+     "type": "rollAttribute",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "attribute": [
+      "presence"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": true,
+     "rollBonus": 2,
+     "stressCost": 0
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "tIIgHd4YuY6W7v0b",
+   "name": "Second Wind",
+   "level": null,
+   "automations": [
+    {
+     "name": "Second Wind",
+     "type": "rollAttribute",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "attribute": [
+      "strength"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": true,
+     "rollBonus": 2,
+     "stressCost": 0
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "xdk9vs0OytBiZc6a",
+   "name": "Inspiration",
+   "level": null,
+   "automations": [],
+   "changes": [],
+   "coverage": "prose"
+  },
+  {
+   "id": "yTeCfPbA4qIXesLa",
+   "name": "Discretion",
+   "level": null,
+   "automations": [
+    {
+     "name": "Discretion",
+     "type": "rollAttribute",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "attribute": [
+      "presence"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": true,
+     "rollBonus": 0,
+     "stressCost": 1
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "z272prYRVzwhvM0E",
+   "name": "Knowledgeable (Current Events)",
+   "level": null,
+   "automations": [
+    {
+     "name": "Knowledgeable (Current Events)",
+     "type": "rollAttribute",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "attribute": [
+      "reason"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": true,
+     "rollBonus": 3
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "zBQnSDAWyPIctrHq",
+   "name": "Manipulator",
+   "level": null,
+   "automations": [
+    {
+     "name": "Manipulator",
+     "type": "rollAttribute",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "attribute": [
+      "presence"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": true,
+     "rollBonus": 2,
+     "stressCost": 0
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  }
+ ],
+ "drawbacks": [
+  {
+   "id": "3AvuqwXaox3sTnxV",
+   "name": "Phobic",
+   "level": null,
+   "automations": [
+    {
+     "name": "Phobic",
+     "type": "rollAttribute",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "attribute": [
+      "presence"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": true,
+     "rollBonus": 0
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "3UYZuNyfjAtaD5Yl",
+   "name": "Stranger",
+   "level": null,
+   "automations": [
+    {
+     "name": "Stranger",
+     "type": "rollAttribute",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "attribute": [
+      "presence"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": true,
+     "rollBonus": -3
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "4Picgo7CKl2UZ9Tl",
+   "name": "Gear Dependent",
+   "level": null,
+   "automations": [],
+   "changes": [],
+   "coverage": "prose"
+  },
+  {
+   "id": "Bg5uUXKwH9mBQWhM",
+   "name": "Power Loss",
+   "level": null,
+   "automations": [],
+   "changes": [],
+   "coverage": "prose"
+  },
+  {
+   "id": "CXaHpABplG0LfPCh",
+   "name": "Bloodlust",
+   "level": null,
+   "automations": [
+    {
+     "name": "Bloodlust",
+     "type": "rollAttribute",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "attribute": [
+      "presence"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": true,
+     "rollBonus": 0
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "CsqQiwub1ovquAvh",
+   "name": "Overconfident",
+   "level": null,
+   "automations": [
+    {
+     "name": "Overconfident",
+     "type": "toggleActiveEffect",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 0,
+     "activeEffectUuid": null
+    }
+   ],
+   "changes": [
+    {
+     "key": "system.maxPush.all",
+     "type": "add",
+     "value": 0,
+     "disabled": true,
+     "transfer": true,
+     "effect": "Overconfident"
+    }
+   ],
+   "coverage": "numeric"
+  },
+  {
+   "id": "If6H1JayBRoaS7Y9",
+   "name": "Frightful",
+   "level": null,
+   "automations": [
+    {
+     "name": "Frightful",
+     "type": "rollAttribute",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "attribute": [
+      "presence"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": true,
+     "rollBonus": -3,
+     "stressCost": 0
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "SEoH9CznJkLpI5WJ",
+   "name": "Cursed",
+   "level": null,
+   "automations": [
+    {
+     "name": "Cursed - Toggle dice penalty",
+     "type": "toggleActiveEffect",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 0,
+     "activeEffectUuid": null
+    },
+    {
+     "name": "Cursed - Get Stress",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 1
+    }
+   ],
+   "changes": [
+    {
+     "key": "bonus.fighting",
+     "type": "add",
+     "value": -3,
+     "disabled": true,
+     "transfer": true,
+     "effect": "Cursed"
+    },
+    {
+     "key": "bonus.agility",
+     "type": "add",
+     "value": -3,
+     "disabled": true,
+     "transfer": true,
+     "effect": "Cursed"
+    },
+    {
+     "key": "bonus.strength",
+     "type": "add",
+     "value": -3,
+     "disabled": true,
+     "transfer": true,
+     "effect": "Cursed"
+    },
+    {
+     "key": "bonus.reason",
+     "type": "add",
+     "value": -3,
+     "disabled": true,
+     "transfer": true,
+     "effect": "Cursed"
+    },
+    {
+     "key": "bonus.intuition",
+     "type": "add",
+     "value": -3,
+     "disabled": true,
+     "transfer": true,
+     "effect": "Cursed"
+    },
+    {
+     "key": "bonus.presence",
+     "type": "add",
+     "value": -3,
+     "disabled": true,
+     "transfer": true,
+     "effect": "Cursed"
+    }
+   ],
+   "coverage": "numeric"
+  },
+  {
+   "id": "SaoWIoBk2MEtsQme",
+   "name": "Obsessed",
+   "level": null,
+   "automations": [
+    {
+     "name": "Obsessed",
+     "type": "toggleActiveEffect",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 0,
+     "activeEffectUuid": null
+    }
+   ],
+   "changes": [
+    {
+     "key": "bonus.reason",
+     "type": "add",
+     "value": -3,
+     "disabled": false,
+     "transfer": true,
+     "effect": "Obsessed"
+    },
+    {
+     "key": "bonus.intuition",
+     "type": "add",
+     "value": -1,
+     "disabled": false,
+     "transfer": true,
+     "effect": "Obsessed"
+    },
+    {
+     "key": "bonus.agility",
+     "type": "add",
+     "value": -1,
+     "disabled": false,
+     "transfer": true,
+     "effect": "Obsessed"
+    },
+    {
+     "key": "bonus.strength",
+     "type": "add",
+     "value": -1,
+     "disabled": false,
+     "transfer": true,
+     "effect": "Obsessed"
+    },
+    {
+     "key": "bonus.presence",
+     "type": "add",
+     "value": -1,
+     "disabled": false,
+     "transfer": true,
+     "effect": "Obsessed"
+    },
+    {
+     "key": "bonus.fighting",
+     "type": "add",
+     "value": -1,
+     "disabled": false,
+     "transfer": true,
+     "effect": "Obsessed"
+    }
+   ],
+   "coverage": "numeric"
+  },
+  {
+   "id": "Sj7fVOnVVvfIivMe",
+   "name": "Vulnerable",
+   "level": null,
+   "automations": [],
+   "changes": [],
+   "coverage": "prose"
+  },
+  {
+   "id": "W1Ha7flcNajJmZmM",
+   "name": "Reliant",
+   "level": null,
+   "automations": [
+    {
+     "name": "Satisfy Reliance",
+     "type": "rollAttribute",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "attribute": [
+      "presence"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": true,
+     "rollBonus": 0,
+     "stressCost": 0
+    },
+    {
+     "name": "-1 To All Rolls",
+     "type": "toggleActiveEffect",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 1,
+     "activeEffectUuid": null
+    }
+   ],
+   "changes": [
+    {
+     "key": "bonus.fighting",
+     "type": "add",
+     "value": -1,
+     "disabled": true,
+     "transfer": true,
+     "effect": "Reliant"
+    },
+    {
+     "key": "bonus.agility",
+     "type": "add",
+     "value": -1,
+     "disabled": true,
+     "transfer": true,
+     "effect": "Reliant"
+    },
+    {
+     "key": "bonus.strength",
+     "type": "add",
+     "value": -1,
+     "disabled": true,
+     "transfer": true,
+     "effect": "Reliant"
+    },
+    {
+     "key": "bonus.reason",
+     "type": "add",
+     "value": -1,
+     "disabled": true,
+     "transfer": true,
+     "effect": "Reliant"
+    },
+    {
+     "key": "bonus.intuition",
+     "type": "add",
+     "value": -1,
+     "disabled": true,
+     "transfer": true,
+     "effect": "Reliant"
+    },
+    {
+     "key": "bonus.presence",
+     "type": "add",
+     "value": -1,
+     "disabled": true,
+     "transfer": true,
+     "effect": "Reliant"
+    }
+   ],
+   "coverage": "numeric"
+  },
+  {
+   "id": "WS54WUc4QdmNp4Y4",
+   "name": "Hard Times",
+   "level": null,
+   "automations": [
+    {
+     "name": "Hard Times",
+     "type": "toggleActiveEffect",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 0,
+     "activeEffectUuid": null
+    }
+   ],
+   "changes": [
+    {
+     "key": "system.resources",
+     "type": "add",
+     "value": -1,
+     "disabled": false,
+     "transfer": true,
+     "effect": "Hard Times"
+    }
+   ],
+   "coverage": "numeric"
+  },
+  {
+   "id": "eGcdInpKM66yD8hW",
+   "name": "Alternate Form",
+   "level": null,
+   "automations": [
+    {
+     "name": "Alternate Form",
+     "type": "toggleActiveEffect",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 1,
+     "activeEffectUuid": null
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "hACdY3cZXLaclfcs",
+   "name": "Super Suit",
+   "level": null,
+   "automations": [
+    {
+     "name": "Super Suit",
+     "type": "toggleActiveEffect",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 0,
+     "activeEffectUuid": null
+    },
+    {
+     "name": "CHeck Super Suit",
+     "type": "rollAttribute",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "attribute": [
+      "reason"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": true,
+     "rollBonus": 0,
+     "stressCost": 0
+    }
+   ],
+   "changes": [
+    {
+     "key": "system.attributes.fighting.value",
+     "type": "multiply",
+     "value": 0.5,
+     "disabled": true,
+     "transfer": true,
+     "effect": "Super Suit"
+    },
+    {
+     "key": "system.attributes.agility.value",
+     "type": "multiply",
+     "value": 0.5,
+     "disabled": true,
+     "transfer": true,
+     "effect": "Super Suit"
+    },
+    {
+     "key": "system.attributes.strength.value",
+     "type": "multiply",
+     "value": 0.5,
+     "disabled": true,
+     "transfer": true,
+     "effect": "Super Suit"
+    }
+   ],
+   "coverage": "numeric"
+  },
+  {
+   "id": "ka1Pq36ctA2uVbNa",
+   "name": "Targeted",
+   "level": null,
+   "automations": [],
+   "changes": [],
+   "coverage": "prose"
+  }
+ ],
+ "boosts": [
+  {
+   "id": "1TNLR8tJzTG1unL6",
+   "name": "Signature Spell",
+   "level": null,
+   "automations": [
+    {
+     "name": "Signature Spell",
+     "type": "modifyUsePower",
+     "extraConfiguration": "",
+     "autoModify": true
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "1ldRAH7Jt6oYslLN",
+   "name": "Discharge",
+   "level": null,
+   "automations": [
+    {
+     "name": "Discharge",
+     "type": "modifyRollAttack",
+     "extraConfiguration": "",
+     "attribute": [],
+     "actualDamage": -1,
+     "conditionToApply": null,
+     "bypassArmor": -1,
+     "autoModify": false,
+     "rollBonus": null,
+     "baseDamage": null,
+     "additionalDamage": null,
+     "minRange": null,
+     "maxRange": null,
+     "stressCost": 0
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "2XaiynTCUmFHpkdj",
+   "name": "Fast Swimmer",
+   "level": null,
+   "automations": [
+    {
+     "name": "Fast Swimmer - 4 zones",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 0
+    },
+    {
+     "name": "Fast Swimmer - 8 zones",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 1
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "2bbN5uJJLr9ZgLge",
+   "name": "Precise Control",
+   "level": null,
+   "automations": [
+    {
+     "name": "Precise Control",
+     "type": "modifyUsePower",
+     "extraConfiguration": "",
+     "autoModify": true
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "2ymSCHPbZxhAOzxk",
+   "name": "Penetrating Sense",
+   "level": null,
+   "automations": [
+    {
+     "name": "Penetrating Sense",
+     "type": "modifyUsePower",
+     "extraConfiguration": "",
+     "autoModify": true
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "3iPxHTAQrnr0xv4e",
+   "name": "Cyclone",
+   "level": null,
+   "automations": [
+    {
+     "name": "Cyclone",
+     "type": "modifyUsePower",
+     "extraConfiguration": "",
+     "autoModify": false,
+     "stressCost": null
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "4fN9d6lCQZOUz7xz",
+   "name": "Burst Effect (Light Control)",
+   "level": null,
+   "automations": [
+    {
+     "name": "Burst Effect (Light Control)",
+     "type": "modifyRollAttack",
+     "extraConfiguration": "",
+     "attribute": [],
+     "actualDamage": -1,
+     "conditionToApply": null,
+     "bypassArmor": -1,
+     "autoModify": false,
+     "rollBonus": null,
+     "baseDamage": null,
+     "additionalDamage": null,
+     "minRange": null,
+     "maxRange": null,
+     "stressCost": 1
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "5ag2OJhlr0IJewqh",
+   "name": "Multiple Targets",
+   "level": null,
+   "automations": [
+    {
+     "name": "Multiple Targets",
+     "type": "modifyUsePower",
+     "extraConfiguration": "",
+     "autoModify": false,
+     "stressCost": null
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "5fR1270CwQncVdsL",
+   "name": "Sonar",
+   "level": null,
+   "automations": [
+    {
+     "name": "Sonar",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 0
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "8hofFAKcTxV3zpe1",
+   "name": "Body Battery",
+   "level": null,
+   "automations": [
+    {
+     "name": "Body Battery",
+     "type": "rollAttribute",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "attribute": [
+      "reason",
+      "intuition",
+      "presence"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": true,
+     "rollBonus": 0
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "9UAe76aSULoTUScu",
+   "name": "Terrifying Illusions",
+   "level": null,
+   "automations": [
+    {
+     "name": "Terrifying Illusions",
+     "type": "modifyUsePower",
+     "extraConfiguration": "",
+     "autoModify": false,
+     "stressCost": null
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "9qy8wSKnge6WHI0k",
+   "name": "Remote Projection",
+   "level": null,
+   "automations": [
+    {
+     "name": "Remote Projection",
+     "type": "modifyUsePower",
+     "extraConfiguration": "",
+     "autoModify": false,
+     "stressCost": 1
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "ABkP5Q729AVWNFUR",
+   "name": "Multiple Snares",
+   "level": null,
+   "automations": [],
+   "changes": [],
+   "coverage": "prose"
+  },
+  {
+   "id": "AOnUGUHcckYWkHhL",
+   "name": "Multiple Limbs",
+   "level": null,
+   "automations": [
+    {
+     "name": "Multiple Limbs",
+     "type": "modifyUsePower",
+     "extraConfiguration": "",
+     "autoModify": true
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "AQramXS4Ilmqe01y",
+   "name": "Elongated Stride",
+   "level": null,
+   "automations": [
+    {
+     "name": "Elongated Stride - 2 zones",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 0
+    },
+    {
+     "name": "Elongated Stride - 4 zones",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 1
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "AXymKIEOT3ReDJAB",
+   "name": "Animal Mindlink",
+   "level": null,
+   "automations": [
+    {
+     "name": "Animal Mindlink",
+     "type": "modifyUsePower",
+     "extraConfiguration": "",
+     "autoModify": true
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "Ai1OKTkfuKPG72m7",
+   "name": "Effective Support",
+   "level": null,
+   "automations": [
+    {
+     "name": "Effective Support",
+     "type": "modifyUsePower",
+     "extraConfiguration": "",
+     "autoModify": true,
+     "stressCost": 1
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "BBWCGsWbSYMbSArI",
+   "name": "Cleansing Healing",
+   "level": null,
+   "automations": [
+    {
+     "name": "Cleansing Healing",
+     "type": "modifyUsePower",
+     "extraConfiguration": "",
+     "autoModify": false,
+     "stressCost": null
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "BhQk2lKQT6FDE9ok",
+   "name": "Mass Healing",
+   "level": null,
+   "automations": [
+    {
+     "name": "Mass Healing",
+     "type": "modifyUsePower",
+     "extraConfiguration": "",
+     "autoModify": false,
+     "stressCost": 1
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "BxdKMFhgX4en9cbQ",
+   "name": "Burst Effect (Blast)",
+   "level": null,
+   "automations": [
+    {
+     "name": "Burst Effect (Blast)",
+     "type": "modifyRollAttack",
+     "extraConfiguration": "",
+     "attribute": [],
+     "actualDamage": -1,
+     "conditionToApply": null,
+     "bypassArmor": -1,
+     "autoModify": false,
+     "rollBonus": null,
+     "baseDamage": null,
+     "minRange": null,
+     "maxRange": null,
+     "stressCost": 1
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "DwzVAhXhoMZ9CAW2",
+   "name": "Environment Phasing",
+   "level": null,
+   "automations": [
+    {
+     "name": "Environment Phasing",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 0
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "E0CY12Dl8vddqM5W",
+   "name": "Area Projection",
+   "level": null,
+   "automations": [
+    {
+     "name": "Area Projection",
+     "type": "modifyUsePower",
+     "extraConfiguration": "",
+     "autoModify": false,
+     "stressCost": 1
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "E3LaB0zczrs5mFWR",
+   "name": "Toxic Strike",
+   "level": null,
+   "automations": [],
+   "changes": [],
+   "coverage": "prose"
+  },
+  {
+   "id": "EOBGf4z3kjtAs3b2",
+   "name": "Area Control",
+   "level": null,
+   "automations": [
+    {
+     "name": "Area Control",
+     "type": "modifyUsePower",
+     "extraConfiguration": "",
+     "autoModify": false,
+     "stressCost": 1
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "EYySt6faCv6z25Ma",
+   "name": "Fast Tasks",
+   "level": null,
+   "automations": [
+    {
+     "name": "Fast Tasks",
+     "type": "modifyUsePower",
+     "extraConfiguration": "",
+     "autoModify": false,
+     "stressCost": null
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "FKVnKI9oXV7DhBWJ",
+   "name": "Impervious",
+   "level": null,
+   "automations": [
+    {
+     "name": "Impervious",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 0
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "FQinDanJxn917TOd",
+   "name": "Energy Absorption",
+   "level": null,
+   "automations": [
+    {
+     "name": "Energy Absorption",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 0
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "GdkfaOrznr7ZiYXD",
+   "name": "Dreadful Darkness",
+   "level": null,
+   "automations": [
+    {
+     "name": "Dreadful Darkness",
+     "type": "modifyUsePower",
+     "extraConfiguration": "",
+     "autoModify": true
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "HfGBQxRZrXDj9dN7",
+   "name": "Power Leech",
+   "level": null,
+   "automations": [
+    {
+     "name": "Power Leech",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 0
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "IE2QsceY8M4opYSD",
+   "name": "Dream Projection",
+   "level": null,
+   "automations": [
+    {
+     "name": "Dream Projection",
+     "type": "usePower",
+     "showAsSelection": false,
+     "extraConfiguration": "",
+     "stressCost": 0
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "JwYvcngbXKCB31cZ",
+   "name": "Lifeseed",
+   "level": null,
+   "automations": [
+    {
+     "name": "Lifeseed",
+     "type": "modifyUsePower",
+     "extraConfiguration": "",
+     "autoModify": false,
+     "stressCost": 1
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "L7sKZIKkksPl1Ki4",
+   "name": "Detect Lies",
+   "level": null,
+   "automations": [
+    {
+     "name": "Detect Lies",
+     "type": "modifyUsePower",
+     "extraConfiguration": "",
+     "autoModify": false,
+     "stressCost": null
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "LoblVfF96oXKMVGd",
+   "name": "Memory Alteration",
+   "level": null,
+   "automations": [
+    {
+     "name": "Memory Alteration",
+     "type": "rollAttribute",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "attribute": [
+      "intuition"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": true,
+     "rollBonus": 0,
+     "stressCost": 1
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "MSGm3xO0CyZF0TrB",
+   "name": "Potent Affliction",
+   "level": null,
+   "automations": [
+    {
+     "name": "Potent Affliction",
+     "type": "modifyRollAttack",
+     "extraConfiguration": "",
+     "attribute": [],
+     "actualDamage": -1,
+     "conditionToApply": "Compendium.invincible-core.effects.ActiveEffect.pmO6lWSGdealUyMh",
+     "bypassArmor": -1,
+     "autoModify": true,
+     "rollBonus": null,
+     "baseDamage": null,
+     "minRange": null,
+     "maxRange": null,
+     "stressCost": null
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "NQsa6nJWcXDuMVnG",
+   "name": "Controlled Phasing",
+   "level": null,
+   "automations": [
+    {
+     "name": "Controlled Phasing",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 1
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "NXkl3wa9h052b70E",
+   "name": "Conflagration",
+   "level": null,
+   "automations": [
+    {
+     "name": "Conflagration",
+     "type": "modifyRollAttack",
+     "extraConfiguration": "",
+     "attribute": [
+      "agility"
+     ],
+     "actualDamage": -1,
+     "conditionToApply": null,
+     "bypassArmor": -1,
+     "autoModify": false,
+     "rollBonus": null,
+     "baseDamage": null,
+     "minRange": null,
+     "maxRange": null,
+     "stressCost": 1,
+     "additionalDamage": null
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "PdVUPCbkGbc4zzau",
+   "name": "Stretch Grapple",
+   "level": null,
+   "automations": [
+    {
+     "name": "Stretch Grapple",
+     "type": "toggleActiveEffect",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 0,
+     "activeEffectUuid": null
+    }
+   ],
+   "changes": [
+    {
+     "key": "bonus.grapple",
+     "type": "add",
+     "value": 3,
+     "disabled": false,
+     "transfer": true,
+     "effect": "Stretch Grapple"
+    }
+   ],
+   "coverage": "numeric"
+  },
+  {
+   "id": "Pf8Jy4jcBleB9tJn",
+   "name": "Redirecting Blast",
+   "level": null,
+   "automations": [
+    {
+     "name": "Redirecting Blast",
+     "type": "rollAttack",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "attribute": [
+      "agility"
+     ],
+     "requireAttribute": true,
+     "rollBonus": 0,
+     "stressCost": 0,
+     "baseDamage": 0,
+     "minRange": 0,
+     "maxRange": 3,
+     "actualDamage": true,
+     "conditionToApply": null,
+     "bypassArmor": false,
+     "postExecution": null
+    }
+   ],
+   "changes": [],
+   "coverage": "numeric"
+  },
+  {
+   "id": "PwfuVEULFCkJbNqZ",
+   "name": "Distant Travel",
+   "level": null,
+   "automations": [
+    {
+     "name": "Distant Travel",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 0
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "STUKJZhYXkSQyZkB",
+   "name": "Mass Empathy",
+   "level": null,
+   "automations": [
+    {
+     "name": "Mass Empathy",
+     "type": "rollAttribute",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "attribute": [
+      "presence"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": true,
+     "rollBonus": 0,
+     "stressCost": 1
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "UqyEjsqj2XPUVhuv",
+   "name": "Full Immunity",
+   "level": null,
+   "automations": [
+    {
+     "name": "Full Immunity",
+     "type": "modifyUsePower",
+     "extraConfiguration": "",
+     "autoModify": true,
+     "stressCost": null
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "Uvo3W8ihDuksymk7",
+   "name": "Create Portals",
+   "level": null,
+   "automations": [
+    {
+     "name": "Create Portals",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 0
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "VMVrVG0RaBf2B4dB",
+   "name": "Sonic Boom",
+   "level": null,
+   "automations": [
+    {
+     "name": "Sonic Boom",
+     "type": "modifyRollAttack",
+     "extraConfiguration": "",
+     "attribute": [
+      "agility"
+     ],
+     "actualDamage": -1,
+     "conditionToApply": null,
+     "bypassArmor": -1,
+     "autoModify": false,
+     "rollBonus": null,
+     "baseDamage": null,
+     "minRange": null,
+     "maxRange": null,
+     "stressCost": 1
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "YJHykeh6m69TH5Af",
+   "name": "Blocking Item",
+   "level": null,
+   "automations": [],
+   "changes": [
+    {
+     "key": "bonus.block",
+     "type": "add",
+     "value": 2,
+     "disabled": false,
+     "transfer": true,
+     "effect": "Blocking Item"
+    }
+   ],
+   "coverage": "numeric"
+  },
+  {
+   "id": "YLcft4NDPJFeW18b",
+   "name": "Burst Effect (Distress)",
+   "level": null,
+   "automations": [
+    {
+     "name": "Burst Effect (Distess)",
+     "type": "modifyRollAttack",
+     "extraConfiguration": "",
+     "attribute": [],
+     "actualDamage": -1,
+     "conditionToApply": null,
+     "bypassArmor": -1,
+     "autoModify": false,
+     "rollBonus": null,
+     "baseDamage": null,
+     "minRange": null,
+     "maxRange": null,
+     "stressCost": 1
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "YqPTwk6HNqhdtPyB",
+   "name": "Prolonged Phasing",
+   "level": null,
+   "automations": [
+    {
+     "name": "Prolonged Phasing",
+     "type": "modifyUsePower",
+     "extraConfiguration": "",
+     "autoModify": false,
+     "stressCost": null
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "YyRgfnIfFDmYOVY9",
+   "name": "Massive Growth",
+   "level": null,
+   "automations": [
+    {
+     "name": "Massive Growth",
+     "type": "modifyRollAttack",
+     "extraConfiguration": "",
+     "attribute": [],
+     "actualDamage": -1,
+     "conditionToApply": null,
+     "bypassArmor": -1,
+     "autoModify": false,
+     "rollBonus": null,
+     "baseDamage": null,
+     "minRange": null,
+     "maxRange": null,
+     "stressCost": 1,
+     "additionalDamage": null
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "ZIKmnZgnR7qz4eSw",
+   "name": "Portal",
+   "level": null,
+   "automations": [
+    {
+     "name": "Portal",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 0
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "ZIrPHfJOFpzrOjZ2",
+   "name": "Shockwave",
+   "level": null,
+   "automations": [
+    {
+     "name": "Shockwave",
+     "type": "modifyRollAttack",
+     "extraConfiguration": "",
+     "attribute": [],
+     "actualDamage": -1,
+     "conditionToApply": null,
+     "bypassArmor": -1,
+     "autoModify": false,
+     "rollBonus": null,
+     "baseDamage": null,
+     "additionalDamage": 1,
+     "minRange": null,
+     "maxRange": null,
+     "stressCost": null
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "ZVEdwARDHYcNKb6b",
+   "name": "Piercing Strike",
+   "level": null,
+   "automations": [
+    {
+     "name": "Piercing Strike",
+     "type": "modifyRollAttack",
+     "extraConfiguration": "",
+     "attribute": [],
+     "actualDamage": -1,
+     "conditionToApply": null,
+     "bypassArmor": 1,
+     "autoModify": false,
+     "rollBonus": null,
+     "baseDamage": null,
+     "minRange": null,
+     "maxRange": null,
+     "stressCost": 1
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "aXGhHsZ18zx8pkYj",
+   "name": "Deadly Blast",
+   "level": null,
+   "automations": [
+    {
+     "name": "Deadly Blast",
+     "type": "modifyRollAttack",
+     "extraConfiguration": "console.warn(automation)\nautomation.allowedStunts = [\"DeadlyHit\"];\nreturn automation;",
+     "attribute": [
+      "agility"
+     ],
+     "actualDamage": -1,
+     "conditionToApply": null,
+     "bypassArmor": -1,
+     "autoModify": false,
+     "rollBonus": null,
+     "baseDamage": null,
+     "minRange": null,
+     "maxRange": null,
+     "stressCost": null
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "ay7UC1n4T9Ooe2hb",
+   "name": "Additional Travelers",
+   "level": null,
+   "automations": [
+    {
+     "name": "Additional Travelers",
+     "type": "modifyUsePower",
+     "extraConfiguration": "",
+     "autoModify": true,
+     "stressCost": 0
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "b5cEEDc8K1nF6Sb9",
+   "name": "Potent Emanation",
+   "level": null,
+   "automations": [],
+   "changes": [
+    {
+     "key": "system.derived.slugfest.damage",
+     "type": "add",
+     "value": 1,
+     "disabled": true,
+     "transfer": true,
+     "effect": "Potent Emanation"
+    }
+   ],
+   "coverage": "numeric"
+  },
+  {
+   "id": "c17LTB5f8bqBHByk",
+   "name": "Mental Stun",
+   "level": null,
+   "automations": [
+    {
+     "name": "Mental Stun",
+     "type": "modifyRollAttack",
+     "extraConfiguration": "",
+     "attribute": [
+      "reason",
+      "intuition",
+      "presence"
+     ],
+     "actualDamage": -1,
+     "conditionToApply": null,
+     "bypassArmor": 1,
+     "autoModify": false,
+     "rollBonus": null,
+     "baseDamage": null,
+     "minRange": null,
+     "maxRange": null,
+     "stressCost": null
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "cN3HIH87pxXPvwTR",
+   "name": "Potent Stun",
+   "level": null,
+   "automations": [],
+   "changes": [
+    {
+     "key": "bonus.presence",
+     "type": "add",
+     "value": -2,
+     "disabled": false,
+     "transfer": false,
+     "effect": "-2 to Presence"
+    }
+   ],
+   "coverage": "numeric"
+  },
+  {
+   "id": "d0Ii92Sa8rPdukiD",
+   "name": "Quick Blast",
+   "level": null,
+   "automations": [
+    {
+     "name": "Quick Blast",
+     "type": "modifyRollAttack",
+     "extraConfiguration": "",
+     "attribute": [
+      "agility"
+     ],
+     "actualDamage": -1,
+     "conditionToApply": null,
+     "bypassArmor": -1,
+     "autoModify": false,
+     "rollBonus": null,
+     "baseDamage": null,
+     "minRange": null,
+     "maxRange": null,
+     "stressCost": 1
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "dDJ5kgSgcgz8dzis",
+   "name": "Wellspring",
+   "level": null,
+   "automations": [
+    {
+     "name": "Wellspring",
+     "type": "modifyUsePower",
+     "extraConfiguration": "",
+     "autoModify": false,
+     "stressCost": 1
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "dntiWPrtTegqNRAi",
+   "name": "Teleport Allies",
+   "level": null,
+   "automations": [
+    {
+     "name": "Teleport Allies",
+     "type": "modifyUsePower",
+     "extraConfiguration": "",
+     "autoModify": true
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "eJWWVe4CvJh2wAis",
+   "name": "Ice Armor",
+   "level": null,
+   "automations": [
+    {
+     "name": "Ice Armor",
+     "type": "toggleActiveEffect",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 0,
+     "activeEffectUuid": null
+    }
+   ],
+   "changes": [
+    {
+     "key": "bonus.armorProtection",
+     "type": "add",
+     "value": 2,
+     "disabled": true,
+     "transfer": true,
+     "effect": "Ice Armor"
+    }
+   ],
+   "coverage": "numeric"
+  },
+  {
+   "id": "eVASISrWHcboBYVr",
+   "name": "Shared Camouflage",
+   "level": null,
+   "automations": [
+    {
+     "name": "Shared Camouflage",
+     "type": "modifyUsePower",
+     "extraConfiguration": "",
+     "autoModify": false,
+     "stressCost": null
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "gpkx28CGH0pLcHs4",
+   "name": "Interstellar Flight",
+   "level": null,
+   "automations": [
+    {
+     "name": "Interstellar Flight",
+     "type": "modifyUsePower",
+     "extraConfiguration": "",
+     "autoModify": true
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "hNL61KKOG59Apes6",
+   "name": "Distant Healing",
+   "level": null,
+   "automations": [
+    {
+     "name": "Distant Healing",
+     "type": "modifyUsePower",
+     "extraConfiguration": "",
+     "autoModify": true
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "iLlwnWwRa82gbpT3",
+   "name": "Untouchable Speed",
+   "level": null,
+   "automations": [
+    {
+     "name": "Untouchable Speed",
+     "type": "modifyUsePower",
+     "extraConfiguration": "",
+     "autoModify": false,
+     "stressCost": 1
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "jBQKQo2zgk2M1VYb",
+   "name": "Telepathic Link",
+   "level": null,
+   "automations": [
+    {
+     "name": "Telepathic Link",
+     "type": "modifyUsePower",
+     "extraConfiguration": "",
+     "autoModify": false,
+     "stressCost": 1
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "jjYyVSLwm3eIhr9H",
+   "name": "Hurricane",
+   "level": null,
+   "automations": [
+    {
+     "name": "Hurricane",
+     "type": "modifyRollAttack",
+     "extraConfiguration": "",
+     "attribute": [
+      "agility"
+     ],
+     "actualDamage": -1,
+     "conditionToApply": null,
+     "bypassArmor": -1,
+     "autoModify": false,
+     "rollBonus": null,
+     "baseDamage": null,
+     "minRange": null,
+     "maxRange": null,
+     "stressCost": 1,
+     "additionalDamage": null
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "jyqBPo53xFKMdXnT",
+   "name": "Ice Slide",
+   "level": null,
+   "automations": [
+    {
+     "name": "Ice Slide - 2 zones",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 0
+    },
+    {
+     "name": "Ice Slide - 4 zones",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 1
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "kcnvkRWW8uD9Q0bX",
+   "name": "Shared Intangibility",
+   "level": null,
+   "automations": [
+    {
+     "name": "Shared Intangibility",
+     "type": "modifyUsePower",
+     "extraConfiguration": "",
+     "autoModify": false,
+     "stressCost": 1
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "m94TaaVaG8DX3AtI",
+   "name": "Fast Swinging",
+   "level": null,
+   "automations": [
+    {
+     "name": "Fast Swinging - 4 zones",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 0
+    },
+    {
+     "name": "Fast Swinging - 8 zones",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 1
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "mDKEfmlswHwMuFSS",
+   "name": "Distant Telepathy",
+   "level": null,
+   "automations": [
+    {
+     "name": "Distant Telepathy",
+     "type": "modifyUsePower",
+     "extraConfiguration": "",
+     "autoModify": false,
+     "stressCost": 1
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "muyhi7UPoPdDlrpI",
+   "name": "Earth Drift",
+   "level": null,
+   "automations": [
+    {
+     "name": "Earth Drift - 2 zones",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 0
+    },
+    {
+     "name": "Earth Drift - 4 zones",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 1
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "nG8DLZMigiBg256a",
+   "name": "Tunneling",
+   "level": null,
+   "automations": [
+    {
+     "name": "Tunneling",
+     "type": "modifyUsePower",
+     "extraConfiguration": "",
+     "autoModify": true
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "oaRdBJsEElTWIeiK",
+   "name": "Multiple Mimicry",
+   "level": null,
+   "automations": [
+    {
+     "name": "Multiple Mimicry",
+     "type": "modifyUsePower",
+     "extraConfiguration": "",
+     "autoModify": true
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "pQWHhynL2ahFBSjf",
+   "name": "Miraculous Recovery",
+   "level": null,
+   "automations": [
+    {
+     "name": "Miraculous Recovery",
+     "type": "modifyUsePower",
+     "extraConfiguration": "",
+     "autoModify": true,
+     "stressCost": null
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "pZKt7n9fFpNMBQWk",
+   "name": "Sudden Strike",
+   "level": null,
+   "automations": [
+    {
+     "name": "Sudden Strike",
+     "type": "modifyRollAttack",
+     "extraConfiguration": "",
+     "attribute": [
+      "fighting"
+     ],
+     "actualDamage": -1,
+     "conditionToApply": null,
+     "bypassArmor": -1,
+     "autoModify": false,
+     "rollBonus": null,
+     "baseDamage": null,
+     "minRange": null,
+     "maxRange": null,
+     "stressCost": 1
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "rreWhuFiFAotnIyn",
+   "name": "Mental Distress",
+   "level": null,
+   "automations": [
+    {
+     "name": "Mental Distress",
+     "type": "modifyRollAttack",
+     "extraConfiguration": "",
+     "attribute": [
+      "reason",
+      "intuition",
+      "presence"
+     ],
+     "actualDamage": -1,
+     "conditionToApply": null,
+     "bypassArmor": 1,
+     "autoModify": false,
+     "rollBonus": null,
+     "baseDamage": null,
+     "minRange": null,
+     "maxRange": null,
+     "stressCost": null
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "sPl5SC16bIT3AFxB",
+   "name": "Quick Teleport",
+   "level": null,
+   "automations": [
+    {
+     "name": "Quick Teleport",
+     "type": "modifyUsePower",
+     "extraConfiguration": "",
+     "autoModify": false,
+     "stressCost": 1
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "smGd6yIHHoch1QjL",
+   "name": "Throwable Item",
+   "level": null,
+   "automations": [
+    {
+     "name": "Throwable Item",
+     "type": "runMacro",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "macro": "Compendium.invincible-core.macros.Macro.lkkTvYy89eYvvt5z"
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "vcEJy4h2A3518eBW",
+   "name": "Plasticity",
+   "level": null,
+   "automations": [],
+   "changes": [
+    {
+     "key": "bonus.armorProtection",
+     "type": "add",
+     "value": 3,
+     "disabled": false,
+     "transfer": true,
+     "effect": "Plasticity"
+    }
+   ],
+   "coverage": "numeric"
+  },
+  {
+   "id": "w5EfosAe0u6eraF4",
+   "name": "Quick Travel",
+   "level": null,
+   "automations": [
+    {
+     "name": "Quick Travel",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 1
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "wEbqfNOHtNo4ded5",
+   "name": "Deadly Strike",
+   "level": null,
+   "automations": [],
+   "changes": [],
+   "coverage": "prose"
+  },
+  {
+   "id": "wYAgExRf9BTXUqNc",
+   "name": "Mental Affliction",
+   "level": null,
+   "automations": [
+    {
+     "name": "Mental Affliction",
+     "type": "modifyRollAttack",
+     "extraConfiguration": "",
+     "attribute": [
+      "reason",
+      "intuition",
+      "presence"
+     ],
+     "actualDamage": -1,
+     "conditionToApply": null,
+     "bypassArmor": 1,
+     "autoModify": false,
+     "rollBonus": null,
+     "baseDamage": null,
+     "minRange": null,
+     "maxRange": null,
+     "stressCost": null
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "wxY0GFUXZz4HSjze",
+   "name": "Sequestered Original",
+   "level": null,
+   "automations": [
+    {
+     "name": "Sequestered Original",
+     "type": "modifyUsePower",
+     "extraConfiguration": "",
+     "autoModify": true
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "xXVoKU2fptXwRIMu",
+   "name": "Restorative Duplication",
+   "level": null,
+   "automations": [
+    {
+     "name": "Restorative Duplication",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 1
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "yZrU0yd0UkyW7uML",
+   "name": "Firestarter",
+   "level": null,
+   "automations": [
+    {
+     "name": "Firestarter",
+     "type": "modifyUsePower",
+     "extraConfiguration": "",
+     "autoModify": true
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "z9FA8wk2EcxDKPIT",
+   "name": "Potent Form",
+   "level": null,
+   "automations": [
+    {
+     "name": "Potent Form",
+     "type": "toggleActiveEffect",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 0,
+     "activeEffectUuid": null
+    }
+   ],
+   "changes": [
+    {
+     "key": "system.attributes.agility.value",
+     "type": "add",
+     "value": 2,
+     "disabled": true,
+     "transfer": true,
+     "effect": "Agility Increase"
+    },
+    {
+     "key": "system.attributes.strength.value",
+     "type": "add",
+     "value": 2,
+     "disabled": true,
+     "transfer": true,
+     "effect": "Strength Increase"
+    }
+   ],
+   "coverage": "numeric"
+  }
+ ],
+ "limits": [
+  {
+   "id": "0sj75Ptsap3s5W6J",
+   "name": "Traumatic Duplication",
+   "level": null,
+   "automations": [
+    {
+     "name": "Traumatic Duplication",
+     "type": "usePower",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "stressCost": 1
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "5Dqwr2hAGiWV0qr3",
+   "name": "Air Control Only",
+   "level": null,
+   "automations": [
+    {
+     "name": "Air Control Only",
+     "type": "modifyUsePower",
+     "extraConfiguration": "",
+     "autoModify": true
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "5s69xyGnUSycwjXA",
+   "name": "Ritual Casting",
+   "level": null,
+   "automations": [
+    {
+     "name": "Ritual Casting",
+     "type": "modifyUsePower",
+     "extraConfiguration": "",
+     "autoModify": true
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "6qXu712DgIwTM0hW",
+   "name": "Temporary Transformation",
+   "level": null,
+   "automations": [
+    {
+     "name": "Temporary Transformation",
+     "type": "modifyUsePower",
+     "extraConfiguration": "",
+     "autoModify": true
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "7aOq8cpTx88EBQV5",
+   "name": "Destructive Flames",
+   "level": null,
+   "automations": [
+    {
+     "name": "Destructive Flames",
+     "type": "modifyUsePower",
+     "extraConfiguration": "",
+     "autoModify": true
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "9l3kYTj1NXhQC6rr",
+   "name": "Requires Activation (Defiance)",
+   "level": null,
+   "automations": [
+    {
+     "name": "Requires Activation (Defiance)",
+     "type": "modifyUsePower",
+     "extraConfiguration": "",
+     "autoModify": true,
+     "stressCost": null
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "BtHqHfO2OoBL2Nux",
+   "name": "Requires Touch (Affliction)",
+   "level": null,
+   "automations": [
+    {
+     "name": "Requires Touch",
+     "type": "modifyRollAttack",
+     "extraConfiguration": "",
+     "attribute": [
+      "fighting"
+     ],
+     "actualDamage": -1,
+     "conditionToApply": null,
+     "bypassArmor": -1,
+     "autoModify": true,
+     "rollBonus": null,
+     "baseDamage": null,
+     "minRange": null,
+     "maxRange": null,
+     "stressCost": null
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "CDCNua0khryhwfgO",
+   "name": "Specific Location (CLAIRVOYANCE)",
+   "level": null,
+   "automations": [
+    {
+     "name": "Specific Location (CLAIRVOYANCE)",
+     "type": "modifyUsePower",
+     "extraConfiguration": "",
+     "autoModify": true
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "D9o1AaR2YgsPUeC5",
+   "name": "Immobilize Only",
+   "level": null,
+   "automations": [],
+   "changes": [],
+   "coverage": "prose"
+  },
+  {
+   "id": "GgVVqykTtQad1R0O",
+   "name": "Exhausting Blast",
+   "level": null,
+   "automations": [
+    {
+     "name": "Exhausting Blast",
+     "type": "modifyRollAttack",
+     "extraConfiguration": "",
+     "attribute": [],
+     "actualDamage": -1,
+     "conditionToApply": null,
+     "bypassArmor": -1,
+     "autoModify": true,
+     "rollBonus": null,
+     "baseDamage": null,
+     "minRange": null,
+     "maxRange": null,
+     "stressCost": 1
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "Gl2OGi7JY2Iqr1F5",
+   "name": "Exhausting Distress",
+   "level": null,
+   "automations": [
+    {
+     "name": "Exhausting Distress",
+     "type": "modifyRollAttack",
+     "extraConfiguration": "",
+     "attribute": [],
+     "actualDamage": -1,
+     "conditionToApply": null,
+     "bypassArmor": -1,
+     "autoModify": true,
+     "rollBonus": null,
+     "baseDamage": null,
+     "minRange": null,
+     "maxRange": null,
+     "stressCost": 1
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "H4ChbiwHZ4pJSn9M",
+   "name": "Windup Strike",
+   "level": null,
+   "automations": [],
+   "changes": [],
+   "coverage": "prose"
+  },
+  {
+   "id": "IHhKpqNHfOakNv7Y",
+   "name": "Requires Touch",
+   "level": null,
+   "automations": [
+    {
+     "name": "Requires Touch",
+     "type": "modifyUsePower",
+     "extraConfiguration": "",
+     "autoModify": true,
+     "stressCost": null
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "IKdJNbLL9YfyZMXc",
+   "name": "Specific Animal Only",
+   "level": null,
+   "automations": [
+    {
+     "name": "Specific Animal Only",
+     "type": "modifyUsePower",
+     "extraConfiguration": "",
+     "autoModify": true
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "JAZJ8PNB12QsPL8v",
+   "name": "Surface Breather",
+   "level": null,
+   "automations": [
+    {
+     "name": "Surface Breather",
+     "type": "modifyUsePower",
+     "extraConfiguration": "",
+     "autoModify": true
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "T75TzsXtS2G37BaQ",
+   "name": "Specific Matter",
+   "level": null,
+   "automations": [
+    {
+     "name": "Specific Matter",
+     "type": "modifyUsePower",
+     "extraConfiguration": "",
+     "autoModify": true
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "Te85SwkPWvnPWD6K",
+   "name": "Parallel Dimensions Only",
+   "level": null,
+   "automations": [
+    {
+     "name": "Parallel Dimensions Only",
+     "type": "modifyUsePower",
+     "extraConfiguration": "",
+     "autoModify": true
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "XFYluFk5bT3mGCTP",
+   "name": "Specific Form",
+   "level": null,
+   "automations": [
+    {
+     "name": "Specific Form",
+     "type": "modifyUsePower",
+     "extraConfiguration": "",
+     "autoModify": true
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "Xk6pCvNuOmpGymSN",
+   "name": "Delayed Summoning",
+   "level": null,
+   "automations": [
+    {
+     "name": "Delayed Summoning",
+     "type": "modifyUsePower",
+     "extraConfiguration": "",
+     "autoModify": true
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "XtB4AZXEqdOQuvh2",
+   "name": "Submersion",
+   "level": null,
+   "automations": [
+    {
+     "name": "Submersion",
+     "type": "modifyUsePower",
+     "extraConfiguration": "",
+     "autoModify": true
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "YrVBEHpO1VmKVEF6",
+   "name": "Reduced Range (Blast)",
+   "level": null,
+   "automations": [
+    {
+     "name": "Reduced Range",
+     "type": "modifyRollAttack",
+     "extraConfiguration": "",
+     "attribute": [],
+     "actualDamage": -1,
+     "conditionToApply": null,
+     "bypassArmor": -1,
+     "autoModify": true,
+     "rollBonus": null,
+     "baseDamage": null,
+     "minRange": 0,
+     "maxRange": 1,
+     "stressCost": null
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "YsmxKCqsnoDX5HTN",
+   "name": "Specific Dimension",
+   "level": null,
+   "automations": [
+    {
+     "name": "Specific Dimension",
+     "type": "modifyUsePower",
+     "extraConfiguration": "",
+     "autoModify": true
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "Ztd3IWetDrC5RCCX",
+   "name": "Bad Luck Only",
+   "level": null,
+   "automations": [
+    {
+     "name": "Bad Luck Only",
+     "type": "modifyUsePower",
+     "extraConfiguration": "",
+     "autoModify": true
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "baRJXCuS0TNNG20e",
+   "name": "Breathing Only",
+   "level": null,
+   "automations": [
+    {
+     "name": "Breathing Only",
+     "type": "modifyUsePower",
+     "extraConfiguration": "",
+     "autoModify": true
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "ccMn6ujLl6Jjhml6",
+   "name": "Specific Location (Teleport)",
+   "level": null,
+   "automations": [
+    {
+     "name": "Specific Location (Teleport)",
+     "type": "modifyUsePower",
+     "extraConfiguration": "",
+     "autoModify": true
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "f7MNWYMpAl2wcMar",
+   "name": "Hypnosis",
+   "level": null,
+   "automations": [
+    {
+     "name": "Hypnosis",
+     "type": "modifyUsePower",
+     "extraConfiguration": "",
+     "autoModify": true
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "g1FnuD4L5jDMvqC7",
+   "name": "Brachiation",
+   "level": null,
+   "automations": [
+    {
+     "name": "Brachiation",
+     "type": "modifyUsePower",
+     "extraConfiguration": "",
+     "autoModify": true
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "gJ2Loq8qpRL6eXDF",
+   "name": "Item Dependent",
+   "level": null,
+   "automations": [
+    {
+     "name": "Item Dependent",
+     "type": "modifyUsePower",
+     "extraConfiguration": "",
+     "autoModify": true
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "ge3Z4hWRnoxfdxvP",
+   "name": "Read Only",
+   "level": null,
+   "automations": [
+    {
+     "name": "Read Only",
+     "type": "modifyUsePower",
+     "extraConfiguration": "",
+     "autoModify": true
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "h4FN4RoqORuqngZM",
+   "name": "Reduced Range (Distress)",
+   "level": null,
+   "automations": [
+    {
+     "name": "Reduced Range",
+     "type": "modifyRollAttack",
+     "extraConfiguration": "",
+     "attribute": [],
+     "actualDamage": -1,
+     "conditionToApply": null,
+     "bypassArmor": -1,
+     "autoModify": true,
+     "rollBonus": null,
+     "baseDamage": null,
+     "minRange": 0,
+     "maxRange": 1,
+     "stressCost": null
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "hHxTknt5Fsg6wh2c",
+   "name": "Requires Activation (Protection)",
+   "level": null,
+   "automations": [
+    {
+     "name": "Requires Activation (Protection)",
+     "type": "modifyUsePower",
+     "extraConfiguration": "",
+     "autoModify": true,
+     "stressCost": null
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "hL7jlo5Vgbvsd1gM",
+   "name": "Specific Sense",
+   "level": null,
+   "automations": [
+    {
+     "name": "Specific Sense",
+     "type": "modifyUsePower",
+     "extraConfiguration": "",
+     "autoModify": true
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "jNTuT6S5iPKjriH3",
+   "name": "Good Luck Only",
+   "level": null,
+   "automations": [
+    {
+     "name": "Good Luck Only",
+     "type": "modifyUsePower",
+     "extraConfiguration": "",
+     "autoModify": true
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "jeuv9IJyCt6oU0MC",
+   "name": "Shrink Only",
+   "level": null,
+   "automations": [
+    {
+     "name": "Shrink Only",
+     "type": "modifyUsePower",
+     "extraConfiguration": "",
+     "autoModify": true
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "kJf0PzBvEt0FzDpu",
+   "name": "Requires Touch (Stun)",
+   "level": null,
+   "automations": [
+    {
+     "name": "Requires Touch",
+     "type": "modifyRollAttack",
+     "extraConfiguration": "",
+     "attribute": [
+      "fighting"
+     ],
+     "actualDamage": -1,
+     "conditionToApply": null,
+     "bypassArmor": -1,
+     "autoModify": true,
+     "rollBonus": null,
+     "baseDamage": null,
+     "minRange": null,
+     "maxRange": null,
+     "stressCost": null
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "nftRZczbZAvwxKjC",
+   "name": "Life Leech",
+   "level": null,
+   "automations": [
+    {
+     "name": "Life Leech",
+     "type": "rollAttribute",
+     "showAsSelection": true,
+     "extraConfiguration": "",
+     "attribute": [
+      "fighting"
+     ],
+     "requireAttribute": true,
+     "canChangeAttribute": true,
+     "rollBonus": 0
+    },
+    {
+     "name": "Life Leech",
+     "type": "modifyUsePower",
+     "extraConfiguration": "",
+     "autoModify": true
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "qXCQsdc6tlqalEcX",
+   "name": "Gliding",
+   "level": null,
+   "automations": [
+    {
+     "name": "Gliding",
+     "type": "modifyUsePower",
+     "extraConfiguration": "",
+     "autoModify": true
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "qbxtuu8JDhQuPNiC",
+   "name": "Reduced Sense",
+   "level": null,
+   "automations": [
+    {
+     "name": "Reduced Sense",
+     "type": "modifyUsePower",
+     "extraConfiguration": "",
+     "autoModify": true
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  },
+  {
+   "id": "rA6S2iY9H6nViqbB",
+   "name": "Continual Emanation",
+   "level": null,
+   "automations": [],
+   "changes": [],
+   "coverage": "prose"
+  },
+  {
+   "id": "xIU1phNQOE9WcjjO",
+   "name": "Grow Only",
+   "level": null,
+   "automations": [
+    {
+     "name": "Grow Only",
+     "type": "modifyUsePower",
+     "extraConfiguration": "",
+     "autoModify": true
+    }
+   ],
+   "changes": [],
+   "coverage": "automation-only"
+  }
+ ],
+ "powerSources": [
+  {
+   "id": "25uBS4YLqFenNZSL",
+   "name": "Freak accident",
+   "level": null,
+   "automations": [],
+   "changes": [],
+   "coverage": "prose"
+  },
+  {
+   "id": "2SItrjTcAkQYG0CK",
+   "name": "Mysterious enhancements",
+   "level": null,
+   "automations": [],
+   "changes": [],
+   "coverage": "prose"
+  },
+  {
+   "id": "3IspomTQ4mv4Damc",
+   "name": "Extragalactic meteorite",
+   "level": null,
+   "automations": [],
+   "changes": [],
+   "coverage": "prose"
+  },
+  {
+   "id": "49pSrdHfqLbJMBMA",
+   "name": "Magical legacy",
+   "level": null,
+   "automations": [],
+   "changes": [],
+   "coverage": "prose"
+  },
+  {
+   "id": "5CJVwuI0w1eSZNeM",
+   "name": "Martian physiology",
+   "level": null,
+   "automations": [],
+   "changes": [],
+   "coverage": "prose"
+  },
+  {
+   "id": "6vhqH7ep2xntdcem",
+   "name": "Spellcasting",
+   "level": null,
+   "automations": [],
+   "changes": [],
+   "coverage": "prose"
+  },
+  {
+   "id": "9HenRmZWjT8GOM9z",
+   "name": "Mystical artifact",
+   "level": null,
+   "automations": [],
+   "changes": [],
+   "coverage": "prose"
+  },
+  {
+   "id": "Ao5fWByqXBJBT19G",
+   "name": "Strange curse",
+   "level": null,
+   "automations": [],
+   "changes": [],
+   "coverage": "prose"
+  },
+  {
+   "id": "AyWzeI8L9R6LgNSe",
+   "name": "Experimental formula",
+   "level": null,
+   "automations": [],
+   "changes": [],
+   "coverage": "prose"
+  },
+  {
+   "id": "BrMGg3M7R9od41vO",
+   "name": "Artificial being",
+   "level": null,
+   "automations": [],
+   "changes": [],
+   "coverage": "prose"
+  },
+  {
+   "id": "DowM9v8AoAHm2R7a",
+   "name": "Chi enlightenment",
+   "level": null,
+   "automations": [],
+   "changes": [],
+   "coverage": "prose"
+  },
+  {
+   "id": "GLO9PmwkzX5TmFa0",
+   "name": "Atlantean physiology",
+   "level": null,
+   "automations": [],
+   "changes": [],
+   "coverage": "prose"
+  },
+  {
+   "id": "HHANb55VDZZ3goF6",
+   "name": "Peerless skill",
+   "level": null,
+   "automations": [],
+   "changes": [],
+   "coverage": "prose"
+  },
+  {
+   "id": "IFoEqm8KdFGzjSLf",
+   "name": "Genetic recoding",
+   "level": null,
+   "automations": [],
+   "changes": [],
+   "coverage": "prose"
+  },
+  {
+   "id": "KFLw5vvIHv7EJk0u",
+   "name": "Mutation",
+   "level": null,
+   "automations": [],
+   "changes": [],
+   "coverage": "prose"
+  },
+  {
+   "id": "KxMZSYzPNtIbsQH4",
+   "name": "Enhanced clone physiology",
+   "level": null,
+   "automations": [],
+   "changes": [],
+   "coverage": "prose"
+  },
+  {
+   "id": "RIkHG7rGKFpKrbdT",
+   "name": "Stellar transformation",
+   "level": null,
+   "automations": [],
+   "changes": [],
+   "coverage": "prose"
+  },
+  {
+   "id": "SMKynARdl0eJiUPJ",
+   "name": "Celestial endowment",
+   "level": null,
+   "automations": [],
+   "changes": [],
+   "coverage": "prose"
+  },
+  {
+   "id": "ZidoAoFSKHWECXjo",
+   "name": "Shadowforce infusion",
+   "level": null,
+   "automations": [],
+   "changes": [],
+   "coverage": "prose"
+  },
+  {
+   "id": "ewOOwY43LV5ETorB",
+   "name": "Divine avatar",
+   "level": null,
+   "automations": [],
+   "changes": [],
+   "coverage": "prose"
+  },
+  {
+   "id": "fFcsPnZ2MZGWFfX8",
+   "name": "Ley line connection",
+   "level": null,
+   "automations": [],
+   "changes": [],
+   "coverage": "prose"
+  },
+  {
+   "id": "gc0T6DrsxdsVSVUg",
+   "name": "Ingenious creation",
+   "level": null,
+   "automations": [],
+   "changes": [],
+   "coverage": "prose"
+  },
+  {
+   "id": "iQG24ReyNO619Upc",
+   "name": "Scientific genius",
+   "level": null,
+   "automations": [],
+   "changes": [],
+   "coverage": "prose"
+  },
+  {
+   "id": "js1dOodgDQzmthr0",
+   "name": "Half-Viltrumite physiology",
+   "level": null,
+   "automations": [],
+   "changes": [],
+   "coverage": "prose"
+  },
+  {
+   "id": "kUINhir8QmJsaXqC",
+   "name": "Techno-organic body",
+   "level": null,
+   "automations": [],
+   "changes": [],
+   "coverage": "prose"
+  },
+  {
+   "id": "lcmwjFpWnDySN57b",
+   "name": "Weapons proficiency",
+   "level": null,
+   "automations": [],
+   "changes": [],
+   "coverage": "prose"
+  },
+  {
+   "id": "mMnSv8WcimQIxUpM",
+   "name": "Alien device",
+   "level": null,
+   "automations": [],
+   "changes": [],
+   "coverage": "prose"
+  },
+  {
+   "id": "q2nmjuFTVNs3bYDD",
+   "name": "Mythic heritage",
+   "level": null,
+   "automations": [],
+   "changes": [],
+   "coverage": "prose"
+  },
+  {
+   "id": "rP8xhYY4QoC5f5Ua",
+   "name": "Superpowered bloodline",
+   "level": null,
+   "automations": [],
+   "changes": [],
+   "coverage": "prose"
+  },
+  {
+   "id": "rRffefl1SxqpobWp",
+   "name": "Irradiated blood",
+   "level": null,
+   "automations": [],
+   "changes": [],
+   "coverage": "prose"
+  },
+  {
+   "id": "rjPUE5ILuDMNBTIc",
+   "name": "Vampirism",
+   "level": null,
+   "automations": [],
+   "changes": [],
+   "coverage": "prose"
+  },
+  {
+   "id": "royjXu9x8S4DiFsM",
+   "name": "Demonic physiology",
+   "level": null,
+   "automations": [],
+   "changes": [],
+   "coverage": "prose"
+  },
+  {
+   "id": "tinjQcoHvGtBwRAg",
+   "name": "Extraterrestrial physiology",
+   "level": null,
+   "automations": [],
+   "changes": [],
+   "coverage": "prose"
+  },
+  {
+   "id": "wb8V8dUil2ueO58l",
+   "name": "Parasitic alien",
+   "level": null,
+   "automations": [],
+   "changes": [],
+   "coverage": "prose"
+  },
+  {
+   "id": "xDuwW5m7L3N9yHI0",
+   "name": "Cutting-edge inventions",
+   "level": null,
+   "automations": [],
+   "changes": [],
+   "coverage": "prose"
+  },
+  {
+   "id": "xI5g2g7Qtro8QxEI",
+   "name": "Otherworldly pact",
+   "level": null,
+   "automations": [],
+   "changes": [],
+   "coverage": "prose"
+  }
+ ]
+}

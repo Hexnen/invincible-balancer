@@ -1,0 +1,597 @@
+{
+ "power:Blast": {
+  "modelled": "full",
+  "ignored": [
+   "Disarm stunt",
+   "Special/own stunts",
+   "line of fire / cover"
+  ],
+  "notes": "Damage/range 3/3,4/4,5/5,6/6; shooting attack, full action, Agility; stunts Double Damage, Deadly Hit (sharp only), Trick Shot, Suppressed. Score = expected damage after armor with a dodge discount. engine pays Offer.stress and the action cost; run() resolves the attack locally (api.roll/api.hit, local dodge) because the CONTRACT has no shoot resolver",
+  "needs": [
+   "api.shoot(state, attacker, target, spec): a core resolver for power attacks (dodge decision, stunt choice, area effect)",
+   "api.defend(def, kind) for the dodge/block decision (local fallback: always dodge when a quick interrupt is free)",
+   "api.spendAction(c, 'quick') (local fallback mutates c.turn)"
+  ],
+  "tests": [
+   "Blast basic: Damage 3, Range 0/3",
+   "Blast major: Damage 4, Range 0/4",
+   "Blast massive: Damage 5, Range 0/5",
+   "Blast monstrous: Damage 6, Range 0/6",
+   "Blast: Double Damage stunt doubles before armor (Damage 4 x2 - Armor 2 = 6)",
+   "Blast: armor 5 stops a Damage 3 shot",
+   "Blast: score is an expected damage and drops with armor",
+   "Blast: Trick Shot hits another enemy in the zone for base damage"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Blast"
+ },
+ "power:Distress": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Damage/range 3/3..6/6; damage left after armor becomes stress via api.hit(..., stress:true). Only Double Damage stunt. engine pays Offer.stress and the action cost; run() resolves the attack locally (api.roll/api.hit, local dodge) because the CONTRACT has no shoot resolver",
+  "needs": [
+   "api.hit must accept stress:true (convert remaining damage to Resolve, apply armorBonus hooks incl. Defiance)"
+  ],
+  "tests": [
+   "Distress basic: Damage 3, Range 0/3, damage becomes stress",
+   "Distress major: Damage 4, Range 0/4, damage becomes stress",
+   "Distress massive: Damage 5, Range 0/5, damage becomes stress",
+   "Distress monstrous: Damage 6, Range 0/6, damage becomes stress",
+   "Distress: armor reduces the stress, hit is flagged stress",
+   "Distress: Double Damage is the only stunt (extra stress)"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Distress"
+ },
+ "power:Stun": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Shooting Damage 3, range 0/3; no damage; if the (doubled) 3 beats armor the target rolls PRESENCE (no action) or gets status stunned (loses next turn, no interrupts). Huge immune. Only Double Damage.",
+  "needs": [
+   "engine must run statusModels.stunned.onTurnStart/onTurnEnd for every combatant carrying that status (or skip the turn itself) and offer no interrupts meanwhile",
+   "api.roll opts noStatusPenalty/source/mental are passed through to the engine (Defiance reads source/mental)"
+  ],
+  "tests": [
+   "Stun: Damage 3, Range 0/3; penetrating hit + failed PRESENCE = stunned, no interrupts",
+   "Stun: passing the PRESENCE roll leaves the target unaffected",
+   "Stun: armor 3 blocks Damage 3, Double Damage (6) penetrates armor 5",
+   "Stun: huge creatures are immune",
+   "stunned status: skips the whole turn and clears after it"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Stun"
+ },
+ "power:Affliction": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Shooting Damage 3, range 0/1; no damage; if it beats armor: status afflicted {penalty 3, movementFull}. Victim shakes it off with PRESENCE (with penalty) once per round on its own turn (statusModels.afflicted.onTurnStart). Only Double Damage.",
+  "needs": [
+   "engine must apply statusModels.afflicted.diceBonus to ALL attribute rolls of the victim and make movement a full action while status.data.movementFull",
+   "engine must call statusModels.afflicted.onTurnStart at the victim's turn start"
+  ],
+  "tests": [
+   "Affliction: Damage 3, Range 0/1; penetrating hit gives -3 dice and full-action movement",
+   "Affliction: armor 3 blocks it, no stunts besides Double Damage",
+   "afflicted status: -3 dice on attribute rolls (not on the shake-off roll) and PRESENCE shake-off removes it"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Affliction"
+ },
+ "power:Snare": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Shooting range 0/1, no damage, no stunts; hit => status immobilised {penalty 2/3/4/5, moveOnly}; huge immune; break free = STRENGTH roll with penalty, full action (statusModels.immobilised.offers). [F1] An immobilised combatant is offered no shooting / slugfest attack of any kind (powers, talents, gear): central guard in shared.mjs guardReg, applied to every model's offers; Immobilize Only blocks movement only.",
+  "needs": [
+   "engine must list statusModels.immobilised.offers(c,state) among the victim's offers and refuse move/slugfest/shoot offers while the status exists (moveOnly: only move)"
+  ],
+  "tests": [
+   "Snare basic: range 0/1, break free with -2 dice",
+   "Snare major: range 0/1, break free with -3 dice",
+   "Snare massive: range 0/1, break free with -4 dice",
+   "Snare monstrous: range 0/1, break free with -5 dice",
+   "Snare: huge creatures immune, no stunts",
+   "Snare: break free is a full STRENGTH roll with the penalty; success removes the status",
+   "Snare/Stun: an immobilised or stunned attacker gets no attack offers"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Snare",
+  "fixes": [
+   "F1"
+  ],
+  "regression": "engine/effects/test-fixes.mjs"
+ },
+ "power:Strike": {
+  "modelled": "full",
+  "ignored": [
+   "Knockback/Bang Heads/Trap/Disarm stunts in my local slugfest (only Double Damage and Deadly Hit)",
+   "weapon damage replacing slugfest damage"
+  ],
+  "notes": "Slugfest damage +1/+2/+3/+4 via c.slugfestBonus (max rule with Emanation/Size Alteration through setSlugfestSource). Offers: 'Strike:armor-half' (1 stress, effective armor ceil(armor/2)), Piercing Strike, Windup, Sudden Strike interrupt, Toxic Strike via onAttackResolved. Deadly Strike sets c.flags.sharp.slugfest. [F6] 'Strike:armor-half' (1 stress, halve armor) is PACK-ONLY: offered only with state.options.packOnly.strikeHalve (default off); the book text is just +Slugfest Damage. [F15] Piercing Strike is a zero-cost stunt paid on a hit, never on a miss. [F4] the best-of rule with Emanation / Size Alteration is shared.mjs recomputeSlugfest.",
+  "needs": [
+   "Size Alteration agent must use setSlugfestSource(c,'Size Alteration',n) (exported from attack-defense.mjs) or write c.flags.slugfestSources so the no-stacking rule holds",
+   "engine must treat c.slugfestBonus as a DAMAGE bonus added to ceil(STR/2) and read c.flags.sharp.slugfest to mark its own slugfest attacks sharp",
+   "api.crit(target, rollBonus) for Deadly Hit (fallback pushes {source:'deadly-hit', roll} on target.crits)"
+  ],
+  "tests": [
+   "Strike basic: Slugfest Damage +1",
+   "Strike major: Slugfest Damage +2",
+   "Strike massive: Slugfest Damage +3",
+   "Strike monstrous: Slugfest Damage +4",
+   "Strike: Emanation/Strike/Size Alteration do not stack, the best counts",
+   "Strike: 1 stress halves armor (armor 4 -> 2) for one attack",
+   "Piercing Strike: 1 stress, armor completely ignored"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Strike",
+  "fixes": [
+   "F4",
+   "F6",
+   "F15"
+  ],
+  "regression": "engine/effects/test-fixes.mjs"
+ },
+ "power:Emanation": {
+  "modelled": "full",
+  "ignored": [
+   "touch damage of the plain/continual aura (the book gives no number)",
+   "damage to objects"
+  ],
+  "notes": "Quick action (also interrupt) toggles the aura: slugfest damage +2 (Potent +3 and 4 damage to anyone who hits you in slugfest/grapple), shared max-rule; Continual Emanation always on. [F4] Emanation switched on after Size Alteration was used is best-of (shared.mjs): STR-4 hero grown to 6 then Emanation +2 = damage 4, not 5.",
+  "needs": [],
+  "tests": [
+   "Emanation: Slugfest Damage +2, quick action to activate (also as interrupt)",
+   "Potent Emanation: +3 slugfest damage and attackers touching you take 4 damage",
+   "Continual Emanation: always active from the start, no activation offer",
+   "Strike: Emanation/Strike/Size Alteration do not stack, the best counts"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Emanation",
+  "fixes": [
+   "F4"
+  ],
+  "regression": "engine/effects/test-fixes.mjs"
+ },
+ "power:Protection": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Armor 2/3/4/5 through armorBonus (single best armor). Boosts Energy Absorption, Redirecting Blast, Impervious live in this model; limit Requires Activation (flags.protectionOn, quick offer + interrupt offer).",
+  "needs": [
+   "engine must call modifyIncoming/armorBonus of ALL powers of the defender (Protection reads ctx.api)"
+  ],
+  "tests": [
+   "Protection basic: Armor 2",
+   "Protection major: Armor 3",
+   "Protection massive: Armor 4",
+   "Protection monstrous: Armor 5",
+   "Protection: best single armor, not additive with gear armor"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Protection"
+ },
+ "power:Barrier": {
+  "modelled": "full",
+  "ignored": [
+   "dismissal and the time limit (treated as: rest of the scene)"
+  ],
+  "notes": "Quick action (self or ally in zone, also interrupt): status 'barrier' {armor 3/4/5/6, owner}; max 3/4/5/6 at once; breached (removed) once damage gets through; barriers stack as layers. Own barriers are handled by this model, barriers on allies by statusModels.barrier.",
+  "needs": [
+   "engine must run statusModels.barrier.armorBonus/onDamaged for statuses on the defender so barriers on allies work; 'attacked' interrupt events should carry event.target (defaults to c)",
+   "api.hit must call onDamaged with the damage actually taken (number or {taken})"
+  ],
+  "tests": [
+   "Barrier basic: Armor 3, up to 3 barriers",
+   "Barrier major: Armor 4, up to 4 barriers",
+   "Barrier massive: Armor 5, up to 5 barriers",
+   "Barrier monstrous: Armor 6, up to 6 barriers",
+   "Barrier: breached once (damage gets through) and consumed; fully absorbed hit leaves it",
+   "Barrier: can be raised on an ally in the zone (quick), counted against the cap; barrier statusModel gives the ally the armor",
+   "Barrier: interrupt offer when an ally in the zone is attacked"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Barrier"
+ },
+ "power:Defiance": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Armor 3/4/5/6 only against stress hits from an outside attacker (hit.stress && hit.from); +3..+6 dice on 'resist' rolls whose source is Stun/Mind Control/Telepathy/Affliction/Illusion or roll.mental; Requires Activation limit. [F2] the +dice need roll.source in MIND_POWERS: Stun, Mind Control, Illusion, Telepathy, Affliction now pass it (Light / Sound blinding, Electricity shocks, Nullification are not mind-altering and do not). Banter is an opposed roll, not an attack that inflicts stress: Defiance armor does not apply (reading, suspicion 3).",
+  "needs": [
+   "Mind Control / Telepathy / Illusion models of other agents should pass api.roll option source:'<power name>' (or mental:true) on the target's resist roll"
+  ],
+  "tests": [
+   "Defiance basic: Armor 3 vs stress attacks, +3 dice to resist mind powers",
+   "Defiance major: Armor 4 vs stress attacks, +4 dice to resist mind powers",
+   "Defiance massive: Armor 5 vs stress attacks, +5 dice to resist mind powers",
+   "Defiance monstrous: Armor 6 vs stress attacks, +6 dice to resist mind powers",
+   "Defiance: a Distress hit is reduced by Defiance armor; PRESENCE vs Stun gets the dice bonus"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Defiance",
+  "fixes": [
+   "F2"
+  ],
+  "regression": "engine/effects/test-fixes.mjs"
+ },
+ "power:Regeneration": {
+  "modelled": "full",
+  "ignored": [
+   "critical injury healing time (outside an action scene)",
+   "post-scene recovery"
+  ],
+  "notes": "Heals 1 Health at the start of each own turn.",
+  "needs": [],
+  "tests": [
+   "Regeneration: heals 1 Health at the start of each own turn"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Regeneration"
+ },
+ "power:Immunity": {
+  "modelled": "partial",
+  "ignored": [
+   "GM approval of what counts",
+   "non-damage effects of the source"
+  ],
+  "notes": "Zeroes damage from the declared non-kinetic source (power entry .element or c.flags.immuneTo) matched against hit.element; Full Immunity boost = any non-kinetic element.",
+  "needs": [
+   "adapter must put the chosen source in power.element; non-kinetic attacks must carry hit.element (e.g. 'fire'); a hit without it counts as kinetic"
+  ],
+  "tests": [
+   "Immunity: zeroes damage from the named non-kinetic source only",
+   "Full Immunity: every non-kinetic source, still not fists or bullets"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Immunity"
+ },
+ "power:Adaptation": {
+  "modelled": "partial",
+  "ignored": [
+   "non-damage adaptations (breathing, darkness vision, gills)",
+   "diseases outside combat"
+  ],
+  "notes": "Full action + 1 stress adaptation to the scene hazard (state.hazard); damage with hit.environment === hazard is zeroed. Offered only when a hazard is declared.",
+  "needs": [
+   "scenarios must set state.hazard and hit.environment if environment damage should be simulated"
+  ],
+  "tests": [
+   "Adaptation: full action, 1 stress, makes the hero immune to the declared hazard"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Adaptation"
+ },
+ "power:Immortality": {
+  "modelled": "partial",
+  "ignored": [
+   "conditions where the hero stays dead",
+   "extra damage while the body repairs",
+   "not ageing"
+  ],
+  "notes": "Dying does not stick: restores Health/Resolve and clears crits after the level's delay (monstrous: 30 rounds; weeks/days/hours never inside a scene). Custom hook onDeath plus onRoundStart.",
+  "needs": [
+   "engine must call model.onDeath(c,state,ctx) when a combatant dies (hook not in the CONTRACT) or leave c.dead set and call onRoundStart; state.round must exist"
+  ],
+  "tests": [
+   "Immortality: dies and returns (monstrous after a few minutes = 30 rounds, lower levels not within a scene)"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Immortality"
+ },
+ "boost:Multiple Snares": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Lives in the Snare model (ctx.boosts). Second offer 'Snare:multi': one attack roll, up to 3 opponents in range 0/1, each dodges separately.",
+  "needs": [],
+  "tests": [
+   "Multiple Snares: one roll, up to 3 opponents"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Snare (boost Multiple Snares)"
+ },
+ "boost:Toxic Strike": {
+  "modelled": "partial",
+  "ignored": [
+   "only slugfest hits resolved by this model or reported through onAttackResolved"
+  ],
+  "notes": "Lives in the Strike model (ctx.boosts). Damaging slugfest hit applies status toxic; victim rolls STRENGTH at each turn start (statusModels.toxic): fail = 1 damage ignoring armor, success ends it, broken ends it.",
+  "needs": [
+   "engine must call onAttackResolved with {kind:'slugfest', taken|damage, target} for its own slugfest attacks and run statusModels.toxic.onTurnStart/onBroken"
+  ],
+  "tests": [
+   "Toxic Strike: damaging slugfest hit leaves toxic; STRENGTH fail = 1 damage ignoring armor; success ends it"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Strike (boost Toxic Strike)"
+ },
+ "boost:Deadly Strike": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Lives in the Strike model (ctx.boosts). c.flags.sharp.slugfest = true; a spare six => Deadly Hit.",
+  "needs": [
+   "engine slugfest must read c.flags.sharp.slugfest"
+  ],
+  "tests": [
+   "Deadly Strike: slugfest damage sharp, spare six causes a critical injury"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Strike (boost Deadly Strike)"
+ },
+ "boost:Piercing Strike": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Lives in the Strike model (ctx.boosts). Offer 'Strike:piercing' costs 1 stress and ignores armor (Knockback damage unaffected). [F15] zero-cost stunt: the 1 stress is paid only when the slugfest attack hits an armored target (the core decides on the hit); the old pre-paid 'Strike:piercing' offer is gone.",
+  "needs": [],
+  "tests": [
+   "Piercing Strike: 1 stress, armor completely ignored"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Strike (boost Piercing Strike)",
+  "fixes": [
+   "F15"
+  ],
+  "regression": "engine/effects/test-fixes.mjs"
+ },
+ "boost:Sudden Strike": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Lives in the Strike model (ctx.boosts). interrupts(): on attacked kind slugfest/grapple/charge, quick interrupt slugfest attack for 1 stress, resolved before the incoming attack.",
+  "needs": [],
+  "tests": [
+   "Sudden Strike: quick interrupt slugfest attack for 1 stress when attacked in slugfest"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Strike (boost Sudden Strike)"
+ },
+ "boost:Potent Affliction": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Lives in the Affliction model (ctx.boosts). Penalty -4 instead of -3.",
+  "needs": [],
+  "tests": [
+   "Potent Affliction: -4 dice"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Affliction (boost Potent Affliction)"
+ },
+ "boost:Mental Affliction": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Lives in the Affliction model (ctx.boosts). Roll best of agility/reason/intuition/presence; armor has no effect.",
+  "needs": [],
+  "tests": [
+   "Mental Affliction: mental attribute, ignores armor"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Affliction (boost Mental Affliction)"
+ },
+ "boost:Potent Emanation": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Lives in the Emanation model (ctx.boosts). +3 slugfest damage, attackers who hit you in slugfest take 4 damage (armor applies).",
+  "needs": [],
+  "tests": [
+   "Potent Emanation: +3 slugfest damage and attackers touching you take 4 damage"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Emanation (boost Potent Emanation)"
+ },
+ "boost:Mental Stun": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Lives in the Stun model (ctx.boosts). Best of agility/reason/intuition/presence; armor ignored.",
+  "needs": [],
+  "tests": [
+   "Mental Stun: mental attribute allowed and armor ignored"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Stun (boost Mental Stun)"
+ },
+ "boost:Potent Stun": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Lives in the Stun model (ctx.boosts). -2 dice on the PRESENCE roll.",
+  "needs": [],
+  "tests": [
+   "Potent Stun: -2 dice to the PRESENCE roll"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Stun (boost Potent Stun)"
+ },
+ "boost:Burst Effect (Blast)": {
+  "modelled": "full",
+  "ignored": [
+   "areas larger than one zone"
+  ],
+  "notes": "Lives in the Blast model (ctx.boosts). Offer 'Blast:burst', 1 stress; one roll, every non-shooter in the target zone (allies too) takes base damage, each dodges on its own.",
+  "needs": [],
+  "tests": [
+   "Burst Effect (Blast): costs 1 stress and hits everyone in the target zone"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Blast (boost Burst Effect (Blast))"
+ },
+ "boost:Burst Effect (Distress)": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Lives in the Distress model (ctx.boosts). Offer 'Distress:burst', 1 stress; the whole target zone takes the stress.",
+  "needs": [],
+  "tests": [
+   "Burst Effect (Distress): 1 stress, whole zone takes stress"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Distress (boost Burst Effect (Distress))"
+ },
+ "boost:Deadly Blast": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Lives in the Blast model (ctx.boosts). Blast damage is sharp: a spare six => Deadly Hit.",
+  "needs": [
+   "api.crit (see Strike)"
+  ],
+  "tests": [
+   "Deadly Blast: damage is sharp and a spare six triggers Deadly Hit (critical injury)"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Blast (boost Deadly Blast)"
+ },
+ "boost:Mental Distress": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Lives in the Distress model (ctx.boosts). Any mental attribute; armor has no effect.",
+  "needs": [],
+  "tests": [
+   "Mental Distress: any mental attribute, armor has no effect"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Distress (boost Mental Distress)"
+ },
+ "boost:Quick Blast": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Lives in the Blast model (ctx.boosts). interrupts(): on attacked kind 'shooting', quick interrupt shooting attack at the attacker for 1 stress. Fires before the incoming attack resolves.",
+  "needs": [
+   "engine must collect interrupts() before the attacker rolls and pay the quick action/stress"
+  ],
+  "tests": [
+   "Quick Blast: quick interrupt shooting attack for 1 stress, only when shot at"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Blast (boost Quick Blast)"
+ },
+ "boost:Energy Absorption": {
+  "modelled": "partial",
+  "ignored": [
+   "dice are spent per attack, not per individual roll (block/dodge keep them until turn end)"
+  ],
+  "notes": "Lives in the Protection model (ctx.boosts). Absorbed damage (min(hit, armor) when Protection is the armor in use) becomes dice for fighting/strength/agility rolls until the end of the owner's next turn; stacks; all spent after the owner's next attack.",
+  "needs": [
+   "engine calls onAttackResolved for the owner's own attacks"
+  ],
+  "tests": [
+   "Energy Absorption: absorbed damage becomes bonus dice for FIGHTING/STRENGTH/AGILITY, lost after the next turn"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Protection (boost Energy Absorption)"
+ },
+ "boost:Redirecting Blast": {
+  "modelled": "partial",
+  "ignored": [
+   "player choice not to fire (always fires if affordable)",
+   "stunts"
+  ],
+  "notes": "Lives in the Protection model (ctx.boosts). Automatic quick-interrupt shooting attack (Agility, range 0/3, damage = absorbed) fired from modifyIncoming when >=1 point was absorbed [F14] and a quick interrupt is free.",
+  "needs": [],
+  "tests": [
+   "Redirecting Blast: absorbing >=1 damage triggers a quick-interrupt shot (Damage = absorbed, Range 0/3)"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Protection (boost Redirecting Blast)"
+ },
+ "boost:Impervious": {
+  "modelled": "partial",
+  "ignored": [
+   "critical injury suppression is the engine's job (reads c.flags.impervious)"
+  ],
+  "notes": "Lives in the Protection model (ctx.boosts). Sets c.flags.impervious; local Deadly Hit skips impervious targets.",
+  "needs": [
+   "engine crit table must ignore effects unless the roll is >= 12 when target.flags.impervious"
+  ],
+  "tests": [
+   "Impervious: sets the impervious flag (no critical effects below 12, immune to Deadly Hit)"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Protection (boost Impervious)"
+ },
+ "boost:Full Immunity": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Lives in the Immunity model (ctx.boosts). Any hit with a non-kinetic hit.element is zeroed.",
+  "needs": [
+   "attacks need hit.element"
+  ],
+  "tests": [
+   "Full Immunity: every non-kinetic source, still not fists or bullets"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Immunity (boost Full Immunity)"
+ },
+ "limit:Immobilize Only": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Lives in the Snare model (ctx.limits). status data.moveOnly=true: victim may act, only movement is blocked until broken free.",
+  "needs": [
+   "engine must honour status.data.moveOnly"
+  ],
+  "tests": [
+   "Immobilize Only: status marked move-only"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Snare (limit Immobilize Only)"
+ },
+ "limit:Exhausting Blast": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Lives in the Blast model (ctx.limits). +1 to Offer.stress of every Blast offer.",
+  "needs": [],
+  "tests": [
+   "Exhausting Blast: +1 stress on every use"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Blast (limit Exhausting Blast)"
+ },
+ "limit:Exhausting Distress": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Lives in the Distress model (ctx.limits). +1 to Offer.stress of every Distress offer.",
+  "needs": [],
+  "tests": [
+   "Exhausting Distress: +1 stress"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Distress (limit Exhausting Distress)"
+ },
+ "limit:Windup Strike": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Lives in the Strike model (ctx.limits). Strike bonus applies only after the quick 'Strike:windup' offer and is dropped at turn end or after the attack.",
+  "needs": [],
+  "tests": [
+   "Windup Strike: bonus only after a quick windup, lost at turn end"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Strike (limit Windup Strike)"
+ },
+ "limit:Requires Touch (Affliction)": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Lives in the Affliction model (ctx.limits). Slugfest attack (Fighting, range 0/0, blocked not dodged); Damage stays 3.",
+  "needs": [],
+  "tests": [
+   "Requires Touch (Affliction): slugfest, range 0/0"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Affliction (limit Requires Touch (Affliction))"
+ },
+ "limit:Requires Touch (Stun)": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Lives in the Stun model (ctx.limits). Slugfest attack (Fighting, range 0/0); Damage stays 3.",
+  "needs": [],
+  "tests": [
+   "Requires Touch (Stun): slugfest attack, range 0/0, Fighting"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Stun (limit Requires Touch (Stun))"
+ },
+ "limit:Reduced Range (Blast)": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Lives in the Blast model (ctx.limits). Range 0/1 at every level.",
+  "needs": [],
+  "tests": [
+   "Reduced Range (Blast): range 0/1 regardless of level"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Blast (limit Reduced Range (Blast))"
+ },
+ "limit:Reduced Range (Distress)": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Lives in the Distress model (ctx.limits). Range 0/1 at every level.",
+  "needs": [],
+  "tests": [
+   "Reduced Range (Distress): 0/1"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Distress (limit Reduced Range (Distress))"
+ },
+ "limit:Requires Activation (Defiance)": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Lives in the Defiance model (ctx.limits). No effect until a quick activation (own turn or interrupt); lasts the scene.",
+  "needs": [],
+  "tests": [
+   "Requires Activation (Defiance): inactive gives nothing; quick activation (interrupt allowed)"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Defiance (limit Requires Activation (Defiance))"
+ },
+ "limit:Requires Activation (Protection)": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Lives in the Protection model (ctx.limits). No armor until a quick activation (own turn or interrupt); lasts the scene.",
+  "needs": [],
+  "tests": [
+   "Requires Activation (Protection): no armor until activated (quick, interrupt allowed)"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Protection (limit Requires Activation (Protection))"
+ },
+ "limit:Continual Emanation": {
+  "modelled": "full",
+  "ignored": [
+   "touch damage to unprotected creatures (no number in the book)"
+  ],
+  "notes": "Lives in the Emanation model (ctx.limits). Aura always on from setup, no toggle offers.",
+  "needs": [],
+  "tests": [
+   "Continual Emanation: always active from the start, no activation offer"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Emanation (limit Continual Emanation)"
+ }
+}

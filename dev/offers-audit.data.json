@@ -1,0 +1,3465 @@
+{
+ "fights": 500,
+ "baseline": [
+  "release",
+  "attack:weapon:Handgun",
+  "breakfree"
+ ],
+ "result": {
+  "power:Blast": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "Blast": {
+     "label": "Blast",
+     "available": 1762,
+     "chosen": 1523
+    }
+   }
+  },
+  "power:Distress": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "Distress": {
+     "label": "Distress",
+     "available": 2925,
+     "chosen": 2068
+    }
+   }
+  },
+  "power:Stun": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "Stun": {
+     "label": "Stun",
+     "available": 1695,
+     "chosen": 281
+    }
+   }
+  },
+  "power:Affliction": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "Affliction": {
+     "label": "Affliction",
+     "available": 1703,
+     "chosen": 819
+    }
+   }
+  },
+  "power:Snare": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "Snare": {
+     "label": "Snare",
+     "available": 1702,
+     "chosen": 649
+    }
+   }
+  },
+  "power:Strike": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "Strike:armor-half": {
+     "label": "Strike (armor halved)",
+     "available": 589,
+     "chosen": 22
+    }
+   }
+  },
+  "power:Emanation": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "Emanation:on": {
+     "label": "Activate Emanation",
+     "available": 686,
+     "chosen": 332
+    },
+    "int:Emanation:on": {
+     "label": "Activate Emanation",
+     "available": 86,
+     "chosen": 59
+    }
+   }
+  },
+  "power:Protection": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "breaktrap": {
+     "label": "break out",
+     "available": 11,
+     "chosen": 8
+    }
+   }
+  },
+  "power:Defiance": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "power:Barrier": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "Barrier:ally": {
+     "label": "Barrier (ally)",
+     "available": 601,
+     "chosen": 412
+    },
+    "Barrier:self": {
+     "label": "Barrier (self)",
+     "available": 3231,
+     "chosen": 1137
+    },
+    "breaktrap": {
+     "label": "break out",
+     "available": 4,
+     "chosen": 2
+    },
+    "int:Barrier:interrupt:self": {
+     "label": "Barrier (self)",
+     "available": 468,
+     "chosen": 376
+    }
+   }
+  },
+  "power:Regeneration": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "power:Immunity": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "power:Adaptation": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "power:Immortality": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "power:Action Plan": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "challenge:Action Plan": {
+     "label": "Action Plan (challenge)",
+     "available": 3346,
+     "chosen": 0
+    },
+    "plan:attack": {
+     "label": "Action Plan (attack)",
+     "available": 3346,
+     "chosen": 1085
+    },
+    "plan:defend": {
+     "label": "Action Plan (defend)",
+     "available": 3346,
+     "chosen": 0
+    },
+    "plan:misdirect": {
+     "label": "Action Plan (misdirect)",
+     "available": 3346,
+     "chosen": 0
+    }
+   }
+  },
+  "power:Animal Control": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "challenge:Animal Control": {
+     "label": "Animal Control (challenge)",
+     "available": 3376,
+     "chosen": 0
+    }
+   }
+  },
+  "power:Cold Control": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "challenge:Cold Control": {
+     "label": "Cold Control (challenge)",
+     "available": 3244,
+     "chosen": 0
+    },
+    "cold:barrier": {
+     "label": "Cold Control: ice barrier (Armor 3)",
+     "available": 2715,
+     "chosen": 162
+    },
+    "cold:barrier-ally": {
+     "label": "Cold Control: ice barrier on an ally",
+     "available": 475,
+     "chosen": 292
+    },
+    "cold:immobilise": {
+     "label": "Cold Control: freeze in place",
+     "available": 1833,
+     "chosen": 106
+    },
+    "cold:shoot": {
+     "label": "Cold Control: ice shot",
+     "available": 1775,
+     "chosen": 1138
+    }
+   }
+  },
+  "power:Darkness Control": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "challenge:Darkness Control": {
+     "label": "Darkness Control (challenge)",
+     "available": 3394,
+     "chosen": 0
+    },
+    "darkness:cast": {
+     "label": "Darkness Control: darkness over 1 zone(s)",
+     "available": 256,
+     "chosen": 212
+    }
+   }
+  },
+  "power:Dimensional Travel": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "challenge:Dimensional Travel": {
+     "label": "Dimensional Travel (challenge)",
+     "available": 3365,
+     "chosen": 0
+    },
+    "dimension:retreat": {
+     "label": "Dimensional Travel: leave the fight",
+     "available": 4670,
+     "chosen": 7
+    }
+   }
+  },
+  "power:Earthquake": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "challenge:Earthquake": {
+     "label": "Earthquake (challenge)",
+     "available": 3437,
+     "chosen": 0
+    },
+    "earthquake:quake": {
+     "label": "Earthquake: Damage 2 over 1 zone(s)",
+     "available": 260,
+     "chosen": 247
+    }
+   }
+  },
+  "power:Electricity Control": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "challenge:Electricity Control": {
+     "label": "Electricity Control (challenge)",
+     "available": 2737,
+     "chosen": 0
+    },
+    "electricity:shock": {
+     "label": "Electricity Control: shock",
+     "available": 1411,
+     "chosen": 1175
+    },
+    "electricity:stun": {
+     "label": "Electricity Control: stun",
+     "available": 1467,
+     "chosen": 39
+    }
+   }
+  },
+  "power:Fire Control": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "challenge:Fire Control": {
+     "label": "Fire Control (challenge)",
+     "available": 3376,
+     "chosen": 0
+    },
+    "fire:intensify": {
+     "label": "Fire Control: raise Intensity +6",
+     "available": 3376,
+     "chosen": 0
+    }
+   }
+  },
+  "power:Gravity Control": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "challenge:Gravity Control": {
+     "label": "Gravity Control (challenge)",
+     "available": 2954,
+     "chosen": 0
+    },
+    "gravity:increase": {
+     "label": "Gravity Control: increase gravity",
+     "available": 244,
+     "chosen": 242
+    },
+    "gravity:reduce": {
+     "label": "Gravity Control: reduce gravity",
+     "available": 505,
+     "chosen": 95
+    }
+   }
+  },
+  "power:Guidance": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "challenge:Guidance": {
+     "label": "Guidance (challenge)",
+     "available": 3330,
+     "chosen": 0
+    },
+    "guidance:inspire": {
+     "label": "Guidance: inspire allies",
+     "available": 3330,
+     "chosen": 943
+    }
+   }
+  },
+  "power:Illusion": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "challenge:Illusion": {
+     "label": "Illusion (challenge)",
+     "available": 3371,
+     "chosen": 0
+    },
+    "illusion:cast": {
+     "label": "Illusion: fool a target",
+     "available": 1628,
+     "chosen": 791
+    }
+   }
+  },
+  "power:Light Control": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "challenge:Light Control": {
+     "label": "Light Control (challenge)",
+     "available": 3369,
+     "chosen": 0
+    },
+    "light:beam": {
+     "label": "light: blinding beam",
+     "available": 1626,
+     "chosen": 153
+    }
+   }
+  },
+  "power:Luck Control": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "challenge:Luck Control": {
+     "label": "Luck Control (challenge)",
+     "available": 3800,
+     "chosen": 0
+    },
+    "int:luck:hex": {
+     "label": "Luck Control: -2 dice on the attacker",
+     "available": 224,
+     "chosen": 175
+    },
+    "luck:boon": {
+     "label": "Luck Control: +4 dice for an ally",
+     "available": 1225,
+     "chosen": 962
+    }
+   }
+  },
+  "power:Magnetism Control": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "challenge:Magnetism Control": {
+     "label": "Magnetism Control (challenge)",
+     "available": 2494,
+     "chosen": 0
+    },
+    "magnetism:immobilise": {
+     "label": "Magnetism Control: pin with metal",
+     "available": 1664,
+     "chosen": 47
+    },
+    "magnetism:shoot": {
+     "label": "Magnetism Control: metal projectile",
+     "available": 1607,
+     "chosen": 1356
+    }
+   }
+  },
+  "power:Matter Control": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "challenge:Matter Control": {
+     "label": "Matter Control (challenge)",
+     "available": 2994,
+     "chosen": 0
+    },
+    "matter:plain": {
+     "label": "Matter Control: hurled matter",
+     "available": 1130,
+     "chosen": 351
+    },
+    "matter:plain-area": {
+     "label": "Matter Control: hurled matter (area)",
+     "available": 859,
+     "chosen": 23
+    },
+    "matter:wreck": {
+     "label": "Matter Control: hurled matter (wreck Z1, +3 dice)",
+     "available": 601,
+     "chosen": 387
+    },
+    "matter:wreck-area": {
+     "label": "Matter Control: hurled matter (wreck Z1, +3 dice) (area)",
+     "available": 597,
+     "chosen": 214
+    }
+   }
+  },
+  "power:Mimicry": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "challenge:Mimicry": {
+     "label": "Mimicry (challenge)",
+     "available": 3378,
+     "chosen": 0
+    },
+    "mimicry:copy": {
+     "label": "Mimicry: copy strength",
+     "available": 124,
+     "chosen": 100
+    }
+   }
+  },
+  "power:Mind Control": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "challenge:Mind Control": {
+     "label": "Mind Control (challenge)",
+     "available": 3429,
+     "chosen": 0
+    },
+    "mind:single": {
+     "label": "Mind Control",
+     "available": 1686,
+     "chosen": 1109
+    }
+   }
+  },
+  "power:Nullification": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "challenge:Nullification": {
+     "label": "Nullification (challenge)",
+     "available": 3376,
+     "chosen": 0
+    },
+    "nullify:passive": {
+     "label": "Nullification: suppress passive powers",
+     "available": 2893,
+     "chosen": 0
+    }
+   }
+  },
+  "power:Plant Control": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "challenge:Plant Control": {
+     "label": "Plant Control (challenge)",
+     "available": 3380,
+     "chosen": 0
+    },
+    "plant:grapple": {
+     "label": "Plant Control: entangle",
+     "available": 1637,
+     "chosen": 0
+    },
+    "plant:strike": {
+     "label": "Plant Control: lash",
+     "available": 3154,
+     "chosen": 0
+    }
+   }
+  },
+  "power:Sorcery": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "challenge:Sorcery": {
+     "label": "Sorcery (challenge)",
+     "available": 2814,
+     "chosen": 0
+    },
+    "int:borrowed:Barrier:interrupt:self": {
+     "label": "Barrier (self) (Barrier)",
+     "available": 7,
+     "chosen": 7
+    },
+    "sorcery:prepare:Barrier": {
+     "label": "Sorcery: prepare Barrier",
+     "available": 39,
+     "chosen": 37
+    },
+    "sorcery:prepare:Blast": {
+     "label": "Sorcery: prepare Blast",
+     "available": 1,
+     "chosen": 1
+    },
+    "sorcery:prepare:Earthquake": {
+     "label": "Sorcery: prepare Earthquake",
+     "available": 2,
+     "chosen": 2
+    },
+    "sorcery:prepare:Flight": {
+     "label": "Sorcery: prepare Flight",
+     "available": 429,
+     "chosen": 429
+    },
+    "sorcery:prepare:Healing": {
+     "label": "Sorcery: prepare Healing",
+     "available": 46,
+     "chosen": 46
+    },
+    "sorcery:prepare:Illusion": {
+     "label": "Sorcery: prepare Illusion",
+     "available": 4,
+     "chosen": 4
+    },
+    "sorcery:prepare:Matter Control": {
+     "label": "Sorcery: prepare Matter Control",
+     "available": 14,
+     "chosen": 8
+    },
+    "sorcery:prepare:Mind Control": {
+     "label": "Sorcery: prepare Mind Control",
+     "available": 143,
+     "chosen": 143
+    },
+    "spell:Barrier:ally": {
+     "label": "Barrier (ally) (Barrier)",
+     "available": 37,
+     "chosen": 19
+    },
+    "spell:Barrier:self": {
+     "label": "Barrier (self) (Barrier)",
+     "available": 163,
+     "chosen": 44
+    },
+    "spell:challenge:Earthquake": {
+     "label": "Earthquake (challenge) (Earthquake)",
+     "available": 2,
+     "chosen": 0
+    },
+    "spell:challenge:Illusion": {
+     "label": "Illusion (challenge) (Illusion)",
+     "available": 14,
+     "chosen": 0
+    },
+    "spell:challenge:Matter Control": {
+     "label": "Matter Control (challenge) (Matter Control)",
+     "available": 23,
+     "chosen": 0
+    },
+    "spell:challenge:Mind Control": {
+     "label": "Mind Control (challenge) (Mind Control)",
+     "available": 643,
+     "chosen": 0
+    },
+    "spell:earthquake:quake": {
+     "label": "Earthquake: Damage 2 over 1 zone(s) (Earthquake)",
+     "available": 1,
+     "chosen": 1
+    },
+    "spell:fly-base-full": {
+     "label": "Fly 2 zones (Flight)",
+     "available": 610,
+     "chosen": 482
+    },
+    "spell:fly-base-quick": {
+     "label": "Fly 2 zones (Flight)",
+     "available": 892,
+     "chosen": 535
+    },
+    "spell:fly-boost-full": {
+     "label": "Fly 4 zones (1 stress) (Flight)",
+     "available": 607,
+     "chosen": 0
+    },
+    "spell:fly-boost-quick": {
+     "label": "Fly 4 zones (1 stress) (Flight)",
+     "available": 882,
+     "chosen": 103
+    },
+    "spell:heal-a1": {
+     "label": "Heal a1 (Healing)",
+     "available": 32,
+     "chosen": 22
+    },
+    "spell:heal-a2": {
+     "label": "Heal a2 (Healing)",
+     "available": 35,
+     "chosen": 9
+    },
+    "spell:heal-self": {
+     "label": "Heal yourself (Healing)",
+     "available": 38,
+     "chosen": 24
+    },
+    "spell:illusion:cast": {
+     "label": "Illusion: fool a target (Illusion)",
+     "available": 4,
+     "chosen": 1
+    },
+    "spell:matter:plain": {
+     "label": "Matter Control: hurled matter (Matter Control)",
+     "available": 5,
+     "chosen": 1
+    },
+    "spell:matter:plain-area": {
+     "label": "Matter Control: hurled matter (area) (Matter Control)",
+     "available": 2,
+     "chosen": 0
+    },
+    "spell:matter:wreck": {
+     "label": "Matter Control: hurled matter (wreck Z1, +3 dice) (Matter Control)",
+     "available": 2,
+     "chosen": 2
+    },
+    "spell:matter:wreck-area": {
+     "label": "Matter Control: hurled matter (wreck Z1, +3 dice) (area) (Matter Control)",
+     "available": 2,
+     "chosen": 0
+    },
+    "spell:mind:single": {
+     "label": "Mind Control (Mind Control)",
+     "available": 259,
+     "chosen": 167
+    }
+   }
+  },
+  "power:Sound Control": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "challenge:Sound Control": {
+     "label": "Sound Control (challenge)",
+     "available": 3369,
+     "chosen": 0
+    },
+    "sound:beam": {
+     "label": "sound: sonic burst",
+     "available": 1626,
+     "chosen": 153
+    }
+   }
+  },
+  "power:Summoning": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "challenge:Summoning": {
+     "label": "Summoning (challenge)",
+     "available": 3133,
+     "chosen": 0
+    },
+    "summon:allies": {
+     "label": "Summoning: 7 allies (more, versatile, more, versatile)",
+     "available": 446,
+     "chosen": 446
+    }
+   }
+  },
+  "power:Technology Control": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "challenge:Technology Control": {
+     "label": "Technology Control (challenge)",
+     "available": 3376,
+     "chosen": 0
+    }
+   }
+  },
+  "power:Telekinesis": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "challenge:Telekinesis": {
+     "label": "Telekinesis (challenge)",
+     "available": 2802,
+     "chosen": 0
+    },
+    "telekinesis:hurl": {
+     "label": "Telekinesis: hurl objects (Damage 6)",
+     "available": 1924,
+     "chosen": 1350
+    },
+    "telekinesis:rescue": {
+     "label": "Telekinesis: pull an ally away",
+     "available": 1985,
+     "chosen": 708
+    },
+    "telekinesis:throw": {
+     "label": "Telekinesis: throw an enemy (up to 5 zones)",
+     "available": 1606,
+     "chosen": 0
+    }
+   }
+  },
+  "power:Water Control": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "challenge:Water Control": {
+     "label": "Water Control (challenge)",
+     "available": 3255,
+     "chosen": 0
+    },
+    "water:jet": {
+     "label": "Water Control: jet",
+     "available": 1457,
+     "chosen": 700
+    },
+    "water:jet-area": {
+     "label": "Water Control: jet (area)",
+     "available": 1377,
+     "chosen": 230
+    },
+    "water:push": {
+     "label": "Water Control: wash a target into an adjacent zone",
+     "available": 1511,
+     "chosen": 1
+    }
+   }
+  },
+  "power:Weather Control": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "challenge:Weather Control": {
+     "label": "Weather Control (challenge)",
+     "available": 2830,
+     "chosen": 0
+    },
+    "weather:bolt": {
+     "label": "Weather Control: lightning",
+     "available": 1490,
+     "chosen": 1130
+    },
+    "weather:storm": {
+     "label": "Weather Control: storm over 4 zone(s)",
+     "available": 592,
+     "chosen": 141
+    }
+   }
+  },
+  "power:Camouflage": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "power:Extra Limb(s)": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "breaktrap": {
+     "label": "break out",
+     "available": 2,
+     "chosen": 1
+    }
+   }
+  },
+  "power:Size Alteration": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "breaktrap": {
+     "label": "break out",
+     "available": 8,
+     "chosen": 2
+    },
+    "size-grow": {
+     "label": "Grow (+2/-2)",
+     "available": 888,
+     "chosen": 888
+    },
+    "size-shrink": {
+     "label": "Shrink (+2/-2)",
+     "available": 1889,
+     "chosen": 536
+    },
+    "stride-base-full": {
+     "label": "Giant stride 2 zones",
+     "available": 501,
+     "chosen": 325
+    },
+    "stride-base-quick": {
+     "label": "Giant stride 2 zones",
+     "available": 1901,
+     "chosen": 737
+    }
+   }
+  },
+  "power:Duplication": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "copies-create": {
+     "label": "Create copies (bonus +3)",
+     "available": 539,
+     "chosen": 539
+    },
+    "copies-extra-action": {
+     "label": "Copies take an extra full action (1 stress, no bonus this round)",
+     "available": 4517,
+     "chosen": 1972
+    }
+   }
+  },
+  "power:Signature Item": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "power:Transformation": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "transform-attack": {
+     "label": "Transform a machine (Damage 3, ignores Armor)",
+     "available": 1257,
+     "chosen": 841
+    }
+   }
+  },
+  "power:Life Support": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "life-support": {
+     "label": "Life Support (1 stress)",
+     "available": 3977,
+     "chosen": 0
+    }
+   }
+  },
+  "power:Intangibility": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "int:phase-dodge": {
+     "label": "Phase out of the attack (1 stress)",
+     "available": 1108,
+     "chosen": 1108
+    },
+    "phase-walk-full": {
+     "label": "Phase through the wall",
+     "available": 1588,
+     "chosen": 396
+    },
+    "phase-walk-quick": {
+     "label": "Phase through the wall",
+     "available": 2399,
+     "chosen": 272
+    }
+   }
+  },
+  "power:Adhesion": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "adhesion-climb": {
+     "label": "Climb the wall",
+     "available": 1766,
+     "chosen": 83
+    },
+    "adhesion-down": {
+     "label": "Climb down",
+     "available": 815,
+     "chosen": 0
+    }
+   }
+  },
+  "power:Shapeshifting": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "shapeshift": {
+     "label": "Shapeshift (wings)",
+     "available": 469,
+     "chosen": 462
+    },
+    "wings-base-full": {
+     "label": "Fly (wings) 2 zones",
+     "available": 817,
+     "chosen": 432
+    },
+    "wings-base-quick": {
+     "label": "Fly (wings) 2 zones",
+     "available": 1266,
+     "chosen": 488
+    },
+    "wings-boost-full": {
+     "label": "Fly (wings) 4 zones (1 stress)",
+     "available": 813,
+     "chosen": 150
+    },
+    "wings-boost-quick": {
+     "label": "Fly (wings) 4 zones (1 stress)",
+     "available": 1257,
+     "chosen": 357
+    }
+   }
+  },
+  "power:Elongation": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "power:Healing": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "heal-a": {
+     "label": "Heal a",
+     "available": 541,
+     "chosen": 399
+    },
+    "heal-a1": {
+     "label": "Heal a1",
+     "available": 463,
+     "chosen": 354
+    },
+    "heal-a2": {
+     "label": "Heal a2",
+     "available": 313,
+     "chosen": 86
+    },
+    "heal-self": {
+     "label": "Heal yourself",
+     "available": 755,
+     "chosen": 463
+    }
+   }
+  },
+  "power:Quickness": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "quickness-full": {
+     "label": "Quickness: extra full action",
+     "available": 2928,
+     "chosen": 799
+    },
+    "quickness-quick": {
+     "label": "Quickness: extra quick action",
+     "available": 2928,
+     "chosen": 308
+    }
+   }
+  },
+  "power:Swinging": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "swing-base-full": {
+     "label": "Swing 2 zones",
+     "available": 1251,
+     "chosen": 562
+    },
+    "swing-base-quick": {
+     "label": "Swing 2 zones",
+     "available": 1321,
+     "chosen": 456
+    },
+    "swing-boost-full": {
+     "label": "Swing 4 zones (1 stress)",
+     "available": 1247,
+     "chosen": 292
+    },
+    "swing-boost-quick": {
+     "label": "Swing 4 zones (1 stress)",
+     "available": 1305,
+     "chosen": 227
+    },
+    "swing-pull": {
+     "label": "Latch on and pull an enemy into the zone",
+     "available": 1664,
+     "chosen": 0
+    }
+   }
+  },
+  "power:Swimming": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "swim-base-full": {
+     "label": "Swim 2 zones",
+     "available": 669,
+     "chosen": 97
+    },
+    "swim-base-quick": {
+     "label": "Swim 2 zones",
+     "available": 2794,
+     "chosen": 27
+    },
+    "swim-boost-full": {
+     "label": "Swim 4 zones (1 stress)",
+     "available": 664,
+     "chosen": 292
+    },
+    "swim-boost-quick": {
+     "label": "Swim 4 zones (1 stress)",
+     "available": 2718,
+     "chosen": 185
+    }
+   }
+  },
+  "power:Burrowing": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "burrow-base-full": {
+     "label": "Burrow 2 zones",
+     "available": 1069,
+     "chosen": 302
+    },
+    "burrow-base-quick": {
+     "label": "Burrow 2 zones",
+     "available": 2033,
+     "chosen": 308
+    },
+    "burrow-boost-full": {
+     "label": "Burrow 4 zones (1 stress)",
+     "available": 1064,
+     "chosen": 292
+    },
+    "burrow-boost-quick": {
+     "label": "Burrow 4 zones (1 stress)",
+     "available": 1990,
+     "chosen": 227
+    }
+   }
+  },
+  "power:Flight": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "fly-base-full": {
+     "label": "Fly 2 zones",
+     "available": 1251,
+     "chosen": 562
+    },
+    "fly-base-quick": {
+     "label": "Fly 2 zones",
+     "available": 1321,
+     "chosen": 456
+    },
+    "fly-boost-full": {
+     "label": "Fly 4 zones (1 stress)",
+     "available": 1247,
+     "chosen": 292
+    },
+    "fly-boost-quick": {
+     "label": "Fly 4 zones (1 stress)",
+     "available": 1305,
+     "chosen": 227
+    }
+   }
+  },
+  "power:Teleportation": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "tele-base-full": {
+     "label": "Teleport 2 zones",
+     "available": 1251,
+     "chosen": 562
+    },
+    "tele-base-quick": {
+     "label": "Teleport 2 zones",
+     "available": 1321,
+     "chosen": 456
+    },
+    "tele-boost-full": {
+     "label": "Teleport 4 zones (1 stress)",
+     "available": 1247,
+     "chosen": 292
+    },
+    "tele-boost-quick": {
+     "label": "Teleport 4 zones (1 stress)",
+     "available": 1305,
+     "chosen": 227
+    }
+   }
+  },
+  "power:Super-Speed": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "run-base-full": {
+     "label": "Run 2 zones",
+     "available": 1251,
+     "chosen": 562
+    },
+    "run-base-quick": {
+     "label": "Run 2 zones",
+     "available": 1321,
+     "chosen": 456
+    },
+    "run-boost-full": {
+     "label": "Run 4 zones (1 stress)",
+     "available": 1247,
+     "chosen": 292
+    },
+    "run-boost-quick": {
+     "label": "Run 4 zones (1 stress)",
+     "available": 1305,
+     "chosen": 227
+    }
+   }
+  },
+  "power:Leaping": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "leap-base-full": {
+     "label": "Leap 2 zones",
+     "available": 1251,
+     "chosen": 562
+    },
+    "leap-base-quick": {
+     "label": "Leap 2 zones",
+     "available": 1321,
+     "chosen": 456
+    },
+    "leap-boost-full": {
+     "label": "Leap 4 zones (1 stress)",
+     "available": 1247,
+     "chosen": 292
+    },
+    "leap-boost-quick": {
+     "label": "Leap 4 zones (1 stress)",
+     "available": 1305,
+     "chosen": 227
+    }
+   }
+  },
+  "power:Precognition": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "power:Empathy": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "empathy-drain": {
+     "label": "Implant despair (Resolve)",
+     "available": 841,
+     "chosen": 0
+    },
+    "empathy-restore": {
+     "label": "Implant courage (restore Resolve)",
+     "available": 603,
+     "chosen": 197
+    }
+   }
+  },
+  "power:Enhanced Senses": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "power:Postcognition": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "power:Detection": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "power:Invisibility": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "turn-invisible": {
+     "label": "Turn invisible",
+     "available": 1121,
+     "chosen": 956
+    }
+   }
+  },
+  "power:Telepathy": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "telepathic-link": {
+     "label": "Telepathic link",
+     "available": 387,
+     "chosen": 87
+    }
+   }
+  },
+  "power:Clairvoyance": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "power:Danger Sense": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "boost:Shared Camouflage": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "shared-camouflage-1": {
+     "label": "Share Camouflage with 1 ally(ies)",
+     "available": 404,
+     "chosen": 182
+    },
+    "shared-camouflage-2": {
+     "label": "Share Camouflage with 2 ally(ies)",
+     "available": 61,
+     "chosen": 58
+    }
+   }
+  },
+  "boost:Restorative Duplication": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "copies-create": {
+     "label": "Create copies (bonus +5)",
+     "available": 559,
+     "chosen": 559
+    },
+    "copies-extra-action": {
+     "label": "Copies take an extra full action (1 stress, no bonus this round)",
+     "available": 4433,
+     "chosen": 1921
+    },
+    "copies-reabsorb": {
+     "label": "Reabsorb copies to heal",
+     "available": 19,
+     "chosen": 19
+    }
+   }
+  },
+  "boost:Sequestered Original": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "copies-create": {
+     "label": "Create copies (bonus +9)",
+     "available": 495,
+     "chosen": 495
+    },
+    "copies-extra-action": {
+     "label": "Copies take an extra full action (1 stress, no bonus this round)",
+     "available": 6005,
+     "chosen": 2385
+    }
+   }
+  },
+  "boost:Plasticity": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "boost:Stretch Grapple": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "breaktrap": {
+     "label": "break out",
+     "available": 5,
+     "chosen": 3
+    }
+   }
+  },
+  "boost:Elongated Stride": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "stride-base-full": {
+     "label": "Elongated stride 2 zones",
+     "available": 1167,
+     "chosen": 537
+    },
+    "stride-base-quick": {
+     "label": "Elongated stride 2 zones",
+     "available": 1935,
+     "chosen": 500
+    },
+    "stride-boost-full": {
+     "label": "Elongated stride 4 zones (1 stress)",
+     "available": 1163,
+     "chosen": 294
+    },
+    "stride-boost-quick": {
+     "label": "Elongated stride 4 zones (1 stress)",
+     "available": 1919,
+     "chosen": 186
+    }
+   }
+  },
+  "boost:Multiple Limbs": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "boost:Distant Healing": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "heal-a": {
+     "label": "Heal a",
+     "available": 648,
+     "chosen": 472
+    },
+    "heal-a1": {
+     "label": "Heal a1",
+     "available": 523,
+     "chosen": 436
+    },
+    "heal-a2": {
+     "label": "Heal a2",
+     "available": 447,
+     "chosen": 95
+    },
+    "heal-self": {
+     "label": "Heal yourself",
+     "available": 721,
+     "chosen": 451
+    }
+   }
+  },
+  "boost:Mass Healing": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "heal-a": {
+     "label": "Heal a",
+     "available": 536,
+     "chosen": 383
+    },
+    "heal-a1": {
+     "label": "Heal a1",
+     "available": 453,
+     "chosen": 292
+    },
+    "heal-a2": {
+     "label": "Heal a2",
+     "available": 298,
+     "chosen": 67
+    },
+    "heal-mass-1": {
+     "label": "Mass Healing (2 targets)",
+     "available": 413,
+     "chosen": 98
+    },
+    "heal-mass-2": {
+     "label": "Mass Healing (3 targets)",
+     "available": 28,
+     "chosen": 9
+    },
+    "heal-self": {
+     "label": "Heal yourself",
+     "available": 725,
+     "chosen": 400
+    }
+   }
+  },
+  "boost:Cleansing Healing": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "boost:Miraculous Recovery": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "heal-a1": {
+     "label": "Heal a1",
+     "available": 895,
+     "chosen": 522
+    },
+    "heal-a2": {
+     "label": "Heal a2",
+     "available": 669,
+     "chosen": 99
+    },
+    "heal-crit-a1": {
+     "label": "Heal a critical injury of a1",
+     "available": 101,
+     "chosen": 101
+    },
+    "heal-crit-a2": {
+     "label": "Heal a critical injury of a2",
+     "available": 269,
+     "chosen": 232
+    },
+    "heal-crit-s": {
+     "label": "Heal a critical injury of s",
+     "available": 9,
+     "chosen": 9
+    },
+    "heal-self": {
+     "label": "Heal yourself",
+     "available": 396,
+     "chosen": 192
+    }
+   }
+  },
+  "boost:Prolonged Phasing": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "int:phase-dodge": {
+     "label": "Phase out of the attack (1 stress)",
+     "available": 893,
+     "chosen": 893
+    },
+    "phase-in": {
+     "label": "Become solid",
+     "available": 949,
+     "chosen": 0
+    },
+    "phase-out": {
+     "label": "Become intangible",
+     "available": 2399,
+     "chosen": 138
+    },
+    "phase-walk-full": {
+     "label": "Phase through the wall",
+     "available": 1429,
+     "chosen": 84
+    },
+    "phase-walk-quick": {
+     "label": "Phase through the wall",
+     "available": 2707,
+     "chosen": 84
+    }
+   }
+  },
+  "boost:Controlled Phasing": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "int:phase-dodge": {
+     "label": "Phase out of the attack (1 stress)",
+     "available": 794,
+     "chosen": 794
+    },
+    "phase-walk-full": {
+     "label": "Phase through the wall",
+     "available": 1148,
+     "chosen": 167
+    },
+    "phase-walk-quick": {
+     "label": "Phase through the wall",
+     "available": 3235,
+     "chosen": 167
+    }
+   }
+  },
+  "boost:Shared Intangibility": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "int:phase-dodge": {
+     "label": "Phase out of the attack (1 stress)",
+     "available": 794,
+     "chosen": 794
+    },
+    "phase-walk-full": {
+     "label": "Phase through the wall",
+     "available": 1148,
+     "chosen": 167
+    },
+    "phase-walk-quick": {
+     "label": "Phase through the wall",
+     "available": 3235,
+     "chosen": 167
+    }
+   }
+  },
+  "boost:Environment Phasing": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "env-phase-e": {
+     "label": "Trap the feet of e",
+     "available": 1612,
+     "chosen": 628
+    },
+    "env-phase-e1": {
+     "label": "Trap the feet of e1",
+     "available": 290,
+     "chosen": 145
+    },
+    "env-phase-e2": {
+     "label": "Trap the feet of e2",
+     "available": 683,
+     "chosen": 247
+    },
+    "env-phase-m": {
+     "label": "Trap the feet of m",
+     "available": 171,
+     "chosen": 44
+    },
+    "int:phase-dodge": {
+     "label": "Phase out of the attack (1 stress)",
+     "available": 1118,
+     "chosen": 1118
+    },
+    "phase-walk-full": {
+     "label": "Phase through the wall",
+     "available": 1198,
+     "chosen": 84
+    },
+    "phase-walk-quick": {
+     "label": "Phase through the wall",
+     "available": 2880,
+     "chosen": 84
+    }
+   }
+  },
+  "boost:Effective Support": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "life-support": {
+     "label": "Life Support (1 stress)",
+     "available": 5165,
+     "chosen": 0
+    }
+   }
+  },
+  "boost:Potent Form": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "shapeshift": {
+     "label": "Shapeshift (wings)",
+     "available": 449,
+     "chosen": 441
+    },
+    "wings-base-full": {
+     "label": "Fly (wings) 2 zones",
+     "available": 887,
+     "chosen": 741
+    },
+    "wings-base-quick": {
+     "label": "Fly (wings) 2 zones",
+     "available": 1321,
+     "chosen": 873
+    },
+    "wings-boost-full": {
+     "label": "Fly (wings) 4 zones (1 stress)",
+     "available": 886,
+     "chosen": 0
+    },
+    "wings-boost-quick": {
+     "label": "Fly (wings) 4 zones (1 stress)",
+     "available": 1319,
+     "chosen": 167
+    }
+   }
+  },
+  "boost:Blocking Item": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "int:block-shooting-item": {
+     "label": "Block the shot with the signature item",
+     "available": 586,
+     "chosen": 586
+    }
+   }
+  },
+  "boost:Throwable Item": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "throw-item": {
+     "label": "Throw the signature item (Damage 4, Range 0/4)",
+     "available": 1318,
+     "chosen": 1107
+    }
+   }
+  },
+  "boost:Tunneling": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "burrow-base-full": {
+     "label": "Burrow 2 zones",
+     "available": 1069,
+     "chosen": 302
+    },
+    "burrow-base-quick": {
+     "label": "Burrow 2 zones",
+     "available": 2033,
+     "chosen": 308
+    },
+    "burrow-boost-full": {
+     "label": "Burrow 4 zones (1 stress)",
+     "available": 1064,
+     "chosen": 292
+    },
+    "burrow-boost-quick": {
+     "label": "Burrow 4 zones (1 stress)",
+     "available": 1990,
+     "chosen": 227
+    }
+   }
+  },
+  "boost:Interstellar Flight": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "fly-base-full": {
+     "label": "Fly 16 zones",
+     "available": 1263,
+     "chosen": 894
+    },
+    "fly-base-quick": {
+     "label": "Fly 16 zones",
+     "available": 1273,
+     "chosen": 865
+    },
+    "fly-boost-full": {
+     "label": "Fly 32 zones (1 stress)",
+     "available": 1261,
+     "chosen": 0
+    },
+    "fly-boost-quick": {
+     "label": "Fly 32 zones (1 stress)",
+     "available": 1273,
+     "chosen": 42
+    }
+   }
+  },
+  "boost:Fast Tasks": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "run-base-full": {
+     "label": "Run 16 zones",
+     "available": 1263,
+     "chosen": 894
+    },
+    "run-base-quick": {
+     "label": "Run 16 zones",
+     "available": 1273,
+     "chosen": 865
+    },
+    "run-boost-full": {
+     "label": "Run 32 zones (1 stress)",
+     "available": 1261,
+     "chosen": 0
+    },
+    "run-boost-quick": {
+     "label": "Run 32 zones (1 stress)",
+     "available": 1273,
+     "chosen": 42
+    }
+   }
+  },
+  "boost:Untouchable Speed": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "int:run-evade-16": {
+     "label": "Untouchable Speed out of reach (16 zones)",
+     "available": 227,
+     "chosen": 0
+    },
+    "int:run-evade-2": {
+     "label": "Untouchable Speed out of reach (2 zones)",
+     "available": 201,
+     "chosen": 179
+    },
+    "int:run-evade-4": {
+     "label": "Untouchable Speed out of reach (4 zones)",
+     "available": 753,
+     "chosen": 552
+    },
+    "int:run-evade-8": {
+     "label": "Untouchable Speed out of reach (8 zones)",
+     "available": 779,
+     "chosen": 200
+    },
+    "run-base-full": {
+     "label": "Run 4 zones",
+     "available": 1713,
+     "chosen": 1018
+    },
+    "run-base-quick": {
+     "label": "Run 4 zones",
+     "available": 1846,
+     "chosen": 969
+    },
+    "run-boost-full": {
+     "label": "Run 8 zones (1 stress)",
+     "available": 1523,
+     "chosen": 7
+    },
+    "run-boost-quick": {
+     "label": "Run 8 zones (1 stress)",
+     "available": 1687,
+     "chosen": 42
+    }
+   }
+  },
+  "boost:Fast Swimmer": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "swim-base-full": {
+     "label": "Swim 4 zones",
+     "available": 598,
+     "chosen": 124
+    },
+    "swim-base-quick": {
+     "label": "Swim 4 zones",
+     "available": 2794,
+     "chosen": 33
+    },
+    "swim-boost-full": {
+     "label": "Swim 8 zones (1 stress)",
+     "available": 596,
+     "chosen": 122
+    },
+    "swim-boost-quick": {
+     "label": "Swim 8 zones (1 stress)",
+     "available": 2719,
+     "chosen": 123
+    }
+   }
+  },
+  "boost:Fast Swinging": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "swing-base-full": {
+     "label": "Swing 4 zones",
+     "available": 1182,
+     "chosen": 579
+    },
+    "swing-base-quick": {
+     "label": "Swing 4 zones",
+     "available": 1351,
+     "chosen": 504
+    },
+    "swing-boost-full": {
+     "label": "Swing 8 zones (1 stress)",
+     "available": 1181,
+     "chosen": 122
+    },
+    "swing-boost-quick": {
+     "label": "Swing 8 zones (1 stress)",
+     "available": 1349,
+     "chosen": 123
+    },
+    "swing-pull": {
+     "label": "Latch on and pull an enemy into the zone",
+     "available": 1811,
+     "chosen": 0
+    }
+   }
+  },
+  "boost:Teleport Allies": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "tele-allies-1-base": {
+     "label": "Teleport with 1 ally(ies) 2 zones",
+     "available": 992,
+     "chosen": 203
+    },
+    "tele-allies-1-boost": {
+     "label": "Teleport with 1 ally(ies) 4 zones",
+     "available": 938,
+     "chosen": 0
+    },
+    "tele-allies-2-base": {
+     "label": "Teleport with 2 ally(ies) 2 zones",
+     "available": 127,
+     "chosen": 127
+    },
+    "tele-allies-2-boost": {
+     "label": "Teleport with 2 ally(ies) 4 zones",
+     "available": 127,
+     "chosen": 0
+    },
+    "tele-base-full": {
+     "label": "Teleport 2 zones",
+     "available": 1186,
+     "chosen": 390
+    },
+    "tele-base-quick": {
+     "label": "Teleport 2 zones",
+     "available": 1567,
+     "chosen": 730
+    },
+    "tele-boost-full": {
+     "label": "Teleport 4 zones (1 stress)",
+     "available": 1143,
+     "chosen": 0
+    },
+    "tele-boost-quick": {
+     "label": "Teleport 4 zones (1 stress)",
+     "available": 1524,
+     "chosen": 42
+    }
+   }
+  },
+  "boost:Quick Teleport": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "int:tele-evade-16": {
+     "label": "Quick Teleport out of reach (16 zones)",
+     "available": 227,
+     "chosen": 0
+    },
+    "int:tele-evade-2": {
+     "label": "Quick Teleport out of reach (2 zones)",
+     "available": 201,
+     "chosen": 179
+    },
+    "int:tele-evade-4": {
+     "label": "Quick Teleport out of reach (4 zones)",
+     "available": 753,
+     "chosen": 552
+    },
+    "int:tele-evade-8": {
+     "label": "Quick Teleport out of reach (8 zones)",
+     "available": 779,
+     "chosen": 200
+    },
+    "tele-base-full": {
+     "label": "Teleport 4 zones",
+     "available": 1713,
+     "chosen": 1018
+    },
+    "tele-base-quick": {
+     "label": "Teleport 4 zones",
+     "available": 1846,
+     "chosen": 969
+    },
+    "tele-boost-full": {
+     "label": "Teleport 8 zones (1 stress)",
+     "available": 1523,
+     "chosen": 7
+    },
+    "tele-boost-quick": {
+     "label": "Teleport 8 zones (1 stress)",
+     "available": 1687,
+     "chosen": 42
+    }
+   }
+  },
+  "boost:Portal": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "tele-base-full": {
+     "label": "Teleport 16 zones",
+     "available": 1263,
+     "chosen": 894
+    },
+    "tele-base-quick": {
+     "label": "Teleport 16 zones",
+     "available": 1273,
+     "chosen": 865
+    },
+    "tele-boost-full": {
+     "label": "Teleport 32 zones (1 stress)",
+     "available": 1261,
+     "chosen": 0
+    },
+    "tele-boost-quick": {
+     "label": "Teleport 32 zones (1 stress)",
+     "available": 1273,
+     "chosen": 42
+    }
+   }
+  },
+  "boost:Distant Travel": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "tele-base-full": {
+     "label": "Teleport 16 zones",
+     "available": 1263,
+     "chosen": 894
+    },
+    "tele-base-quick": {
+     "label": "Teleport 16 zones",
+     "available": 1273,
+     "chosen": 865
+    },
+    "tele-boost-full": {
+     "label": "Teleport 32 zones (1 stress)",
+     "available": 1261,
+     "chosen": 0
+    },
+    "tele-boost-quick": {
+     "label": "Teleport 32 zones (1 stress)",
+     "available": 1273,
+     "chosen": 42
+    }
+   }
+  },
+  "boost:Mass Empathy": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "empathy-drain": {
+     "label": "Implant despair (Resolve)",
+     "available": 843,
+     "chosen": 0
+    },
+    "empathy-mass-drain": {
+     "label": "Mass despair (1 stress)",
+     "available": 47,
+     "chosen": 0
+    },
+    "empathy-mass-restore": {
+     "label": "Mass courage (1 stress)",
+     "available": 663,
+     "chosen": 197
+    },
+    "empathy-restore": {
+     "label": "Implant courage (restore Resolve)",
+     "available": 1220,
+     "chosen": 147
+    }
+   }
+  },
+  "boost:Detect Lies": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "boost:Penetrating Sense": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "boost:Distant Telepathy": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "boost:Telepathic Link": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "telepathic-link": {
+     "label": "Telepathic link",
+     "available": 666,
+     "chosen": 132
+    }
+   }
+  },
+  "boost:Memory Alteration": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "limit:Traumatic Duplication": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "copies-create": {
+     "label": "Create copies (bonus +5)",
+     "available": 513,
+     "chosen": 513
+    },
+    "copies-extra-action": {
+     "label": "Copies take an extra full action (1 stress, no bonus this round)",
+     "available": 4444,
+     "chosen": 1935
+    }
+   }
+  },
+  "limit:Life Leech": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "life-leech": {
+     "label": "Leech Health from a touched enemy",
+     "available": 1296,
+     "chosen": 504
+    }
+   }
+  },
+  "limit:Breathing Only": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "life-support": {
+     "label": "Life Support (1 stress)",
+     "available": 5165,
+     "chosen": 0
+    }
+   }
+  },
+  "limit:Specific Form": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "shapeshift": {
+     "label": "Shapeshift (wings)",
+     "available": 449,
+     "chosen": 441
+    },
+    "wings-base-full": {
+     "label": "Fly (wings) 2 zones",
+     "available": 983,
+     "chosen": 796
+    },
+    "wings-base-quick": {
+     "label": "Fly (wings) 2 zones",
+     "available": 1537,
+     "chosen": 920
+    },
+    "wings-boost-full": {
+     "label": "Fly (wings) 4 zones (1 stress)",
+     "available": 982,
+     "chosen": 0
+    },
+    "wings-boost-quick": {
+     "label": "Fly (wings) 4 zones (1 stress)",
+     "available": 1536,
+     "chosen": 167
+    }
+   }
+  },
+  "limit:Item Dependent": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "limit:Grow Only": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "breaktrap": {
+     "label": "break out",
+     "available": 4,
+     "chosen": 0
+    },
+    "size-grow": {
+     "label": "Grow (+5/-5)",
+     "available": 442,
+     "chosen": 442
+    },
+    "stride-base-full": {
+     "label": "Giant stride 2 zones",
+     "available": 664,
+     "chosen": 615
+    },
+    "stride-base-quick": {
+     "label": "Giant stride 2 zones",
+     "available": 2526,
+     "chosen": 955
+    }
+   }
+  },
+  "limit:Shrink Only": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "size-shrink": {
+     "label": "Shrink (+5/-5)",
+     "available": 935,
+     "chosen": 416
+    }
+   }
+  },
+  "limit:Temporary Transformation": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "transform-attack": {
+     "label": "Transform a machine (Damage 6, ignores Armor)",
+     "available": 839,
+     "chosen": 0
+    }
+   }
+  },
+  "limit:Gliding": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "fly-base-full": {
+     "label": "Fly 16 zones",
+     "available": 936,
+     "chosen": 412
+    },
+    "fly-base-quick": {
+     "label": "Fly 16 zones",
+     "available": 2738,
+     "chosen": 603
+    },
+    "fly-boost-full": {
+     "label": "Fly 32 zones (1 stress)",
+     "available": 935,
+     "chosen": 0
+    },
+    "fly-boost-quick": {
+     "label": "Fly 32 zones (1 stress)",
+     "available": 2692,
+     "chosen": 42
+    }
+   }
+  },
+  "limit:Surface Breather": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "swim-base-full": {
+     "label": "Swim 2 zones",
+     "available": 122,
+     "chosen": 0
+    },
+    "swim-base-quick": {
+     "label": "Swim 16 zones",
+     "available": 4369,
+     "chosen": 0
+    },
+    "swim-boost-full": {
+     "label": "Swim 4 zones (1 stress)",
+     "available": 119,
+     "chosen": 0
+    },
+    "swim-boost-quick": {
+     "label": "Swim 32 zones (1 stress)",
+     "available": 4271,
+     "chosen": 0
+    }
+   }
+  },
+  "limit:Brachiation": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "swing-base-full": {
+     "label": "Swing 16 zones",
+     "available": 1263,
+     "chosen": 894
+    },
+    "swing-base-quick": {
+     "label": "Swing 16 zones",
+     "available": 1273,
+     "chosen": 865
+    },
+    "swing-boost-full": {
+     "label": "Swing 32 zones (1 stress)",
+     "available": 1261,
+     "chosen": 0
+    },
+    "swing-boost-quick": {
+     "label": "Swing 32 zones (1 stress)",
+     "available": 1273,
+     "chosen": 42
+    }
+   }
+  },
+  "limit:Specific Location (Teleport)": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "tele-base-full": {
+     "label": "Teleport 16 zones",
+     "available": 1289,
+     "chosen": 580
+    },
+    "tele-base-quick": {
+     "label": "Teleport 16 zones",
+     "available": 1610,
+     "chosen": 871
+    },
+    "tele-boost-full": {
+     "label": "Teleport 32 zones (1 stress)",
+     "available": 1288,
+     "chosen": 0
+    },
+    "tele-boost-quick": {
+     "label": "Teleport 32 zones (1 stress)",
+     "available": 1609,
+     "chosen": 0
+    }
+   }
+  },
+  "limit:Specific Location (CLAIRVOYANCE)": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "limit:Specific Sense": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "limit:Reduced Sense": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "limit:Read Only": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "talent:Coordinated": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "talent:Mighty": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "talent:Cunning": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "talent:Formidable": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "talent:Insightful": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "talent:Compelling": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "talent:Determined": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "talent:Durable": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "talent:Windfall": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "talent:Renowned": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "talent:Evasive": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "talent:Charger": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "talent:Bigger They Are": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "talent:Subdue": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "breaktrap": {
+     "label": "break out",
+     "available": 6,
+     "chosen": 4
+    }
+   }
+  },
+  "talent:Sharp-Tongued": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "talent:Hard Hitter": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "hard-hitter:unarmed": {
+     "label": "Hard Hitter: Unarmed slugfest",
+     "available": 655,
+     "chosen": 8
+    }
+   }
+  },
+  "talent:Martial Arts": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "martial-arts:unarmed": {
+     "label": "Martial Arts (quick)",
+     "available": 1062,
+     "chosen": 424
+    }
+   }
+  },
+  "talent:Rapid Fire": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "attack:weapon:Hunting rifle": {
+     "label": "Hunting rifle",
+     "available": 427,
+     "chosen": 427
+    },
+    "rapid-fire:weapon:Handgun": {
+     "label": "Rapid Fire: Handgun",
+     "available": 1293,
+     "chosen": 562
+    },
+    "rapid-fire:weapon:Hunting rifle": {
+     "label": "Rapid Fire: Hunting rifle",
+     "available": 427,
+     "chosen": 186
+    }
+   }
+  },
+  "talent:Sniper": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "attack:weapon:Sniper rifle": {
+     "label": "Sniper rifle",
+     "available": 460,
+     "chosen": 185
+    },
+    "sniper:weapon:Handgun": {
+     "label": "Aimed shot: Handgun",
+     "available": 691,
+     "chosen": 127
+    },
+    "sniper:weapon:Sniper rifle": {
+     "label": "Aimed shot: Sniper rifle",
+     "available": 275,
+     "chosen": 275
+    }
+   }
+  },
+  "talent:Find Weakness": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "talent:Killer": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "talent:Lucky Break": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "talent:Merciless": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "talent:Resilience": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "pickup": {
+     "label": "pick up item",
+     "available": 1,
+     "chosen": 0
+    }
+   }
+  },
+  "talent:Duck & Weave": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "int:duck-weave": {
+     "label": "Duck & Weave (dodge slugfest)",
+     "available": 597,
+     "chosen": 597
+    }
+   }
+  },
+  "talent:Deflection": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "int:deflection": {
+     "label": "Deflection (block shooting)",
+     "available": 436,
+     "chosen": 436
+    }
+   }
+  },
+  "talent:Defensive": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "int:defensive-block": {
+     "label": "Defensive block (1 stress, free)",
+     "available": 1160,
+     "chosen": 447
+    },
+    "int:defensive-dodge": {
+     "label": "Defensive dodge (1 stress, free)",
+     "available": 930,
+     "chosen": 477
+    }
+   }
+  },
+  "talent:Fast Reflexes": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "talent:Combat Veteran": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "talent:Indomitable": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "talent:Supportive": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "talent:Stealthy": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "talent:Warning Call": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "talent:Guardian": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "talent:Discretion": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "int:discretion": {
+     "label": "Discretion (redirect to a)",
+     "available": 71,
+     "chosen": 57
+    }
+   }
+  },
+  "talent:Second Wind": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "second-wind": {
+     "label": "Second Wind (rally self)",
+     "available": 82,
+     "chosen": 82
+    }
+   }
+  },
+  "talent:Medic": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "medic-rally": {
+     "label": "Medic: rally with REASON",
+     "available": 560,
+     "chosen": 560
+    }
+   }
+  },
+  "talent:Motivator": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "motivator-rally": {
+     "label": "Motivator: rally (quick, +2)",
+     "available": 417,
+     "chosen": 417
+    }
+   }
+  },
+  "talent:Leader": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "leader": {
+     "label": "Leader: rousing speech",
+     "available": 1064,
+     "chosen": 1
+    }
+   }
+  },
+  "talent:Inspiration": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "inspiration": {
+     "label": "Inspiration (transfer Resolve)",
+     "available": 946,
+     "chosen": 368
+    }
+   }
+  },
+  "talent:Commander": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "commander-orders": {
+     "label": "Commander: give orders (quick)",
+     "available": 1462,
+     "chosen": 902
+    }
+   }
+  },
+  "talent:Tactical Support": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "talent:Knowledgeable (Social Sciences)": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "talent:Knowledgeable (Humanities)": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "talent:Knowledgeable (Natural Sciences)": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "talent:Knowledgeable (Esoteric Lore)": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "talent:Knowledgeable (Technology)": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "talent:Knowledgeable (Current Events)": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "talent:Knowledgeable": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "talent:Streetwise": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "talent:Manipulator": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "talent:Menacing": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "talent:Pilot": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "talent:Analysis": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "talent:Investigator": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "talent:Unconventional Wisdom": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "talent:Loner": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "drawback:Phobic": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "fly-base-full": {
+     "label": "Fly 2 zones",
+     "available": 361,
+     "chosen": 238
+    },
+    "fly-base-quick": {
+     "label": "Fly 2 zones",
+     "available": 391,
+     "chosen": 196
+    },
+    "fly-boost-full": {
+     "label": "Fly 4 zones (1 stress)",
+     "available": 361,
+     "chosen": 0
+    },
+    "fly-boost-quick": {
+     "label": "Fly 4 zones (1 stress)",
+     "available": 391,
+     "chosen": 83
+    }
+   }
+  },
+  "drawback:Stranger": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "fly-base-full": {
+     "label": "Fly 2 zones",
+     "available": 666,
+     "chosen": 476
+    },
+    "fly-base-quick": {
+     "label": "Fly 2 zones",
+     "available": 673,
+     "chosen": 397
+    },
+    "fly-boost-full": {
+     "label": "Fly 4 zones (1 stress)",
+     "available": 666,
+     "chosen": 2
+    },
+    "fly-boost-quick": {
+     "label": "Fly 4 zones (1 stress)",
+     "available": 673,
+     "chosen": 85
+    }
+   }
+  },
+  "drawback:Frightful": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "fly-base-full": {
+     "label": "Fly 2 zones",
+     "available": 666,
+     "chosen": 476
+    },
+    "fly-base-quick": {
+     "label": "Fly 2 zones",
+     "available": 673,
+     "chosen": 397
+    },
+    "fly-boost-full": {
+     "label": "Fly 4 zones (1 stress)",
+     "available": 666,
+     "chosen": 2
+    },
+    "fly-boost-quick": {
+     "label": "Fly 4 zones (1 stress)",
+     "available": 673,
+     "chosen": 85
+    }
+   }
+  },
+  "drawback:Gear Dependent": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "fly-base-full": {
+     "label": "Fly 2 zones",
+     "available": 650,
+     "chosen": 462
+    },
+    "fly-base-quick": {
+     "label": "Fly 2 zones",
+     "available": 664,
+     "chosen": 392
+    },
+    "fly-boost-full": {
+     "label": "Fly 4 zones (1 stress)",
+     "available": 650,
+     "chosen": 2
+    },
+    "fly-boost-quick": {
+     "label": "Fly 4 zones (1 stress)",
+     "available": 664,
+     "chosen": 85
+    }
+   }
+  },
+  "drawback:Power Loss": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "fly-base-full": {
+     "label": "Fly 2 zones",
+     "available": 650,
+     "chosen": 462
+    },
+    "fly-base-quick": {
+     "label": "Fly 2 zones",
+     "available": 664,
+     "chosen": 392
+    },
+    "fly-boost-full": {
+     "label": "Fly 4 zones (1 stress)",
+     "available": 650,
+     "chosen": 2
+    },
+    "fly-boost-quick": {
+     "label": "Fly 4 zones (1 stress)",
+     "available": 664,
+     "chosen": 85
+    }
+   }
+  },
+  "drawback:Bloodlust": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "fly-base-full": {
+     "label": "Fly 2 zones",
+     "available": 650,
+     "chosen": 462
+    },
+    "fly-base-quick": {
+     "label": "Fly 2 zones",
+     "available": 664,
+     "chosen": 392
+    },
+    "fly-boost-full": {
+     "label": "Fly 4 zones (1 stress)",
+     "available": 650,
+     "chosen": 2
+    },
+    "fly-boost-quick": {
+     "label": "Fly 4 zones (1 stress)",
+     "available": 664,
+     "chosen": 85
+    }
+   }
+  },
+  "drawback:Overconfident": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "fly-base-full": {
+     "label": "Fly 2 zones",
+     "available": 655,
+     "chosen": 465
+    },
+    "fly-base-quick": {
+     "label": "Fly 2 zones",
+     "available": 708,
+     "chosen": 400
+    },
+    "fly-boost-full": {
+     "label": "Fly 4 zones (1 stress)",
+     "available": 655,
+     "chosen": 2
+    },
+    "fly-boost-quick": {
+     "label": "Fly 4 zones (1 stress)",
+     "available": 708,
+     "chosen": 85
+    }
+   }
+  },
+  "drawback:Cursed": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "fly-base-full": {
+     "label": "Fly 2 zones",
+     "available": 581,
+     "chosen": 412
+    },
+    "fly-base-quick": {
+     "label": "Fly 2 zones",
+     "available": 642,
+     "chosen": 370
+    },
+    "fly-boost-full": {
+     "label": "Fly 4 zones (1 stress)",
+     "available": 581,
+     "chosen": 2
+    },
+    "fly-boost-quick": {
+     "label": "Fly 4 zones (1 stress)",
+     "available": 642,
+     "chosen": 85
+    }
+   }
+  },
+  "drawback:Obsessed": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "fly-base-full": {
+     "label": "Fly 2 zones",
+     "available": 660,
+     "chosen": 465
+    },
+    "fly-base-quick": {
+     "label": "Fly 2 zones",
+     "available": 634,
+     "chosen": 386
+    },
+    "fly-boost-full": {
+     "label": "Fly 4 zones (1 stress)",
+     "available": 658,
+     "chosen": 1
+    },
+    "fly-boost-quick": {
+     "label": "Fly 4 zones (1 stress)",
+     "available": 632,
+     "chosen": 84
+    }
+   }
+  },
+  "drawback:Vulnerable": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "fly-base-full": {
+     "label": "Fly 2 zones",
+     "available": 514,
+     "chosen": 361
+    },
+    "fly-base-quick": {
+     "label": "Fly 2 zones",
+     "available": 517,
+     "chosen": 320
+    },
+    "fly-boost-full": {
+     "label": "Fly 4 zones (1 stress)",
+     "available": 514,
+     "chosen": 1
+    },
+    "fly-boost-quick": {
+     "label": "Fly 4 zones (1 stress)",
+     "available": 517,
+     "chosen": 84
+    }
+   }
+  },
+  "drawback:Reliant": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "fly-base-full": {
+     "label": "Fly 2 zones",
+     "available": 660,
+     "chosen": 465
+    },
+    "fly-base-quick": {
+     "label": "Fly 2 zones",
+     "available": 634,
+     "chosen": 386
+    },
+    "fly-boost-full": {
+     "label": "Fly 4 zones (1 stress)",
+     "available": 658,
+     "chosen": 1
+    },
+    "fly-boost-quick": {
+     "label": "Fly 4 zones (1 stress)",
+     "available": 632,
+     "chosen": 84
+    }
+   }
+  },
+  "drawback:Hard Times": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "fly-base-full": {
+     "label": "Fly 2 zones",
+     "available": 650,
+     "chosen": 462
+    },
+    "fly-base-quick": {
+     "label": "Fly 2 zones",
+     "available": 664,
+     "chosen": 392
+    },
+    "fly-boost-full": {
+     "label": "Fly 4 zones (1 stress)",
+     "available": 650,
+     "chosen": 2
+    },
+    "fly-boost-quick": {
+     "label": "Fly 4 zones (1 stress)",
+     "available": 664,
+     "chosen": 85
+    }
+   }
+  },
+  "drawback:Targeted": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "fly-base-full": {
+     "label": "Fly 2 zones",
+     "available": 650,
+     "chosen": 462
+    },
+    "fly-base-quick": {
+     "label": "Fly 2 zones",
+     "available": 664,
+     "chosen": 392
+    },
+    "fly-boost-full": {
+     "label": "Fly 4 zones (1 stress)",
+     "available": 650,
+     "chosen": 2
+    },
+    "fly-boost-quick": {
+     "label": "Fly 4 zones (1 stress)",
+     "available": 664,
+     "chosen": 85
+    }
+   }
+  },
+  "drawback:Alternate Form": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "alternate-form": {
+     "label": "Transform into alternate form",
+     "available": 453,
+     "chosen": 453
+    },
+    "fly-base-full": {
+     "label": "Fly 2 zones",
+     "available": 297,
+     "chosen": 238
+    },
+    "fly-base-quick": {
+     "label": "Fly 2 zones",
+     "available": 607,
+     "chosen": 358
+    },
+    "fly-boost-full": {
+     "label": "Fly 4 zones (1 stress)",
+     "available": 297,
+     "chosen": 0
+    },
+    "fly-boost-quick": {
+     "label": "Fly 4 zones (1 stress)",
+     "available": 605,
+     "chosen": 84
+    },
+    "size-grow": {
+     "label": "Grow (+3/-3)",
+     "available": 338,
+     "chosen": 338
+    },
+    "size-shrink": {
+     "label": "Shrink (+3/-3)",
+     "available": 522,
+     "chosen": 120
+    },
+    "stride-base-full": {
+     "label": "Giant stride 2 zones",
+     "available": 108,
+     "chosen": 1
+    },
+    "stride-base-quick": {
+     "label": "Giant stride 2 zones",
+     "available": 395,
+     "chosen": 154
+    }
+   }
+  },
+  "drawback:Super Suit": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "don-suit": {
+     "label": "Don Super Suit",
+     "available": 453,
+     "chosen": 453
+    },
+    "fly-base-full": {
+     "label": "Fly 2 zones",
+     "available": 276,
+     "chosen": 223
+    },
+    "fly-base-quick": {
+     "label": "Fly 2 zones",
+     "available": 569,
+     "chosen": 338
+    },
+    "fly-boost-full": {
+     "label": "Fly 4 zones (1 stress)",
+     "available": 276,
+     "chosen": 0
+    },
+    "fly-boost-quick": {
+     "label": "Fly 4 zones (1 stress)",
+     "available": 569,
+     "chosen": 84
+    },
+    "repair-suit": {
+     "label": "Repair Super Suit (REASON)",
+     "available": 9,
+     "chosen": 9
+    },
+    "size-grow": {
+     "label": "Grow (+3/-3)",
+     "available": 339,
+     "chosen": 339
+    },
+    "size-shrink": {
+     "label": "Shrink (+3/-3)",
+     "available": 523,
+     "chosen": 121
+    },
+    "stride-base-full": {
+     "label": "Giant stride 2 zones",
+     "available": 109,
+     "chosen": 1
+    },
+    "stride-base-quick": {
+     "label": "Giant stride 2 zones",
+     "available": 395,
+     "chosen": 154
+    }
+   }
+  },
+  "gear:Blunt melee weapon": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "attack:weapon:Blunt melee weapon": {
+     "label": "Blunt melee weapon",
+     "available": 846,
+     "chosen": 364
+    }
+   }
+  },
+  "gear:Sharp melee weapon": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "attack:weapon:Sharp melee weapon": {
+     "label": "Sharp melee weapon",
+     "available": 863,
+     "chosen": 366
+    }
+   }
+  },
+  "gear:Pepper Spray": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "attack:weapon:Pepper Spray": {
+     "label": "Pepper Spray",
+     "available": 1054,
+     "chosen": 429
+    },
+    "pickup": {
+     "label": "pick up item",
+     "available": 3,
+     "chosen": 1
+    }
+   }
+  },
+  "gear:Taser": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "attack:weapon:Taser": {
+     "label": "Taser",
+     "available": 939,
+     "chosen": 425
+    }
+   }
+  },
+  "gear:Handgun": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "pickup": {
+     "label": "pick up item",
+     "available": 1,
+     "chosen": 1
+    }
+   }
+  },
+  "gear:Shotgun": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "attack:weapon:Shotgun": {
+     "label": "Shotgun",
+     "available": 1506,
+     "chosen": 874
+    }
+   }
+  },
+  "gear:Submachine gun": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "attack:weapon:Submachine gun": {
+     "label": "Submachine gun",
+     "available": 1852,
+     "chosen": 1097
+    }
+   }
+  },
+  "gear:Hunting rifle": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "attack:weapon:Hunting rifle": {
+     "label": "Hunting rifle",
+     "available": 1987,
+     "chosen": 1681
+    }
+   }
+  },
+  "gear:Assault rifle": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "attack:weapon:Assault rifle": {
+     "label": "Assault rifle",
+     "available": 1927,
+     "chosen": 1626
+    }
+   }
+  },
+  "gear:Sniper rifle": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "attack:weapon:Sniper rifle": {
+     "label": "Sniper rifle",
+     "available": 1739,
+     "chosen": 1505
+    }
+   }
+  },
+  "gear:Plasma rifle": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "attack:weapon:Plasma rifle": {
+     "label": "Plasma rifle",
+     "available": 1394,
+     "chosen": 1167
+    }
+   }
+  },
+  "gear:Hand grenade": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "attack:weapon:Hand grenade": {
+     "label": "Hand grenade",
+     "available": 744,
+     "chosen": 339
+    }
+   }
+  },
+  "gear:Smoke grenade": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "gear:Machinegun": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "attack:weapon:Machinegun": {
+     "label": "Machinegun",
+     "available": 1988,
+     "chosen": 1671
+    }
+   }
+  },
+  "gear:Rocket launcher": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "attack:weapon:Rocket launcher": {
+     "label": "Rocket launcher",
+     "available": 532,
+     "chosen": 462
+    }
+   }
+  },
+  "gear:Cruise missile": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "gear:Nuclear missile": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "gear:Autocannon": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "attack:weapon:Autocannon": {
+     "label": "Autocannon",
+     "available": 1757,
+     "chosen": 1600
+    }
+   }
+  },
+  "gear:Tank cannon": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "attack:weapon:Tank cannon": {
+     "label": "Tank cannon",
+     "available": 1960,
+     "chosen": 977
+    }
+   }
+  },
+  "gear:Plasma cannon": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "attack:weapon:Plasma cannon": {
+     "label": "Plasma cannon",
+     "available": 1125,
+     "chosen": 1125
+    }
+   }
+  },
+  "gear:Flamethrower": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "attack:weapon:Flamethrower": {
+     "label": "Flamethrower",
+     "available": 1677,
+     "chosen": 313
+    }
+   }
+  },
+  "gear:Tactical missile launcher": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "attack:weapon:Tactical missile launcher": {
+     "label": "Tactical missile launcher",
+     "available": 1135,
+     "chosen": 677
+    }
+   }
+  },
+  "gear:Air-to-air missile launcher": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {
+    "attack:weapon:Air-to-air missile launcher": {
+     "label": "Air-to-air missile launcher",
+     "available": 594,
+     "chosen": 587
+    }
+   }
+  },
+  "gear:Ship laser": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "gear:Turbolaser battery": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "gear:Energy torpedo": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "gear:Kevlar vest": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "gear:Riot gear": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "gear:Archaic armor": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "gear:Tools, general": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "gear:Tools, armor": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "gear:Tools, weapons": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "gear:Tools, ground vehicle": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "gear:Tools, aerial vehicle": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "gear:First aid kit": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "gear:Medical instruments": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "gear:Laboratory instruments": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "gear:Drone, personal": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "gear:Supercomputer": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "gear:Binoculars": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "gear:Comic book collection": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "gear:Handcuffs": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "gear:Electronic restraints": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "gear:Nano tracer": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "gear:Computer": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  },
+  "gear:Compact mechanical gills (C.M.G.)": {
+   "fights": 500,
+   "errors": 0,
+   "offers": {}
+  }
+ }
+}

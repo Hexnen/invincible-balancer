@@ -1,0 +1,1875 @@
+{
+ "talent:Warning Call": {
+  "modelled": "partial",
+  "ignored": [
+   "engine has to ask allies' models for interrupts when somebody else is attacked (event.target)"
+  ],
+  "notes": "Quick interrupt: an attacked ally within hearing range (same/adjacent zone) blocks or dodges for free and gets +2 dice (the owner spends the quick action).",
+  "needs": [
+   "event.target = attacked combatant; engine requests interrupts from the target's allies"
+  ],
+  "tests": [
+   "talent:Warning Call :: ally attacked in hearing range gets a free defence with +2 dice"
+  ]
+ },
+ "talent:Stealthy": {
+  "modelled": "partial",
+  "ignored": [
+   "only matters if the scenario starts with a surprise attack"
+  ],
+  "notes": "Surprise attackers: defenders get -2 on the INTUITION roll only if the whole standing ambushing side is Stealthy (alone or with other Stealthy characters): flags.stealthySurprisePenalty is a live flag computed on read [F21].",
+  "needs": [
+   "engine applies flags.stealthySurprisePenalty to defenders' surprise rolls"
+  ],
+  "tests": [
+   "talent:Stealthy :: surprise defenders get -2"
+  ]
+ },
+ "talent:Knowledgeable": {
+  "modelled": "partial",
+  "ignored": [
+   "only relevant to challenges / information rolls"
+  ],
+  "notes": "+3 dice to REASON rolls on one chosen subject (c.flags.knowledgeSubjects, or any subject when none is given).",
+  "needs": [],
+  "tests": [
+   "talent:Knowledgeable :: +3 dice to REASON on the chosen subject"
+  ]
+ },
+ "talent:Indomitable": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Once per session ignore all stress from pushing a roll. The sim uses it the first time a push costs 2+ stress (or any stress while Resolve <= stress); `flags.indomitableUsed` persists across fights if the scenario keeps the combatant.",
+  "needs": [
+   "engine calls adjustPushStress(c,{stress}) after each push"
+  ],
+  "tests": [
+   "talent:Indomitable :: ignores the stress of one push, once"
+  ]
+ },
+ "talent:Leader": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Full action, 1 stress, PRESENCE roll: every ally you can communicate with (same or adjacent zone), not yourself, regains Resolve equal to the 6s rolled.",
+  "needs": [],
+  "tests": [
+   "talent:Leader :: 1 stress, PRESENCE full action, each 6 restores Resolve to the team"
+  ]
+ },
+ "talent:Combat Veteran": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Pay 1 stress to keep last round's card instead of drawing. Sim keeps it when it is 5 or lower (the expected fresh card is 5.5, or 3 when it also has Fast Reflexes).",
+  "needs": [
+   "engine calls chooseInitiative(c,{draw,previous,round}) and applies the returned stress"
+  ],
+  "tests": [
+   "talent:Combat Veteran :: pays 1 stress to keep a good previous card, otherwise draws"
+  ]
+ },
+ "talent:Loner": {
+  "modelled": "none",
+  "ignored": [
+   "out-of-combat information / rest talent, no effect in an action scene"
+  ],
+  "notes": "Rest-based Resolve recovery (PRESENCE rating in minutes, all in hours) without a social scene; flagged as c.flags.loner for the between-scenes step.",
+  "needs": [],
+  "tests": []
+ },
+ "talent:Determined": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Max Resolve +2 per copy, up to 5 copies (book). Listed duplicates stack; current Resolve rises only if the bar was full.",
+  "needs": [
+   "adapter must hand over BASE max Resolve (without this bonus), otherwise it is counted twice"
+  ],
+  "tests": [
+   "talent:Determined :: +2 max Resolve per copy, capped at 5 copies, value rises when full"
+  ]
+ },
+ "talent:Bigger They Are": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "+2 dice to slugfest attacks (read: slugfest, charge) against a huge target. The pack ships the effect disabled and as +2 Slugfest DAMAGE; the book says dice, the simulator applies +2 dice whenever the target is huge.",
+  "needs": [],
+  "tests": [
+   "talent:Bigger They Are :: +2 dice slugfest vs huge only"
+  ]
+ },
+ "talent:Lucky Break": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "When you suffer a critical injury you may re-roll once and choose; the sim keeps the lower result.",
+  "needs": [
+   "engine calls critRoll hook with role 'attacker'/'victim'"
+  ],
+  "tests": [
+   "talent:Lucky Break :: victim re-rolls the crit once and keeps the lower"
+  ]
+ },
+ "talent:Coordinated": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Can push any AGILITY roll twice (book); the pack encodes this as maxPush.agility +2, read as a total of 2 pushes. Stress for the second re-roll is the engine's push logic.",
+  "needs": [
+   "engine honours c.flags.maxPush[attr] (>=2 allows a second push)"
+  ],
+  "tests": [
+   "talent:Coordinated :: second push on agility"
+  ]
+ },
+ "talent:Rapid Fire": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Shooting attack as a quick action at -2 dice (pack: bonus.agility -2, disabled). Applies to every shooting attack: gear weapons AND the shooting offers of powers (Blast, Fire Control, Telekinesis hurl, Snare ... collected from the power models) [F3]; not to slugfest, charge or interrupt shots.",
+  "needs": [],
+  "tests": [
+   "talent:Rapid Fire :: shooting as quick action at -2 dice"
+  ]
+ },
+ "talent:Medic": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "+2 dice to REASON rolls to stabilize; rally a broken character in your zone with REASON instead of PRESENCE (full action).",
+  "needs": [],
+  "tests": [
+   "talent:Medic :: +2 dice to stabilize, rallies with REASON"
+  ]
+ },
+ "talent:Defensive": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "When attacked, pay 1 stress to block or dodge without using an action; repeatable while Resolve lasts. Block/dodge availability follows the attack kind (Duck & Weave / Deflection widen it).",
+  "needs": [
+   "engine rolls the defence from the interrupt result and honours stressPaid"
+  ],
+  "tests": [
+   "talent:Defensive :: 1 stress block/dodge without an action, several times per round"
+  ]
+ },
+ "talent:Commander": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Give orders (PRESENCE) as a QUICK action instead of a full action; each 6 gives the ally +1 die on one roll later in the round (banked as flags.nextRollBonus).",
+  "needs": [
+   "engine adds + clears flags.nextRollBonus on the ally's next roll"
+  ],
+  "tests": [
+   "talent:Commander :: give orders as a quick action; each 6 banks +1 die"
+  ]
+ },
+ "talent:Subdue": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "+2 dice to a grapple attack and to the grappler's roll to resist breaking free.",
+  "needs": [],
+  "tests": [
+   "talent:Subdue :: +2 dice grappling and holding"
+  ]
+ },
+ "talent:Menacing": {
+  "modelled": "partial",
+  "ignored": [
+   "social only"
+  ],
+  "notes": "Threatening uses STRENGTH instead of PRESENCE with +2 dice (purpose 'threaten'; c.flags.threatenAttr = 'strength').",
+  "needs": [],
+  "tests": [
+   "talent:Menacing :: STRENGTH to threaten with +2 dice"
+  ]
+ },
+ "talent:Evasive": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "+2 dice to AGILITY rolls to dodge.",
+  "needs": [],
+  "tests": [
+   "talent:Evasive :: +2 dice when dodging"
+  ]
+ },
+ "talent:Durable": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Max Health +2 per copy, up to 5 copies (book).",
+  "needs": [
+   "adapter must hand over BASE max Health (without this bonus)"
+  ],
+  "tests": [
+   "talent:Durable :: +2 max Health per copy, capped at 5 copies"
+  ]
+ },
+ "talent:Mighty": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Can push any STRENGTH roll twice (book); the pack encodes this as maxPush.strength +2, read as a total of 2 pushes. Stress for the second re-roll is the engine's push logic.",
+  "needs": [
+   "engine honours c.flags.maxPush[attr] (>=2 allows a second push)"
+  ],
+  "tests": [
+   "talent:Mighty :: second push on strength"
+  ]
+ },
+ "talent:Killer": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "When you inflict a critical injury roll twice and choose; the sim keeps the higher (worse for the victim) result.",
+  "needs": [
+   "engine calls critRoll hook with role 'attacker'/'victim'"
+  ],
+  "tests": [
+   "talent:Killer :: attacker rolls the crit twice and keeps the higher"
+  ]
+ },
+ "talent:Knowledgeable (Social Sciences)": {
+  "modelled": "partial",
+  "ignored": [
+   "only relevant to challenges / information rolls"
+  ],
+  "notes": "+3 dice to REASON rolls to recall/find/understand information on social sciences (roll.purpose 'knowledge', roll.subject contains it).",
+  "needs": [],
+  "tests": [
+   "talent:Knowledgeable (Social Sciences) :: +3 dice to REASON on its subject"
+  ]
+ },
+ "talent:Streetwise": {
+  "modelled": "partial",
+  "ignored": [
+   "restricted-item purchases / loans not simulated"
+  ],
+  "notes": "+2 PRESENCE to find shady-district information (purpose 'streetwise') and +2 INTUITION to spot a surprise attack (purpose 'surprise').",
+  "needs": [],
+  "tests": [
+   "talent:Streetwise :: +2 PRESENCE street info, +2 INTUITION vs surprise"
+  ]
+ },
+ "talent:Knowledgeable (Humanities)": {
+  "modelled": "partial",
+  "ignored": [
+   "only relevant to challenges / information rolls"
+  ],
+  "notes": "+3 dice to REASON rolls to recall/find/understand information on humanities (roll.purpose 'knowledge', roll.subject contains it).",
+  "needs": [],
+  "tests": [
+   "talent:Knowledgeable (Humanities) :: +3 dice to REASON on its subject"
+  ]
+ },
+ "talent:Motivator": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Rally ANOTHER broken character as a quick action with +2 dice (PRESENCE).",
+  "needs": [],
+  "tests": [
+   "talent:Motivator :: rally another as a quick action with +2 dice"
+  ]
+ },
+ "talent:Resilience": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Damage to Health may be turned into stress, 1 stress per damage point removed, never when Resolve is 0. The sim converts as many points as Resolve allows (always when the hit would break it, otherwise keeping 1 Resolve in reserve). Armor is subtracted first by assuming c.armor is the armor in force.",
+  "needs": [
+   "modifyIncoming receives ctx.api; armorBonus gear is not seen here (c.armor only)"
+  ],
+  "tests": [
+   "talent:Resilience :: damage becomes stress point for point, never at 0 Resolve"
+  ]
+ },
+ "talent:Compelling": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Can push any PRESENCE roll twice (book); the pack encodes this as maxPush.presence +2, read as a total of 2 pushes. Stress for the second re-roll is the engine's push logic.",
+  "needs": [
+   "engine honours c.flags.maxPush[attr] (>=2 allows a second push)"
+  ],
+  "tests": [
+   "talent:Compelling :: second push on presence"
+  ]
+ },
+ "talent:Knowledgeable (Natural Sciences)": {
+  "modelled": "partial",
+  "ignored": [
+   "only relevant to challenges / information rolls"
+  ],
+  "notes": "+3 dice to REASON rolls to recall/find/understand information on natural sciences (roll.purpose 'knowledge', roll.subject contains it).",
+  "needs": [],
+  "tests": [
+   "talent:Knowledgeable (Natural Sciences) :: +3 dice to REASON on its subject"
+  ]
+ },
+ "talent:Duck & Weave": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "May dodge slugfest attacks (and grapples) as well as shooting attacks (AGILITY, quick interrupt).",
+  "needs": [
+   "interrupt result {defense:{type,attr}} is rolled by the engine"
+  ],
+  "tests": [
+   "talent:Duck & Weave :: dodge option against slugfest, none against shooting"
+  ]
+ },
+ "talent:Supportive": {
+  "modelled": "partial",
+  "ignored": [
+   "engine must read c.flags.helpBonus of the HELPER when computing help dice"
+  ],
+  "notes": "Helpers give +2 dice instead of +1.",
+  "needs": [
+   "engine uses 1 + helper.flags.helpBonus (core reading): Supportive = +1 extra = 2 dice per help"
+  ],
+  "tests": [
+   "talent:Supportive :: helpers give +2 dice"
+  ]
+ },
+ "talent:Investigator": {
+  "modelled": "none",
+  "ignored": [
+   "out-of-combat information / rest talent, no effect in an action scene"
+  ],
+  "notes": "Questions to the GM after a roll; nothing to simulate.",
+  "needs": [],
+  "tests": []
+ },
+ "talent:Windfall": {
+  "modelled": "full",
+  "ignored": [
+   "no combat effect"
+  ],
+  "notes": "Resources +2 per copy (stat only, no combat effect).",
+  "needs": [],
+  "tests": [
+   "talent:Windfall :: Resources +2 per copy"
+  ]
+ },
+ "talent:Find Weakness": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Slugfest stunt (one extra 6): halve the target's Armor, rounded up. Only plain slugfest attacks (charge and grapple have restricted stunt lists).",
+  "needs": [
+   "api.hit honours hit.armorHalve (armor = ceil(armor / 2))"
+  ],
+  "tests": [
+   "talent:Find Weakness :: slugfest stunt halves armor rounding up"
+  ]
+ },
+ "talent:Merciless": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Regain 1 Resolve each time you cause an enemy to be broken (each broken enemy counts).",
+  "needs": [
+   "onAttackResolved result carries hits[{target,broken}] (or broken / hit.broken)"
+  ],
+  "tests": [
+   "talent:Merciless :: +1 Resolve per enemy broken"
+  ]
+ },
+ "talent:Pilot": {
+  "modelled": "partial",
+  "ignored": [
+   "vehicle handling only"
+  ],
+  "notes": "+2 dice to AGILITY rolls for piloting or driving (roll.purpose 'pilot' or roll.vehicle).",
+  "needs": [],
+  "tests": [
+   "talent:Pilot :: +2 AGILITY when piloting"
+  ]
+ },
+ "talent:Hard Hitter": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "+2 dice to a plain slugfest attack if the quick action of the round is sacrificed. Modelled as offers that consume the quick action (and with it every interrupt) and switch c.flags.hardHitter on during the roll; the pack ships it disabled.",
+  "needs": [],
+  "tests": [
+   "talent:Hard Hitter :: +2 dice slugfest, burns the quick action and interrupts",
+   "talent:Hard Hitter :: [audit] the sacrificed quick action is priced by the incoming threat, not a flat 0.6"
+  ]
+ },
+ "talent:Knowledgeable (Esoteric Lore)": {
+  "modelled": "partial",
+  "ignored": [
+   "only relevant to challenges / information rolls"
+  ],
+  "notes": "+3 dice to REASON rolls to recall/find/understand information on esoteric lore (roll.purpose 'knowledge', roll.subject contains it).",
+  "needs": [],
+  "tests": [
+   "talent:Knowledgeable (Esoteric Lore) :: +3 dice to REASON on its subject"
+  ]
+ },
+ "talent:Renowned": {
+  "modelled": "full",
+  "ignored": [
+   "no combat effect"
+  ],
+  "notes": "Reputation +3 (stat only, no combat effect).",
+  "needs": [],
+  "tests": [
+   "talent:Renowned :: Reputation +3"
+  ]
+ },
+ "talent:Sniper": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Spend the quick action aiming right before a shooting attack on the same turn: +2 dice. Offer = full-action shot that also consumes the quick action (pack: bonus.agility +2, disabled). Applies to gear weapons AND to the shooting offers of powers [F3].",
+  "needs": [],
+  "tests": [
+   "talent:Sniper :: +2 dice after aiming, aim uses the quick action",
+   "talent:Sniper :: [audit] aimed shot scores above the plain shot when nobody can hurt us, below it when a dodge is worth more"
+  ]
+ },
+ "talent:Fast Reflexes": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Draw two initiative cards, keep the better (lower), shuffle the other back.",
+  "needs": [
+   "engine calls chooseInitiative or reads flags.initiativeDraws"
+  ],
+  "tests": [
+   "talent:Fast Reflexes :: draws two cards, keeps the lower, returns the other"
+  ]
+ },
+ "talent:Cunning": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Can push any REASON roll twice (book); the pack encodes this as maxPush.reason +2, read as a total of 2 pushes. Stress for the second re-roll is the engine's push logic.",
+  "needs": [
+   "engine honours c.flags.maxPush[attr] (>=2 allows a second push)"
+  ],
+  "tests": [
+   "talent:Cunning :: second push on reason"
+  ]
+ },
+ "talent:Knowledgeable (Technology)": {
+  "modelled": "partial",
+  "ignored": [
+   "only relevant to challenges / information rolls"
+  ],
+  "notes": "+3 dice to REASON rolls to recall/find/understand information on technology (roll.purpose 'knowledge', roll.subject contains it).",
+  "needs": [],
+  "tests": [
+   "talent:Knowledgeable (Technology) :: +3 dice to REASON on its subject"
+  ]
+ },
+ "talent:Deflection": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "May block shooting attacks (FIGHTING, quick interrupt) and counterattack when out-rolling the attacker.",
+  "needs": [
+   "interrupt result {defense:{type,attr,counterattack}} is rolled by the engine"
+  ],
+  "tests": [
+   "talent:Deflection :: block option against shooting"
+  ]
+ },
+ "talent:Unconventional Wisdom": {
+  "modelled": "none",
+  "ignored": [
+   "out-of-combat information / rest talent, no effect in an action scene"
+  ],
+  "notes": "Questions to the GM after a roll; nothing to simulate.",
+  "needs": [],
+  "tests": []
+ },
+ "talent:Formidable": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Can push any FIGHTING roll twice (book); the pack encodes this as maxPush.fighting +2, read as a total of 2 pushes. Stress for the second re-roll is the engine's push logic.",
+  "needs": [
+   "engine honours c.flags.maxPush[attr] (>=2 allows a second push)"
+  ],
+  "tests": [
+   "talent:Formidable :: second push on fighting"
+  ]
+ },
+ "talent:Insightful": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Can push any INTUITION roll twice (book); the pack encodes this as maxPush.intuition +2, read as a total of 2 pushes. Stress for the second re-roll is the engine's push logic.",
+  "needs": [
+   "engine honours c.flags.maxPush[attr] (>=2 allows a second push)"
+  ],
+  "tests": [
+   "talent:Insightful :: second push on intuition"
+  ]
+ },
+ "talent:Analysis": {
+  "modelled": "none",
+  "ignored": [
+   "out-of-combat information / rest talent, no effect in an action scene"
+  ],
+  "notes": "Questions to the GM after a roll; nothing to simulate.",
+  "needs": [],
+  "tests": []
+ },
+ "talent:Tactical Support": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Stunt on any roll in an action scene: each 6 spent gives an ally in the same/adjacent zone +2 dice on its next attribute roll (one stunt option per eligible ally, so several 6s can be spread).",
+  "needs": [
+   "stuntBonus must be called with ctx.api (the engine ctx carries api)"
+  ],
+  "tests": [
+   "talent:Tactical Support :: each six spent gives an adjacent ally +2 dice on the next roll"
+  ]
+ },
+ "talent:Martial Arts": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Unarmed slugfest attack as a quick action at -2 dice (pack: -2 Slugfest damage, disabled; book: dice). Only unarmed, so only the body profile is offered.",
+  "needs": [],
+  "tests": [
+   "talent:Martial Arts :: unarmed slugfest as quick action at -2 dice"
+  ]
+ },
+ "talent:Guardian": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Quick interrupt: an ally in your zone is attacked; roll FIGHTING (slugfest) or AGILITY (shooting); on a success you take the hit instead.",
+  "needs": [
+   "event.target + engine honours {redirect}"
+  ],
+  "tests": [
+   "talent:Guardian :: rolls FIGHTING vs slugfest / AGILITY vs shooting and takes the hit"
+  ]
+ },
+ "talent:Charger": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "+2 dice to the STRENGTH roll of a charge attack.",
+  "needs": [],
+  "tests": [
+   "talent:Charger :: +2 dice only on charge attacks"
+  ]
+ },
+ "talent:Sharp-Tongued": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "+2 dice to PRESENCE rolls for action banter.",
+  "needs": [],
+  "tests": [
+   "talent:Sharp-Tongued :: +2 dice on banter"
+  ]
+ },
+ "talent:Second Wind": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "When broken, rally yourself with STRENGTH instead of PRESENCE (book text: no bonus dice; full action, 1 Health per 6; not after a crit of 9+). The +2 dice come from the pack description only [F13]: offered with state.options.packOnly.secondWindBonus (default off).",
+  "needs": [
+   "engine asks offers() of broken combatants on their turn"
+  ],
+  "tests": [
+   "talent:Second Wind :: broken: STRENGTH instead of PRESENCE (no bonus dice in the book), heals per six; +2 dice only with packOnly.secondWindBonus"
+  ]
+ },
+ "talent:Inspiration": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Quick action: take up to 5 stress to restore the same amount of Resolve to a communicating ally (same/adjacent zone). Sim moves min(5, ally's missing Resolve, own Resolve).",
+  "needs": [],
+  "tests": [
+   "talent:Inspiration :: quick action, up to 5 stress moved to an ally"
+  ]
+ },
+ "talent:Discretion": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "When attacked with an ally in the zone: PRESENCE roll (no action), 1 stress per use, success makes the ally the target. Picks the toughest unbroken ally.",
+  "needs": [
+   "engine honours {redirect}"
+  ],
+  "tests": [
+   "talent:Discretion :: PRESENCE roll, 1 stress, ally becomes the target"
+  ]
+ },
+ "talent:Knowledgeable (Current Events)": {
+  "modelled": "partial",
+  "ignored": [
+   "only relevant to challenges / information rolls"
+  ],
+  "notes": "+3 dice to REASON rolls to recall/find/understand information on current events (roll.purpose 'knowledge', roll.subject contains it).",
+  "needs": [],
+  "tests": [
+   "talent:Knowledgeable (Current Events) :: +3 dice to REASON on its subject"
+  ]
+ },
+ "talent:Manipulator": {
+  "modelled": "partial",
+  "ignored": [
+   "social only"
+  ],
+  "notes": "+2 PRESENCE to coerce, cheat or deceive (purpose 'manipulate').",
+  "needs": [],
+  "tests": [
+   "talent:Manipulator :: +2 PRESENCE to coerce/cheat/deceive"
+  ]
+ },
+ "drawback:Phobic": {
+  "modelled": "partial",
+  "ignored": [
+   "when the phobia is present is a scenario input"
+  ],
+  "notes": "While exposed (c.flags.phobiaExposed or note.exposed) a PRESENCE roll at the start of each turn; failure loses the turn and the interrupts until the next turn.",
+  "needs": [],
+  "tests": [
+   "drawback:Phobic :: failed PRESENCE roll at turn start costs the turn and interrupts"
+  ]
+ },
+ "drawback:Stranger": {
+  "modelled": "partial",
+  "ignored": [
+   "social only otherwise"
+  ],
+  "notes": "-3 dice on PRESENCE rolls dealing with people who do not know you: applied to banter against enemies and to social rolls (roll.strangers !== false) unless c.flags.knownBy lists the target.",
+  "needs": [],
+  "tests": [
+   "drawback:Stranger :: -3 dice PRESENCE vs strangers"
+  ]
+ },
+ "drawback:Gear Dependent": {
+  "modelled": "partial",
+  "ignored": [
+   "how the gear is lost (Disarm stunt etc.) is a scenario input"
+  ],
+  "notes": "If the gadget source is lost/neutralized/destroyed (c.flags.gearLost) all powers of that source are disabled; attributes untouched. The source is note.source or the first power's source.",
+  "needs": [
+   "engine skips powers for which powerDisabled(c, power) is true"
+  ],
+  "tests": [
+   "drawback:Gear Dependent :: lost gear disables every power of that source"
+  ]
+ },
+ "drawback:Power Loss": {
+  "modelled": "partial",
+  "ignored": [
+   "the condition itself is a scenario input"
+  ],
+  "notes": "While the loss condition holds (c.flags.powerLossActive) no power of the chosen source works.",
+  "needs": [
+   "engine skips powers for which powerDisabled(c, power) is true"
+  ],
+  "tests": [
+   "drawback:Power Loss :: while the condition holds the source is off"
+  ]
+ },
+ "drawback:Bloodlust": {
+  "modelled": "partial",
+  "ignored": [
+   "friendly-fire is not simulated"
+  ],
+  "notes": "In combat you fight until broken or every enemy is out, never flee or take surrender. Flags only; the calm-down PRESENCE roll is exported as calmBloodlust().",
+  "needs": [
+   "AI never retreats when flags.mustFight"
+  ],
+  "tests": [
+   "drawback:Bloodlust :: never flees or surrenders; calming roll"
+  ]
+ },
+ "drawback:Overconfident": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Cannot push while Health is above half of max (rounded up). The pack ships a disabled placeholder; the sim applies the condition live.",
+  "needs": [
+   "engine checks every c.flags.pushBlock predicate before a push"
+  ],
+  "tests": [
+   "drawback:Overconfident :: cannot push above half Health (rounded up)"
+  ]
+ },
+ "drawback:Frightful": {
+  "modelled": "partial",
+  "ignored": [
+   "negative first attitude of NPCs"
+  ],
+  "notes": "-3 dice on PRESENCE rolls against people who do not know you, except intimidation (purpose 'intimidate' or 'threaten'). Banter against enemy strangers is not intimidation, so it takes the penalty.",
+  "needs": [],
+  "tests": [
+   "drawback:Frightful :: -3 dice PRESENCE vs strangers unless intimidating"
+  ]
+ },
+ "drawback:Cursed": {
+  "modelled": "partial",
+  "ignored": [
+   "triggers are a scenario input"
+  ],
+  "notes": "-3 dice on all attribute rolls while the curse is triggered (c.flags.curseActive); the pack ships this disabled. Stress-increase variant not simulated.",
+  "needs": [],
+  "tests": [
+   "drawback:Cursed :: -3 dice on attribute rolls while the curse is active"
+  ]
+ },
+ "drawback:Obsessed": {
+  "modelled": "partial",
+  "ignored": [
+   "what the obsession is stays a scenario input"
+  ],
+  "notes": "[F-obsessed] The penalty exists only WHEN THE HERO IS PRESENTED WITH THE OBJECT of the obsession (book), so it is OFF by default in a fight and applies only while c.flags.obsessionPresent === true: -3 dice to INTUITION rolls to notice anything else and -1 die to all rolls not involving the obsession (targets in c.flags.obsessionTargets, or roll.involvesObsession). The pack effect is wrong (-3 REASON, -1 INTUITION); the book (-3 INTUITION, -1 others) is followed.",
+  "needs": [],
+  "tests": [
+   "drawback:Obsessed :: -3 INTUITION to notice, -1 die otherwise, none for the obsession"
+  ]
+ },
+ "drawback:Vulnerable": {
+  "modelled": "partial",
+  "ignored": [
+   "hit.element must be set by the attacking effect model"
+  ],
+  "notes": "Damage from the chosen source is doubled and Armor ignored. The source is note (string or {source}); a hit matches by hit.element / hit.tags / 'sharp'.",
+  "needs": [],
+  "tests": [
+   "drawback:Vulnerable :: doubles damage from its source and ignores armor"
+  ]
+ },
+ "drawback:Reliant": {
+  "modelled": "partial",
+  "ignored": [
+   "timing in hours is outside an action scene"
+  ],
+  "notes": "Unsatisfied craving: each failed PRESENCE check is -1 die to all attribute rolls (cumulative, c.flags.reliantStacks), +1 stress when it fails, no Resolve recovery. Scenario sets the stacks.",
+  "needs": [],
+  "tests": [
+   "drawback:Reliant :: -1 die per failed check, cumulative"
+  ]
+ },
+ "drawback:Hard Times": {
+  "modelled": "full",
+  "ignored": [
+   "no combat effect"
+  ],
+  "notes": "Resources -2 per copy, minimum 1 (book text). The pack effect only subtracts 1 although its text says 2: the book number wins.",
+  "needs": [],
+  "tests": [
+   "drawback:Hard Times :: Resources -2 per copy, minimum 1"
+  ]
+ },
+ "drawback:Alternate Form": {
+  "modelled": "partial",
+  "ignored": [
+   "the few-hours time limit of the alternate form"
+  ],
+  "notes": "Normal form: powers of the source off and the three highest attributes halved (ties: mental first), max Health/Resolve/Slugfest Damage recomputed; current scores only drop to the new max. Transforming back is a full action + 1 stress. Sim starts powered unless c.flags.normalForm.",
+  "needs": [
+   "engine skips powers for which powerDisabled(c, power) is true"
+  ],
+  "tests": [
+   "drawback:Alternate Form :: normal form halves the top three attributes and recomputes maxima; transforming restores"
+  ]
+ },
+ "drawback:Super Suit": {
+  "modelled": "partial",
+  "ignored": [
+   "few-hours limit"
+  ],
+  "notes": "Without the suit: powers of the source off and FIGHTING/AGILITY/STRENGTH halved (round up); donning is a full action. When broken, a roll of 6 on a d6 damages the suit: it must be repaired (REASON roll, full action) first. Sim starts suited unless c.flags.suitOff.",
+  "needs": [
+   "engine calls onBroken hooks and skips disabled powers"
+  ],
+  "tests": [
+   "drawback:Super Suit :: no suit: physical attributes halved and powers off; broken + roll 6 damages the suit"
+  ]
+ },
+ "drawback:Targeted": {
+  "modelled": "none",
+  "ignored": [
+   "story only"
+  ],
+  "notes": "Story hook: a dangerous opponent hunts the hero. Nothing to simulate in a single fight.",
+  "needs": [],
+  "tests": []
+ },
+ "gear:Riot gear": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Armor 2, -2 dice on INTUITION. Only the best worn armor counts (book).",
+  "needs": [
+   "engine takes the best armorBonus of all sources (and ignores it when hit.bypassArmor)"
+  ],
+  "tests": [
+   "gear:Riot gear :: Armor 2, dice penalties {\"intuition\":-2}",
+   "gear:Kevlar vest :: only the best worn armor counts"
+  ]
+ },
+ "gear:Turbolaser battery": {
+  "modelled": "partial",
+  "ignored": [
+   "ranges are in miles; modelled as same-zone attacks against orbit-altitude targets"
+  ],
+  "notes": "Weapon table: Bonus +2, Damage 9, Range 0/0, full auto. Melee weapons use FIGHTING (book), the pack lists STRENGTH.",
+  "needs": [
+   "api.attack(c,target,profile) with defence/stunts (a basic local resolver is used otherwise)",
+   "engine honours c.flags.noMoveThisRound for no-movement weapons"
+  ],
+  "tests": [
+   "gear:Tactical missile launcher :: altitude restrictions of vehicle weapons"
+  ]
+ },
+ "gear:Cruise missile": {
+  "modelled": "partial",
+  "ignored": [
+   "strategic scale (600+ miles): never offered in a battle"
+  ],
+  "notes": "Weapon table: Bonus +0, Damage 9, Range slugfest only, area effect, single use. Melee weapons use FIGHTING (book), the pack lists STRENGTH.",
+  "needs": [],
+  "tests": [
+   "gear:Cruise missile :: strategic weapons: Damage 9 / 12, never offered in battle"
+  ]
+ },
+ "gear:Sniper rifle": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Weapon table: Bonus +2, Damage 3, Range 1/10, sharp, no movement. Melee weapons use FIGHTING (book), the pack lists STRENGTH.",
+  "needs": [
+   "api.attack(c,target,profile) with defence/stunts (a basic local resolver is used otherwise)",
+   "engine honours c.flags.noMoveThisRound for no-movement weapons"
+  ],
+  "tests": [
+   "gear:Sniper rifle :: Bonus 2, Damage 3, Range 1/10, sharp true",
+   "gear:Sniper rifle :: no-movement weapons are not offered after moving"
+  ]
+ },
+ "gear:Energy torpedo": {
+  "modelled": "partial",
+  "ignored": [
+   "ranges are in miles; modelled as same-zone attacks against orbit-altitude targets"
+  ],
+  "notes": "Weapon table: Bonus +1, Damage 10, Range 0/0. Melee weapons use FIGHTING (book), the pack lists STRENGTH.",
+  "needs": [
+   "api.attack(c,target,profile) with defence/stunts (a basic local resolver is used otherwise)",
+   "engine honours c.flags.noMoveThisRound for no-movement weapons"
+  ],
+  "tests": [
+   "gear:Tactical missile launcher :: altitude restrictions of vehicle weapons"
+  ]
+ },
+ "gear:Archaic armor": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Armor 2, -2 dice on AGILITY, -2 dice on INTUITION. Only the best worn armor counts (book).",
+  "needs": [
+   "engine takes the best armorBonus of all sources (and ignores it when hit.bypassArmor)"
+  ],
+  "tests": [
+   "gear:Archaic armor :: Armor 2, dice penalties {\"agility\":-2,\"intuition\":-2}"
+  ]
+ },
+ "gear:Plasma rifle": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Weapon table: Bonus +2, Damage 3, Range 0/3, full auto. Melee weapons use FIGHTING (book), the pack lists STRENGTH.",
+  "needs": [
+   "api.attack(c,target,profile) with defence/stunts (a basic local resolver is used otherwise)",
+   "engine honours c.flags.noMoveThisRound for no-movement weapons"
+  ],
+  "tests": [
+   "gear:Plasma rifle :: Bonus 2, Damage 3, Range 0/3, sharp false"
+  ]
+ },
+ "gear:Tools, general": {
+  "modelled": "partial",
+  "ignored": [
+   "repairs, lab work and observation are not simulated in combat; the dice bonus applies when a roll carries the matching purpose"
+  ],
+  "notes": "+1 dice to REASON rolls with purpose repair. Only the best tool for a purpose counts.",
+  "needs": [],
+  "tests": [
+   "gear:Tools, general :: +1 dice to reason rolls (repair)"
+  ]
+ },
+ "gear:Taser": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Weapon table: Bonus +1, Damage 2, Range 0/0, STUN effect (applied automatically when damage gets through, as the Stun stunt). Melee weapons use FIGHTING (book), the pack lists STRENGTH.",
+  "needs": [
+   "api.attack(c,target,profile) with defence/stunts (a basic local resolver is used otherwise)",
+   "engine honours c.flags.noMoveThisRound for no-movement weapons"
+  ],
+  "tests": [
+   "gear:Taser :: Bonus 1, Damage 2, Range 0/0, sharp false",
+   "gear:Taser :: STUN effect: damaged target must pass a PRESENCE roll or miss its turn"
+  ]
+ },
+ "gear:Assault rifle": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Weapon table: Bonus +1, Damage 3, Range 0/4, sharp, full auto. Melee weapons use FIGHTING (book), the pack lists STRENGTH.",
+  "needs": [
+   "api.attack(c,target,profile) with defence/stunts (a basic local resolver is used otherwise)",
+   "engine honours c.flags.noMoveThisRound for no-movement weapons"
+  ],
+  "tests": [
+   "gear:Assault rifle :: Bonus 1, Damage 3, Range 0/4, sharp true"
+  ]
+ },
+ "gear:Binoculars": {
+  "modelled": "partial",
+  "ignored": [
+   "repairs, lab work and observation are not simulated in combat; the dice bonus applies when a roll carries the matching purpose"
+  ],
+  "notes": "+2 dice to INTUITION rolls with purpose spot-distance. Only the best tool for a purpose counts.",
+  "needs": [],
+  "tests": [
+   "gear:Binoculars :: +2 dice to intuition rolls (spot-distance)"
+  ]
+ },
+ "gear:Hand grenade": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Weapon table: Bonus +0, Damage 3, Range 0/1, area effect, single use. Melee weapons use FIGHTING (book), the pack lists STRENGTH.",
+  "needs": [
+   "api.attack(c,target,profile) with defence/stunts (a basic local resolver is used otherwise)",
+   "engine honours c.flags.noMoveThisRound for no-movement weapons"
+  ],
+  "tests": [
+   "gear:Hand grenade :: Bonus 0, Damage 3, Range 0/1, sharp false",
+   "gear:Hand grenade :: area effect hits everyone in the zone including allies"
+  ]
+ },
+ "gear:Nuclear missile": {
+  "modelled": "partial",
+  "ignored": [
+   "strategic scale (600+ miles): never offered in a battle"
+  ],
+  "notes": "Weapon table: Bonus +0, Damage 12, Range slugfest only, area effect, single use. Melee weapons use FIGHTING (book), the pack lists STRENGTH.",
+  "needs": [],
+  "tests": [
+   "gear:Cruise missile :: strategic weapons: Damage 9 / 12, never offered in battle"
+  ]
+ },
+ "gear:Submachine gun": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Weapon table: Bonus +1, Damage 2, Range 0/2, sharp, full auto. Melee weapons use FIGHTING (book), the pack lists STRENGTH.",
+  "needs": [
+   "api.attack(c,target,profile) with defence/stunts (a basic local resolver is used otherwise)",
+   "engine honours c.flags.noMoveThisRound for no-movement weapons"
+  ],
+  "tests": [
+   "gear:Submachine gun :: Bonus 1, Damage 2, Range 0/2, sharp true",
+   "gear:Submachine gun :: full auto: -1 die per extra target in the zone"
+  ]
+ },
+ "gear:Medical instruments": {
+  "modelled": "partial",
+  "ignored": [
+   "repairs, lab work and observation are not simulated in combat; the dice bonus applies when a roll carries the matching purpose"
+  ],
+  "notes": "+2 dice to REASON rolls with purpose stabilize (needs the Medic talent). Only the best tool for a purpose counts.",
+  "needs": [],
+  "tests": [
+   "gear:Medical instruments :: +2 dice to stabilize, only with the Medic talent",
+   "gear:First aid kit :: best tool for a purpose counts once"
+  ]
+ },
+ "gear:Tools, weapons": {
+  "modelled": "partial",
+  "ignored": [
+   "repairs, lab work and observation are not simulated in combat; the dice bonus applies when a roll carries the matching purpose"
+  ],
+  "notes": "+2 dice to REASON rolls with purpose repair-weapon. Only the best tool for a purpose counts.",
+  "needs": [],
+  "tests": [
+   "gear:Tools, weapons :: +2 dice to reason rolls (repair-weapon)"
+  ]
+ },
+ "gear:Laboratory instruments": {
+  "modelled": "partial",
+  "ignored": [
+   "repairs, lab work and observation are not simulated in combat; the dice bonus applies when a roll carries the matching purpose"
+  ],
+  "notes": "+2 dice to REASON rolls with purpose lab. Only the best tool for a purpose counts.",
+  "needs": [],
+  "tests": [
+   "gear:Laboratory instruments :: +2 dice to reason rolls (lab)"
+  ]
+ },
+ "gear:Handgun": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Weapon table: Bonus +1, Damage 2, Range 0/1, sharp. Melee weapons use FIGHTING (book), the pack lists STRENGTH.",
+  "needs": [
+   "api.attack(c,target,profile) with defence/stunts (a basic local resolver is used otherwise)",
+   "engine honours c.flags.noMoveThisRound for no-movement weapons"
+  ],
+  "tests": [
+   "gear:Handgun :: Bonus 1, Damage 2, Range 0/1, sharp true"
+  ]
+ },
+ "gear:Tank cannon": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Weapon table: Bonus +1, Damage 6, Range 1/20, area effect. Melee weapons use FIGHTING (book), the pack lists STRENGTH.",
+  "needs": [
+   "api.attack(c,target,profile) with defence/stunts (a basic local resolver is used otherwise)",
+   "engine honours c.flags.noMoveThisRound for no-movement weapons"
+  ],
+  "tests": [
+   "gear:Tank cannon :: Bonus 1, Damage 6, Range 1/20, sharp false"
+  ]
+ },
+ "gear:Ship laser": {
+  "modelled": "partial",
+  "ignored": [
+   "ranges are in miles; modelled as same-zone attacks against orbit-altitude targets"
+  ],
+  "notes": "Weapon table: Bonus +1, Damage 8, Range 0/0, full auto. Melee weapons use FIGHTING (book), the pack lists STRENGTH.",
+  "needs": [
+   "api.attack(c,target,profile) with defence/stunts (a basic local resolver is used otherwise)",
+   "engine honours c.flags.noMoveThisRound for no-movement weapons"
+  ],
+  "tests": [
+   "gear:Tactical missile launcher :: altitude restrictions of vehicle weapons"
+  ]
+ },
+ "gear:Rocket launcher": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Weapon table: Bonus +0, Damage 5, Range 1/4, area effect, single use. Melee weapons use FIGHTING (book), the pack lists STRENGTH.",
+  "needs": [
+   "api.attack(c,target,profile) with defence/stunts (a basic local resolver is used otherwise)",
+   "engine honours c.flags.noMoveThisRound for no-movement weapons"
+  ],
+  "tests": [
+   "gear:Rocket launcher :: Bonus 0, Damage 5, Range 1/4, sharp false"
+  ]
+ },
+ "gear:Flamethrower": {
+  "modelled": "partial",
+  "ignored": [
+   "Intensity 9 fire left in the zone"
+  ],
+  "notes": "Weapon table: Bonus +1, Damage 2, Range 0/1, area effect. Melee weapons use FIGHTING (book), the pack lists STRENGTH.",
+  "needs": [
+   "api.attack(c,target,profile) with defence/stunts (a basic local resolver is used otherwise)",
+   "engine honours c.flags.noMoveThisRound for no-movement weapons"
+  ],
+  "tests": [
+   "gear:Flamethrower :: Bonus 1, Damage 2, Range 0/1, sharp false",
+   "gear:Flamethrower :: area effect, Intensity 9 fire noted"
+  ]
+ },
+ "gear:First aid kit": {
+  "modelled": "partial",
+  "ignored": [
+   "repairs, lab work and observation are not simulated in combat; the dice bonus applies when a roll carries the matching purpose"
+  ],
+  "notes": "+1 dice to REASON rolls with purpose stabilize. Only the best tool for a purpose counts.",
+  "needs": [],
+  "tests": [
+   "gear:First aid kit :: +1 dice to reason rolls (stabilize)",
+   "gear:First aid kit :: best tool for a purpose counts once"
+  ]
+ },
+ "gear:Comic book collection": {
+  "modelled": "partial",
+  "ignored": [
+   "outside action scenes"
+  ],
+  "notes": "Once per day, a few minutes: recover 1 Resolve. Between scenes only; recorded as c.flags.comicBookResolve = 1.",
+  "needs": [],
+  "tests": [
+   "gear:Comic book collection :: recover 1 Resolve once per day"
+  ]
+ },
+ "gear:Autocannon": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Weapon table: Bonus +2, Damage 4, Range 1/10, sharp, full auto. Melee weapons use FIGHTING (book), the pack lists STRENGTH.",
+  "needs": [
+   "api.attack(c,target,profile) with defence/stunts (a basic local resolver is used otherwise)",
+   "engine honours c.flags.noMoveThisRound for no-movement weapons"
+  ],
+  "tests": [
+   "gear:Autocannon :: Bonus 2, Damage 4, Range 1/10, sharp true",
+   "gear:Autocannon :: vehicle weapon: +2, damage 4, range 1/10, full auto, sharp"
+  ]
+ },
+ "gear:Supercomputer": {
+  "modelled": "partial",
+  "ignored": [
+   "repairs, lab work and observation are not simulated in combat; the dice bonus applies when a roll carries the matching purpose"
+  ],
+  "notes": "+2 dice to REASON rolls with purpose computer (cannot be carried into a fight). Only the best tool for a purpose counts.",
+  "needs": [],
+  "tests": [
+   "gear:Supercomputer :: +2 dice to reason rolls (computer)"
+  ]
+ },
+ "gear:Tools, aerial vehicle": {
+  "modelled": "partial",
+  "ignored": [
+   "repairs, lab work and observation are not simulated in combat; the dice bonus applies when a roll carries the matching purpose"
+  ],
+  "notes": "+2 dice to REASON rolls with purpose repair-aerial-vehicle. Only the best tool for a purpose counts.",
+  "needs": [],
+  "tests": [
+   "gear:Tools, aerial vehicle :: +2 dice to reason rolls (repair-aerial-vehicle)"
+  ]
+ },
+ "gear:Drone, personal": {
+  "modelled": "partial",
+  "ignored": [
+   "repairs, lab work and observation are not simulated in combat; the dice bonus applies when a roll carries the matching purpose"
+  ],
+  "notes": "+2 dice to INTUITION rolls with purpose observe. Only the best tool for a purpose counts.",
+  "needs": [],
+  "tests": [
+   "gear:Drone, personal :: +2 dice to intuition rolls (observe)"
+  ]
+ },
+ "gear:Machinegun": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Weapon table: Bonus +2, Damage 3, Range 1/6, sharp, full auto, no movement. Melee weapons use FIGHTING (book), the pack lists STRENGTH.",
+  "needs": [
+   "api.attack(c,target,profile) with defence/stunts (a basic local resolver is used otherwise)",
+   "engine honours c.flags.noMoveThisRound for no-movement weapons"
+  ],
+  "tests": [
+   "gear:Machinegun :: Bonus 2, Damage 3, Range 1/6, sharp true",
+   "gear:Sniper rifle :: no-movement weapons are not offered after moving"
+  ]
+ },
+ "gear:Nano tracer": {
+  "modelled": "none",
+  "ignored": [
+   "tracking is out of scope"
+  ],
+  "notes": "Tracks a target unless found (INTUITION -3).",
+  "needs": [],
+  "tests": []
+ },
+ "gear:Blunt melee weapon": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Weapon table: Bonus +1, Damage 2, Range slugfest only. Melee weapons use FIGHTING (book), the pack lists STRENGTH.",
+  "needs": [
+   "api.attack(c,target,profile) with defence/stunts (a basic local resolver is used otherwise)",
+   "engine honours c.flags.noMoveThisRound for no-movement weapons"
+  ],
+  "tests": [
+   "gear:Blunt melee weapon :: Bonus 1, Damage 2, Range -, sharp false",
+   "gear:Blunt melee weapon :: weapon damage replaces slugfest damage (STR 8 -> 4 unarmed, weapon 2)"
+  ]
+ },
+ "gear:Sharp melee weapon": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Weapon table: Bonus +1, Damage 2, Range slugfest only, sharp. Melee weapons use FIGHTING (book), the pack lists STRENGTH.",
+  "needs": [
+   "api.attack(c,target,profile) with defence/stunts (a basic local resolver is used otherwise)",
+   "engine honours c.flags.noMoveThisRound for no-movement weapons"
+  ],
+  "tests": [
+   "gear:Sharp melee weapon :: Bonus 1, Damage 2, Range -, sharp true",
+   "gear:Sharp melee weapon :: Deadly Strike makes unarmed attacks sharp"
+  ]
+ },
+ "gear:Electronic restraints": {
+  "modelled": "none",
+  "ignored": [
+   "no restrain action in the simulator"
+  ],
+  "notes": "Breaking out needs a STRENGTH or AGILITY roll at -3 dice.",
+  "needs": [],
+  "tests": []
+ },
+ "gear:Plasma cannon": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Weapon table: Bonus +2, Damage 7, Range 1/8. Melee weapons use FIGHTING (book), the pack lists STRENGTH.",
+  "needs": [
+   "api.attack(c,target,profile) with defence/stunts (a basic local resolver is used otherwise)",
+   "engine honours c.flags.noMoveThisRound for no-movement weapons"
+  ],
+  "tests": [
+   "gear:Plasma cannon :: Bonus 2, Damage 7, Range 1/8, sharp false"
+  ]
+ },
+ "gear:Hunting rifle": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Weapon table: Bonus +1, Damage 3, Range 1/8, sharp. Melee weapons use FIGHTING (book), the pack lists STRENGTH.",
+  "needs": [
+   "api.attack(c,target,profile) with defence/stunts (a basic local resolver is used otherwise)",
+   "engine honours c.flags.noMoveThisRound for no-movement weapons"
+  ],
+  "tests": [
+   "gear:Hunting rifle :: Bonus 1, Damage 3, Range 1/8, sharp true"
+  ]
+ },
+ "gear:Air-to-air missile launcher": {
+  "modelled": "partial",
+  "ignored": [],
+  "notes": "Weapon table: Bonus +2, Damage 6, Range 1/100. Melee weapons use FIGHTING (book), the pack lists STRENGTH.",
+  "needs": [
+   "api.attack(c,target,profile) with defence/stunts (a basic local resolver is used otherwise)",
+   "engine honours c.flags.noMoveThisRound for no-movement weapons"
+  ],
+  "tests": [
+   "gear:Air-to-air missile launcher :: Bonus 2, Damage 6, Range 1/100, sharp false",
+   "gear:Tactical missile launcher :: altitude restrictions of vehicle weapons"
+  ]
+ },
+ "gear:Handcuffs": {
+  "modelled": "none",
+  "ignored": [
+   "no restrain action in the simulator"
+  ],
+  "notes": "Breaking out needs a STRENGTH or AGILITY roll at -2 dice. Constant INERT_GEAR.Handcuffs.breakFree.",
+  "needs": [],
+  "tests": []
+ },
+ "gear:Smoke grenade": {
+  "modelled": "partial",
+  "ignored": [
+   "Blocks vision in the zone: no vision model, no offer"
+  ],
+  "notes": "Weapon table: Bonus +0, Damage 0, Range 0/1, single use. Melee weapons use FIGHTING (book), the pack lists STRENGTH.",
+  "needs": [
+   "api.attack(c,target,profile) with defence/stunts (a basic local resolver is used otherwise)",
+   "engine honours c.flags.noMoveThisRound for no-movement weapons"
+  ],
+  "tests": [
+   "gear:Smoke grenade :: no damage, single use, 0/1; no offer (no vision model)"
+  ]
+ },
+ "gear:Pepper Spray": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Weapon table: Bonus +2, Damage 1, Range 0/0, STUN effect (applied automatically when damage gets through, as the Stun stunt). Melee weapons use FIGHTING (book), the pack lists STRENGTH.",
+  "needs": [
+   "api.attack(c,target,profile) with defence/stunts (a basic local resolver is used otherwise)",
+   "engine honours c.flags.noMoveThisRound for no-movement weapons"
+  ],
+  "tests": [
+   "gear:Pepper Spray :: [audit] the STUN chance is part of the score (stun costs the target its turn)",
+   "gear:Pepper Spray :: Bonus 2, Damage 1, Range 0/0, sharp false",
+   "gear:Pepper Spray :: 1 damage, STUN only if damage gets through"
+  ]
+ },
+ "gear:Shotgun": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Weapon table: Bonus +2, Damage 2, Range 0/1. Melee weapons use FIGHTING (book), the pack lists STRENGTH.",
+  "needs": [
+   "api.attack(c,target,profile) with defence/stunts (a basic local resolver is used otherwise)",
+   "engine honours c.flags.noMoveThisRound for no-movement weapons"
+  ],
+  "tests": [
+   "gear:Shotgun :: Bonus 2, Damage 2, Range 0/1, sharp false"
+  ]
+ },
+ "gear:Tools, ground vehicle": {
+  "modelled": "partial",
+  "ignored": [
+   "repairs, lab work and observation are not simulated in combat; the dice bonus applies when a roll carries the matching purpose"
+  ],
+  "notes": "+2 dice to REASON rolls with purpose repair-ground-vehicle. Only the best tool for a purpose counts.",
+  "needs": [],
+  "tests": [
+   "gear:Tools, ground vehicle :: +2 dice to reason rolls (repair-ground-vehicle)"
+  ]
+ },
+ "gear:Computer": {
+  "modelled": "none",
+  "ignored": [
+   "no information model"
+  ],
+  "notes": "Access to the internet and stored data.",
+  "needs": [],
+  "tests": []
+ },
+ "gear:Compact mechanical gills (C.M.G.)": {
+  "modelled": "none",
+  "ignored": [
+   "environment not simulated"
+  ],
+  "notes": "Breathe underwater.",
+  "needs": [],
+  "tests": []
+ },
+ "gear:Tactical missile launcher": {
+  "modelled": "partial",
+  "ignored": [],
+  "notes": "Weapon table: Bonus +2, Damage 7, Range 1/30, area effect. Melee weapons use FIGHTING (book), the pack lists STRENGTH.",
+  "needs": [
+   "api.attack(c,target,profile) with defence/stunts (a basic local resolver is used otherwise)",
+   "engine honours c.flags.noMoveThisRound for no-movement weapons"
+  ],
+  "tests": [
+   "gear:Tactical missile launcher :: Bonus 2, Damage 7, Range 1/30, sharp false",
+   "gear:Tactical missile launcher :: altitude restrictions of vehicle weapons"
+  ]
+ },
+ "gear:Tools, armor": {
+  "modelled": "partial",
+  "ignored": [
+   "repairs, lab work and observation are not simulated in combat; the dice bonus applies when a roll carries the matching purpose"
+  ],
+  "notes": "+2 dice to REASON rolls with purpose repair-armor. Only the best tool for a purpose counts.",
+  "needs": [],
+  "tests": [
+   "gear:Tools, armor :: +2 dice to reason rolls (repair-armor)"
+  ]
+ },
+ "gear:Kevlar vest": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Armor 1. Only the best worn armor counts (book).",
+  "needs": [
+   "engine takes the best armorBonus of all sources (and ignores it when hit.bypassArmor)"
+  ],
+  "tests": [
+   "gear:Kevlar vest :: Armor 1, dice penalties {}",
+   "gear:Kevlar vest :: only the best worn armor counts"
+  ]
+ },
+ "boost:Impervious": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Critical injuries have no effect unless the result is 12+ (instantly fatal); immune to the Deadly Hit stunt.",
+  "needs": [
+   "engine honours c.flags.critImmuneBelow and c.flags.immuneStunts"
+  ],
+  "tests": [
+   "boost:Impervious :: crits only count from 12, immune to Deadly Hit"
+  ]
+ },
+ "boost:Plasticity": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Armor 3 against kinetic attacks (fists, bullets), not fire or electricity. Kinetic = hit.element absent or kinetic/physical/slugfest/shooting; counts as an armor source (the single best armor applies).",
+  "needs": [
+   "engine takes the best armorBonus of all sources"
+  ],
+  "tests": [
+   "boost:Plasticity :: Armor 3 vs kinetic, 0 vs fire/electricity"
+  ]
+ },
+ "boost:Deadly Strike": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Your slugfest attacks count as sharp (unlocks the Deadly Hit stunt).",
+  "needs": [
+   "engine reads c.flags.sharpSlugfest when building a slugfest hit"
+  ],
+  "tests": [
+   "boost:Deadly Strike :: slugfest attacks are sharp"
+  ]
+ },
+ "boost:Piercing Strike": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "After a slugfest hit, 1 stress ignores all armor (not Knockback damage). Exposed as a zero-cost option: used when the target has armor and Resolve is left.",
+  "needs": [],
+  "tests": [
+   "boost:Piercing Strike :: 1 stress ignores armor on a slugfest hit"
+  ]
+ },
+ "boost:Toxic Strike": {
+  "modelled": "partial",
+  "ignored": [
+   "resolved on the owner's round start, not the target's own turn"
+  ],
+  "notes": "A slugfest hit that deals damage poisons the target: each of its turns STRENGTH roll (no action) or 1 damage ignoring armor; ends on a success or when broken. Resolved at the start of the owner's round as an approximation of the target's turn.",
+  "needs": [
+   "statuses survive between rounds; hasStatus/removeStatus by id"
+  ],
+  "tests": [
+   "boost:Toxic Strike :: damaging slugfest hit poisons; 1 damage ignoring armor until a STRENGTH save"
+  ]
+ },
+ "boost:Sudden Strike": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "When attacked in slugfest: 1 stress, quick interrupt, slugfest attack on a target in reach before the attack resolves; counts as the quick action.",
+  "needs": [],
+  "tests": [
+   "boost:Sudden Strike :: 1 stress quick interrupt slugfest attack on the attacker"
+  ]
+ },
+ "boost:Quick Blast": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "When targeted by a shooting attack: 1 stress, quick interrupt, own shooting attack on the shooter before it resolves. Uses the best ranged profile (gear or c.flags.attackProfiles).",
+  "needs": [],
+  "tests": [
+   "boost:Quick Blast :: 1 stress quick interrupt shooting attack on the shooter"
+  ]
+ },
+ "limit:Item Dependent": {
+  "modelled": "partial",
+  "ignored": [
+   "losing the item is a scenario input"
+  ],
+  "notes": "If the item is lost (c.flags.itemLost) the three highest attributes are halved (round up, ties: mental first), max Health/Resolve/Slugfest Damage recomputed; current scores only drop to the new maximum.",
+  "needs": [],
+  "tests": [
+   "limit:Item Dependent :: lost item halves the three best attributes"
+  ]
+ },
+ "source:Freak accident": {
+  "modelled": "full",
+  "ignored": [
+   "roleplay flavour"
+  ],
+  "notes": "A power source is flavour plus a grouping key: powers carry power.source, and Gear Dependent / Power Loss / Super Suit / Alternate Form disable all powers of one source (powerDisabled). No numbers of its own.",
+  "needs": [
+   "registry has no 'source' kind: consumers use power.source strings and powerDisabled()"
+  ],
+  "tests": [
+   "source:* :: 36 power sources are data only"
+  ]
+ },
+ "source:Mysterious enhancements": {
+  "modelled": "full",
+  "ignored": [
+   "roleplay flavour"
+  ],
+  "notes": "A power source is flavour plus a grouping key: powers carry power.source, and Gear Dependent / Power Loss / Super Suit / Alternate Form disable all powers of one source (powerDisabled). No numbers of its own.",
+  "needs": [
+   "registry has no 'source' kind: consumers use power.source strings and powerDisabled()"
+  ],
+  "tests": [
+   "source:* :: 36 power sources are data only"
+  ]
+ },
+ "source:Extragalactic meteorite": {
+  "modelled": "full",
+  "ignored": [
+   "roleplay flavour"
+  ],
+  "notes": "A power source is flavour plus a grouping key: powers carry power.source, and Gear Dependent / Power Loss / Super Suit / Alternate Form disable all powers of one source (powerDisabled). No numbers of its own.",
+  "needs": [
+   "registry has no 'source' kind: consumers use power.source strings and powerDisabled()"
+  ],
+  "tests": [
+   "source:* :: 36 power sources are data only"
+  ]
+ },
+ "source:Magical legacy": {
+  "modelled": "full",
+  "ignored": [
+   "roleplay flavour"
+  ],
+  "notes": "A power source is flavour plus a grouping key: powers carry power.source, and Gear Dependent / Power Loss / Super Suit / Alternate Form disable all powers of one source (powerDisabled). No numbers of its own.",
+  "needs": [
+   "registry has no 'source' kind: consumers use power.source strings and powerDisabled()"
+  ],
+  "tests": [
+   "source:* :: 36 power sources are data only"
+  ]
+ },
+ "source:Martian physiology": {
+  "modelled": "full",
+  "ignored": [
+   "roleplay flavour"
+  ],
+  "notes": "A power source is flavour plus a grouping key: powers carry power.source, and Gear Dependent / Power Loss / Super Suit / Alternate Form disable all powers of one source (powerDisabled). No numbers of its own.",
+  "needs": [
+   "registry has no 'source' kind: consumers use power.source strings and powerDisabled()"
+  ],
+  "tests": [
+   "source:* :: 36 power sources are data only"
+  ]
+ },
+ "source:Spellcasting": {
+  "modelled": "full",
+  "ignored": [
+   "roleplay flavour"
+  ],
+  "notes": "A power source is flavour plus a grouping key: powers carry power.source, and Gear Dependent / Power Loss / Super Suit / Alternate Form disable all powers of one source (powerDisabled). No numbers of its own.",
+  "needs": [
+   "registry has no 'source' kind: consumers use power.source strings and powerDisabled()"
+  ],
+  "tests": [
+   "source:* :: 36 power sources are data only"
+  ]
+ },
+ "source:Mystical artifact": {
+  "modelled": "full",
+  "ignored": [
+   "roleplay flavour"
+  ],
+  "notes": "A power source is flavour plus a grouping key: powers carry power.source, and Gear Dependent / Power Loss / Super Suit / Alternate Form disable all powers of one source (powerDisabled). No numbers of its own.",
+  "needs": [
+   "registry has no 'source' kind: consumers use power.source strings and powerDisabled()"
+  ],
+  "tests": [
+   "source:* :: 36 power sources are data only"
+  ]
+ },
+ "source:Strange curse": {
+  "modelled": "full",
+  "ignored": [
+   "roleplay flavour"
+  ],
+  "notes": "A power source is flavour plus a grouping key: powers carry power.source, and Gear Dependent / Power Loss / Super Suit / Alternate Form disable all powers of one source (powerDisabled). No numbers of its own.",
+  "needs": [
+   "registry has no 'source' kind: consumers use power.source strings and powerDisabled()"
+  ],
+  "tests": [
+   "source:* :: 36 power sources are data only"
+  ]
+ },
+ "source:Experimental formula": {
+  "modelled": "full",
+  "ignored": [
+   "roleplay flavour"
+  ],
+  "notes": "A power source is flavour plus a grouping key: powers carry power.source, and Gear Dependent / Power Loss / Super Suit / Alternate Form disable all powers of one source (powerDisabled). No numbers of its own.",
+  "needs": [
+   "registry has no 'source' kind: consumers use power.source strings and powerDisabled()"
+  ],
+  "tests": [
+   "source:* :: 36 power sources are data only"
+  ]
+ },
+ "source:Artificial being": {
+  "modelled": "full",
+  "ignored": [
+   "roleplay flavour"
+  ],
+  "notes": "A power source is flavour plus a grouping key: powers carry power.source, and Gear Dependent / Power Loss / Super Suit / Alternate Form disable all powers of one source (powerDisabled). No numbers of its own.",
+  "needs": [
+   "registry has no 'source' kind: consumers use power.source strings and powerDisabled()"
+  ],
+  "tests": [
+   "source:* :: 36 power sources are data only"
+  ]
+ },
+ "source:Chi enlightenment": {
+  "modelled": "full",
+  "ignored": [
+   "roleplay flavour"
+  ],
+  "notes": "A power source is flavour plus a grouping key: powers carry power.source, and Gear Dependent / Power Loss / Super Suit / Alternate Form disable all powers of one source (powerDisabled). No numbers of its own.",
+  "needs": [
+   "registry has no 'source' kind: consumers use power.source strings and powerDisabled()"
+  ],
+  "tests": [
+   "source:* :: 36 power sources are data only"
+  ]
+ },
+ "source:Atlantean physiology": {
+  "modelled": "full",
+  "ignored": [
+   "roleplay flavour"
+  ],
+  "notes": "A power source is flavour plus a grouping key: powers carry power.source, and Gear Dependent / Power Loss / Super Suit / Alternate Form disable all powers of one source (powerDisabled). No numbers of its own.",
+  "needs": [
+   "registry has no 'source' kind: consumers use power.source strings and powerDisabled()"
+  ],
+  "tests": [
+   "source:* :: 36 power sources are data only"
+  ]
+ },
+ "source:Peerless skill": {
+  "modelled": "full",
+  "ignored": [
+   "roleplay flavour"
+  ],
+  "notes": "A power source is flavour plus a grouping key: powers carry power.source, and Gear Dependent / Power Loss / Super Suit / Alternate Form disable all powers of one source (powerDisabled). No numbers of its own.",
+  "needs": [
+   "registry has no 'source' kind: consumers use power.source strings and powerDisabled()"
+  ],
+  "tests": [
+   "source:* :: 36 power sources are data only"
+  ]
+ },
+ "source:Genetic recoding": {
+  "modelled": "full",
+  "ignored": [
+   "roleplay flavour"
+  ],
+  "notes": "A power source is flavour plus a grouping key: powers carry power.source, and Gear Dependent / Power Loss / Super Suit / Alternate Form disable all powers of one source (powerDisabled). No numbers of its own.",
+  "needs": [
+   "registry has no 'source' kind: consumers use power.source strings and powerDisabled()"
+  ],
+  "tests": [
+   "source:* :: 36 power sources are data only"
+  ]
+ },
+ "source:Mutation": {
+  "modelled": "full",
+  "ignored": [
+   "roleplay flavour"
+  ],
+  "notes": "A power source is flavour plus a grouping key: powers carry power.source, and Gear Dependent / Power Loss / Super Suit / Alternate Form disable all powers of one source (powerDisabled). No numbers of its own.",
+  "needs": [
+   "registry has no 'source' kind: consumers use power.source strings and powerDisabled()"
+  ],
+  "tests": [
+   "source:* :: 36 power sources are data only"
+  ]
+ },
+ "source:Enhanced clone physiology": {
+  "modelled": "full",
+  "ignored": [
+   "roleplay flavour"
+  ],
+  "notes": "A power source is flavour plus a grouping key: powers carry power.source, and Gear Dependent / Power Loss / Super Suit / Alternate Form disable all powers of one source (powerDisabled). No numbers of its own.",
+  "needs": [
+   "registry has no 'source' kind: consumers use power.source strings and powerDisabled()"
+  ],
+  "tests": [
+   "source:* :: 36 power sources are data only"
+  ]
+ },
+ "source:Stellar transformation": {
+  "modelled": "full",
+  "ignored": [
+   "roleplay flavour"
+  ],
+  "notes": "A power source is flavour plus a grouping key: powers carry power.source, and Gear Dependent / Power Loss / Super Suit / Alternate Form disable all powers of one source (powerDisabled). No numbers of its own.",
+  "needs": [
+   "registry has no 'source' kind: consumers use power.source strings and powerDisabled()"
+  ],
+  "tests": [
+   "source:* :: 36 power sources are data only"
+  ]
+ },
+ "source:Celestial endowment": {
+  "modelled": "full",
+  "ignored": [
+   "roleplay flavour"
+  ],
+  "notes": "A power source is flavour plus a grouping key: powers carry power.source, and Gear Dependent / Power Loss / Super Suit / Alternate Form disable all powers of one source (powerDisabled). No numbers of its own.",
+  "needs": [
+   "registry has no 'source' kind: consumers use power.source strings and powerDisabled()"
+  ],
+  "tests": [
+   "source:* :: 36 power sources are data only"
+  ]
+ },
+ "source:Shadowforce infusion": {
+  "modelled": "full",
+  "ignored": [
+   "roleplay flavour"
+  ],
+  "notes": "A power source is flavour plus a grouping key: powers carry power.source, and Gear Dependent / Power Loss / Super Suit / Alternate Form disable all powers of one source (powerDisabled). No numbers of its own.",
+  "needs": [
+   "registry has no 'source' kind: consumers use power.source strings and powerDisabled()"
+  ],
+  "tests": [
+   "source:* :: 36 power sources are data only"
+  ]
+ },
+ "source:Divine avatar": {
+  "modelled": "full",
+  "ignored": [
+   "roleplay flavour"
+  ],
+  "notes": "A power source is flavour plus a grouping key: powers carry power.source, and Gear Dependent / Power Loss / Super Suit / Alternate Form disable all powers of one source (powerDisabled). No numbers of its own.",
+  "needs": [
+   "registry has no 'source' kind: consumers use power.source strings and powerDisabled()"
+  ],
+  "tests": [
+   "source:* :: 36 power sources are data only"
+  ]
+ },
+ "source:Ley line connection": {
+  "modelled": "full",
+  "ignored": [
+   "roleplay flavour"
+  ],
+  "notes": "A power source is flavour plus a grouping key: powers carry power.source, and Gear Dependent / Power Loss / Super Suit / Alternate Form disable all powers of one source (powerDisabled). No numbers of its own.",
+  "needs": [
+   "registry has no 'source' kind: consumers use power.source strings and powerDisabled()"
+  ],
+  "tests": [
+   "source:* :: 36 power sources are data only"
+  ]
+ },
+ "source:Ingenious creation": {
+  "modelled": "full",
+  "ignored": [
+   "roleplay flavour"
+  ],
+  "notes": "A power source is flavour plus a grouping key: powers carry power.source, and Gear Dependent / Power Loss / Super Suit / Alternate Form disable all powers of one source (powerDisabled). No numbers of its own.",
+  "needs": [
+   "registry has no 'source' kind: consumers use power.source strings and powerDisabled()"
+  ],
+  "tests": [
+   "source:* :: 36 power sources are data only"
+  ]
+ },
+ "source:Scientific genius": {
+  "modelled": "full",
+  "ignored": [
+   "roleplay flavour"
+  ],
+  "notes": "A power source is flavour plus a grouping key: powers carry power.source, and Gear Dependent / Power Loss / Super Suit / Alternate Form disable all powers of one source (powerDisabled). No numbers of its own.",
+  "needs": [
+   "registry has no 'source' kind: consumers use power.source strings and powerDisabled()"
+  ],
+  "tests": [
+   "source:* :: 36 power sources are data only"
+  ]
+ },
+ "source:Half-Viltrumite physiology": {
+  "modelled": "full",
+  "ignored": [
+   "roleplay flavour"
+  ],
+  "notes": "A power source is flavour plus a grouping key: powers carry power.source, and Gear Dependent / Power Loss / Super Suit / Alternate Form disable all powers of one source (powerDisabled). No numbers of its own.",
+  "needs": [
+   "registry has no 'source' kind: consumers use power.source strings and powerDisabled()"
+  ],
+  "tests": [
+   "source:* :: 36 power sources are data only"
+  ]
+ },
+ "source:Techno-organic body": {
+  "modelled": "full",
+  "ignored": [
+   "roleplay flavour"
+  ],
+  "notes": "A power source is flavour plus a grouping key: powers carry power.source, and Gear Dependent / Power Loss / Super Suit / Alternate Form disable all powers of one source (powerDisabled). No numbers of its own.",
+  "needs": [
+   "registry has no 'source' kind: consumers use power.source strings and powerDisabled()"
+  ],
+  "tests": [
+   "source:* :: 36 power sources are data only"
+  ]
+ },
+ "source:Weapons proficiency": {
+  "modelled": "full",
+  "ignored": [
+   "roleplay flavour"
+  ],
+  "notes": "A power source is flavour plus a grouping key: powers carry power.source, and Gear Dependent / Power Loss / Super Suit / Alternate Form disable all powers of one source (powerDisabled). No numbers of its own.",
+  "needs": [
+   "registry has no 'source' kind: consumers use power.source strings and powerDisabled()"
+  ],
+  "tests": [
+   "source:* :: 36 power sources are data only"
+  ]
+ },
+ "source:Alien device": {
+  "modelled": "full",
+  "ignored": [
+   "roleplay flavour"
+  ],
+  "notes": "A power source is flavour plus a grouping key: powers carry power.source, and Gear Dependent / Power Loss / Super Suit / Alternate Form disable all powers of one source (powerDisabled). No numbers of its own.",
+  "needs": [
+   "registry has no 'source' kind: consumers use power.source strings and powerDisabled()"
+  ],
+  "tests": [
+   "source:* :: 36 power sources are data only"
+  ]
+ },
+ "source:Mythic heritage": {
+  "modelled": "full",
+  "ignored": [
+   "roleplay flavour"
+  ],
+  "notes": "A power source is flavour plus a grouping key: powers carry power.source, and Gear Dependent / Power Loss / Super Suit / Alternate Form disable all powers of one source (powerDisabled). No numbers of its own.",
+  "needs": [
+   "registry has no 'source' kind: consumers use power.source strings and powerDisabled()"
+  ],
+  "tests": [
+   "source:* :: 36 power sources are data only"
+  ]
+ },
+ "source:Superpowered bloodline": {
+  "modelled": "full",
+  "ignored": [
+   "roleplay flavour"
+  ],
+  "notes": "A power source is flavour plus a grouping key: powers carry power.source, and Gear Dependent / Power Loss / Super Suit / Alternate Form disable all powers of one source (powerDisabled). No numbers of its own.",
+  "needs": [
+   "registry has no 'source' kind: consumers use power.source strings and powerDisabled()"
+  ],
+  "tests": [
+   "source:* :: 36 power sources are data only"
+  ]
+ },
+ "source:Irradiated blood": {
+  "modelled": "full",
+  "ignored": [
+   "roleplay flavour"
+  ],
+  "notes": "A power source is flavour plus a grouping key: powers carry power.source, and Gear Dependent / Power Loss / Super Suit / Alternate Form disable all powers of one source (powerDisabled). No numbers of its own.",
+  "needs": [
+   "registry has no 'source' kind: consumers use power.source strings and powerDisabled()"
+  ],
+  "tests": [
+   "source:* :: 36 power sources are data only"
+  ]
+ },
+ "source:Vampirism": {
+  "modelled": "full",
+  "ignored": [
+   "roleplay flavour"
+  ],
+  "notes": "A power source is flavour plus a grouping key: powers carry power.source, and Gear Dependent / Power Loss / Super Suit / Alternate Form disable all powers of one source (powerDisabled). No numbers of its own.",
+  "needs": [
+   "registry has no 'source' kind: consumers use power.source strings and powerDisabled()"
+  ],
+  "tests": [
+   "source:* :: 36 power sources are data only"
+  ]
+ },
+ "source:Demonic physiology": {
+  "modelled": "full",
+  "ignored": [
+   "roleplay flavour"
+  ],
+  "notes": "A power source is flavour plus a grouping key: powers carry power.source, and Gear Dependent / Power Loss / Super Suit / Alternate Form disable all powers of one source (powerDisabled). No numbers of its own.",
+  "needs": [
+   "registry has no 'source' kind: consumers use power.source strings and powerDisabled()"
+  ],
+  "tests": [
+   "source:* :: 36 power sources are data only"
+  ]
+ },
+ "source:Extraterrestrial physiology": {
+  "modelled": "full",
+  "ignored": [
+   "roleplay flavour"
+  ],
+  "notes": "A power source is flavour plus a grouping key: powers carry power.source, and Gear Dependent / Power Loss / Super Suit / Alternate Form disable all powers of one source (powerDisabled). No numbers of its own.",
+  "needs": [
+   "registry has no 'source' kind: consumers use power.source strings and powerDisabled()"
+  ],
+  "tests": [
+   "source:* :: 36 power sources are data only"
+  ]
+ },
+ "source:Parasitic alien": {
+  "modelled": "full",
+  "ignored": [
+   "roleplay flavour"
+  ],
+  "notes": "A power source is flavour plus a grouping key: powers carry power.source, and Gear Dependent / Power Loss / Super Suit / Alternate Form disable all powers of one source (powerDisabled). No numbers of its own.",
+  "needs": [
+   "registry has no 'source' kind: consumers use power.source strings and powerDisabled()"
+  ],
+  "tests": [
+   "source:* :: 36 power sources are data only"
+  ]
+ },
+ "source:Cutting-edge inventions": {
+  "modelled": "full",
+  "ignored": [
+   "roleplay flavour"
+  ],
+  "notes": "A power source is flavour plus a grouping key: powers carry power.source, and Gear Dependent / Power Loss / Super Suit / Alternate Form disable all powers of one source (powerDisabled). No numbers of its own.",
+  "needs": [
+   "registry has no 'source' kind: consumers use power.source strings and powerDisabled()"
+  ],
+  "tests": [
+   "source:* :: 36 power sources are data only"
+  ]
+ },
+ "source:Otherworldly pact": {
+  "modelled": "full",
+  "ignored": [
+   "roleplay flavour"
+  ],
+  "notes": "A power source is flavour plus a grouping key: powers carry power.source, and Gear Dependent / Power Loss / Super Suit / Alternate Form disable all powers of one source (powerDisabled). No numbers of its own.",
+  "needs": [
+   "registry has no 'source' kind: consumers use power.source strings and powerDisabled()"
+  ],
+  "tests": [
+   "source:* :: 36 power sources are data only"
+  ]
+ }
+}

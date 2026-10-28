@@ -1,0 +1,1289 @@
+{
+ "power:Camouflage": {
+  "modelled": "full",
+  "ignored": [
+   "Camouflage does not affect banter or area attacks differently"
+  ],
+  "notes": "Spotting rolls against you get -3 dice (flag spotPenalty = 3, also for the surprise roll when you ambush). After a turn in which you neither moved nor attacked, every enemy declaring an attack must pass a passive INTUITION roll at -3 dice or forfeit the action (auto interrupt offer). A character with no previous turn counts as having stood still. Shared Camouflage: quick action, 1 stress per ally (max 3, same zone), allies get the same effect for the scene (a copy of this power is pushed on them). [F21] spotPenalty is a live flag shared with Invisibility (Camouflage: always 3).",
+  "needs": [
+   "Offer.stress is paid by the engine before run() (models never call api.stress for it)",
+   "Interrupt offers with auto:true must be resolved by the engine without the AI choosing, and event.cancel / event.forfeit (attack action lost) and event.autoMiss (attack misses) must be honoured",
+   "Core must subtract flags.spotPenalty (3) from enemy INTUITION rolls to spot c, including the surprise-attack roll when c ambushes",
+   "onRoundStart(c) must be called for every combatant each round (Quickness, Duplication reset); onAttackResolved result.attacker identifies the attacker"
+  ],
+  "tests": [
+   "power:Camouflage: spotting rolls -3 (flag); after a still turn attackers roll INTUITION at -3 or forfeit",
+   "power:Camouflage: no passive roll after a turn spent moving or attacking"
+  ],
+  "scenarios": "engine/test-scenarios-mod-talents.mjs",
+  "fixes": [
+   "F21"
+  ],
+  "regression": "engine/effects/test-fixes.mjs"
+ },
+ "power:Extra Limb(s)": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Grapple attack +2/+3/+4/+5 dice and the same bonus on the STRENGTH roll to resist being broken free of (basic..monstrous). Other actions are allowed while the grapple is held (flag grappleFree). Multiple Limbs boost: up to three grapple targets with one attack roll, blocks rolled separately (flag multiGrapple = 3).",
+  "needs": [
+   "Core must tag grapple rolls (roll.attackerKind 'grapple' or roll.grapple) and charge rolls (roll.attackerKind 'charge'); honour flags.grappleFree / multiGrapple"
+  ],
+  "tests": [
+   "power:Extra Limb(s): basic: +2 dice to grapple and to resist breaking free",
+   "power:Extra Limb(s): major: +3 dice to grapple and to resist breaking free",
+   "power:Extra Limb(s): massive: +4 dice to grapple and to resist breaking free",
+   "power:Extra Limb(s): monstrous: +5 dice to grapple and to resist breaking free",
+   "power:Extra Limb(s) + boost:Multiple Limbs: Multiple Limbs: three grapple targets"
+  ],
+  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+ },
+ "power:Size Alteration": {
+  "modelled": "full",
+  "ignored": [
+   "equipment not resizing",
+   "always-huge / always-tiny alternative of the Grow Only / Shrink Only limits",
+   "navigating tiny spaces"
+  ],
+  "notes": "Full action each time, choose grow or shrink. Grow: STRENGTH +2/3/4/5 (max 12), AGILITY -n (min 1), Slugfest Damage follows STRENGTH (not combined with Strike/Emanation: the better applies), 2 zones per quick or full action, attacks elevated targets, immune to grapple / Knockback / Slam: modelled by c.huge = true (this also grants the other huge immunities: Stun, Suppressed, Deadly Hit, banter: a documented over-reading). Shrink: AGILITY +n, STRENGTH -n, all physical attacks against you lose n dice (flag attackPenalty, hook attackPenalty). Grow Only / Shrink Only limit: read as 'only that choice is available' (the 'always huge / always tiny' alternative is not modelled). No armor change. [F5] grown = NOT a huge creature: c.huge stays as it was, flags.hugeLike (core: no grapple, reaches elevated targets) and flags.immuneStunts [knockback, slam] carry the book's three immunities; Stun, Suppressed, Deadly Hit, banter, Snare, Mind Control ... still work. [F4] best-of with Strike / Emanation in any order (shared.mjs). [F19] the shrink penalty does not apply to mental attacks or Distress.",
+  "needs": [
+   "Offer.stress is paid by the engine before run() (models never call api.stress for it)",
+   "New hook attackPenalty(c, roll, ctx) -> dice subtracted from the pools of rolls that target c (mirrored in flags.attackPenalty): Size Alteration shrink",
+   "Core plain moves and charges should use c.flags.moveZones {base, boosted} (zones per quick action)",
+   "state.map (zones.mjs map) with zone fields terrain / water / elevatedPossible; borders are mutated (edge.open) by Tunneling and Transformation"
+  ],
+  "tests": [
+   "power:Size Alteration: basic: grow STRENGTH +2 (max 12) / AGILITY -2 (min 1), huge; shrink the reverse with -2 dice for attackers",
+   "power:Size Alteration: major: grow STRENGTH +3 (max 12) / AGILITY -3 (min 1), huge; shrink the reverse with -3 dice for attackers",
+   "power:Size Alteration: massive: grow STRENGTH +4 (max 12) / AGILITY -4 (min 1), huge; shrink the reverse with -4 dice for attackers",
+   "power:Size Alteration: monstrous: grow STRENGTH +5 (max 12) / AGILITY -5 (min 1), huge; shrink the reverse with -5 dice for attackers",
+   "power:Size Alteration: clamps: STRENGTH max 12, AGILITY min 1, shrink STRENGTH min 1; Slugfest Damage = half STRENGTH rounded up",
+   "power:Size Alteration: grow: 2 zones per quick action; a Slugfest Damage override follows STRENGTH",
+   "power:Size Alteration: growth damage is not combined with a Strike bonus: the better one stays"
+  ],
+  "scenarios": "engine/test-scenarios-mod-talents.mjs",
+  "fixes": [
+   "F4",
+   "F5",
+   "F19"
+  ],
+  "regression": "engine/effects/test-fixes.mjs"
+ },
+ "power:Duplication": {
+  "modelled": "full",
+  "ignored": [
+   "copies lasting only a few minutes",
+   "copies moving together (same zone)"
+  ],
+  "notes": "Full action + 1 stress: copy bonus 3/5/7/9 (cannot exceed). Added to attack rolls (slugfest or shooting), blocks, STRENGTH resists and physical objective rolls where copies can help. Slugfest range 0/1 while copies exist (own reach attack offer). 1 stress: extra full action instead of the bonus (that round the bonus is off). Damage (after one application of armor) reduces the copy bonus first; at 0 the copies are gone. Traumatic Duplication: 1 stress each time the bonus is reduced. Restorative Duplication: full action, 1 stress, heal Health equal to the current copy bonus, copies reabsorbed. Sequestered Original: when broken the primary is killed and cannot be rallied, no critical roll (flags noRally, noCrit; c.crits not trimmed). [F7] the armor applied before the copies are depleted is the engine's single best armor (api.armorOf: Protection, Barrier, gear ...), not only c.armor. Dodge is not helped by copies (reading, suspicion 4).",
+  "needs": [
+   "Offer.stress is paid by the engine before run() (models never call api.stress for it)",
+   "Core slugfest range should honour flags.slugfestReach (adjacent zone); the model also offers its own 'stretch-reach' / 'copies-reach' attack",
+   "api.attack(c, target, {...}) resolving block / dodge / stunts is missing: models use a local resolveAttack and spend the defender's quick action by incrementing target.turn.spentQuick",
+   "Core should honour flags.noRally / flags.noCrit (Sequestered Original) and trim crits; flags.disabledPowers (Signature Item lost) must disable those powers",
+   "onRoundStart(c) must be called for every combatant each round (Quickness, Duplication reset); onAttackResolved result.attacker identifies the attacker"
+  ],
+  "tests": [
+   "power:Duplication: basic: full action + 1 stress, copy bonus +3 added to attack rolls",
+   "power:Duplication: major: full action + 1 stress, copy bonus +5 added to attack rolls",
+   "power:Duplication: massive: full action + 1 stress, copy bonus +7 added to attack rolls",
+   "power:Duplication: monstrous: full action + 1 stress, copy bonus +9 added to attack rolls",
+   "power:Duplication: damage hits the copy bonus first, armor applied once; copies vanish at 0",
+   "power:Duplication + limit:Traumatic Duplication: 1 stress each time the copy bonus is reduced",
+   "power:Duplication: 1 stress: extra full action instead of the copy bonus for the round; slugfest reach 1 while copies exist"
+  ],
+  "scenarios": "engine/test-scenarios-mod-talents.mjs",
+  "fixes": [
+   "F7"
+  ],
+  "regression": "engine/effects/test-fixes.mjs"
+ },
+ "power:Signature Item": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "+2/+3/+4/+5 dice to every roll of the chosen attribute (ctx.item.attribute, or the bonus.<attr> key of the pack effect; defaults to the best attribute). Lost / taken item (status 'signature-item-lost' or flags.itemLost): no bonus, and every power sharing its source is flagged (flags.disabledPowers). Item Dependent: the three highest attributes are halved (rounded up, ties by attribute order) and max Health / Resolve recomputed from the book formulas, current scores kept when lower. Blocking Item: quick interrupt block with FIGHTING also against shooting. Throwable Item: shooting attack, AGILITY, Damage and max Range half STRENGTH rounded up (min range 0), returns to the hand.",
+  "needs": [
+   "Offer.stress is paid by the engine before run() (models never call api.stress for it)",
+   "api.attack(c, target, {...}) resolving block / dodge / stunts is missing: models use a local resolveAttack and spend the defender's quick action by incrementing target.turn.spentQuick",
+   "Interrupt offers of kind 'defend' with attr (Blocking Item) must be used by the engine as the defender's declared defence roll; event.defence is set",
+   "Core should honour flags.noRally / flags.noCrit (Sequestered Original) and trim crits; flags.disabledPowers (Signature Item lost) must disable those powers"
+  ],
+  "tests": [
+   "power:Signature Item: basic: +2 dice to the chosen attribute only",
+   "power:Signature Item: major: +3 dice to the chosen attribute only",
+   "power:Signature Item: massive: +4 dice to the chosen attribute only",
+   "power:Signature Item: monstrous: +5 dice to the chosen attribute only",
+   "power:Signature Item: item lost: no bonus, powers of the same source flagged"
+  ],
+  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+ },
+ "power:Transformation": {
+  "modelled": "partial",
+  "ignored": [
+   "transmuting arbitrary matter",
+   "reverting transformations (Temporary Transformation)",
+   "GM-defined limits"
+  ],
+  "notes": "Full action. Weight limit rating 4/6/8/10 (+1 per stress, up to 2 extra). Weapon against non-living targets (robots, drones, vehicles: target.flags.nonliving / robot, kind 'vehicle' or a name match): shooting attack, AGILITY, Damage 3/4/5/6, Range 0, ignores all Armor. Barrier removal: opens a border (edge.open = true, armor 0) with armor up to weight rating minus 2 (my reading: basic 2, major 4, massive 6, monstrous 8; each stress +1). Temporary Transformation limit only reverts the change after a few minutes (not simulated).",
+  "needs": [
+   "Offer.stress is paid by the engine before run() (models never call api.stress for it)",
+   "api.attack(c, target, {...}) resolving block / dodge / stunts is missing: models use a local resolveAttack and spend the defender's quick action by incrementing target.turn.spentQuick",
+   "state.map (zones.mjs map) with zone fields terrain / water / elevatedPossible; borders are mutated (edge.open) by Tunneling and Transformation"
+  ],
+  "tests": [
+   "power:Transformation: basic: Damage 3 against non-living targets ignoring Armor, weight rating 4",
+   "power:Transformation: major: Damage 4 against non-living targets ignoring Armor, weight rating 6",
+   "power:Transformation: massive: Damage 5 against non-living targets ignoring Armor, weight rating 8",
+   "power:Transformation: monstrous: Damage 6 against non-living targets ignoring Armor, weight rating 10",
+   "power:Transformation: living targets are not valid; barriers up to rating-2 armor, +1 stress per extra point (max 2)"
+  ],
+  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+ },
+ "power:Life Support": {
+  "modelled": "partial",
+  "ignored": [
+   "days / weeks duration",
+   "food and sleep"
+  ],
+  "notes": "1 stress (no action) and you ignore breathing, food and sleep in hazards for days (Effective Support: weeks, 1 stress). Active state: status 'life-support', flags.lifeSupport and flags.hazardImmune (vacuum, toxin, gas, radiation) for the challenge / hazard code and for orbit. Breathing Only limit: protects only against breathing hazards (vacuum, toxin, gas): food and sleep are irrelevant in an action scene.",
+  "needs": [
+   "Offer.stress is paid by the engine before run() (models never call api.stress for it)",
+   "state.hazard (or state.environment.hazard) and the challenge code should read flags.hazardImmune / status 'life-support'"
+  ],
+  "tests": [
+   "power:Life Support + boost:Effective Support + limit:Breathing Only: 1 stress: hazard immunity flags; Breathing Only drops radiation and hunger; Effective Support marks weeks"
+  ],
+  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+ },
+ "power:Intangibility": {
+  "modelled": "full",
+  "ignored": [
+   "Shared Intangibility (up to four others for equal stress)",
+   "dealing with armor-less area effects while phased"
+  ],
+  "notes": "Passing a wall is part of normal movement (no action): offer 'phase-walk', one zone per quick action across any border. 1 stress, quick interrupt: the declared slugfest / shooting attack misses (event.autoMiss). Prolonged Phasing: quick action, intangible for the scene (status 'intangible'): immune to all damage except mental / stress, cannot affect the physical world (core must forbid physical attacks while the status is on) and moves through walls. Controlled Phasing: 1 stress, solid again until the end of this turn for one action (the status is restored at turn end). Environment Phasing: full action, no roll (the book states none), target gets status 'trapped' (break free: STRENGTH roll at -2 dice as a quick action; until then no move / slugfest). Shared Intangibility is not simulated (extra bodies).",
+  "needs": [
+   "Offer.stress is paid by the engine before run() (models never call api.stress for it)",
+   "Interrupt offers with auto:true must be resolved by the engine without the AI choosing, and event.cancel / event.forfeit (attack action lost) and event.autoMiss (attack misses) must be honoured",
+   "Core must forbid physical attacks by a combatant with flags.intangible / status 'intangible' (except after Controlled Phasing) and honour status 'trapped' (no move / slugfest, break-free STRENGTH roll at data.dicePenalty fewer dice, quick action)",
+   "state.map (zones.mjs map) with zone fields terrain / water / elevatedPossible; borders are mutated (edge.open) by Tunneling and Transformation"
+  ],
+  "tests": [
+   "power:Intangibility: 1 stress quick interrupt makes a slugfest or shooting attack miss",
+   "power:Intangibility: walks through a wall as part of a one-zone move"
+  ],
+  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+ },
+ "power:Adhesion": {
+  "modelled": "full",
+  "ignored": [
+   "clinging to ceilings and surfaces beyond building walls"
+  ],
+  "notes": "Climb walls: move to an elevated position in any zone next to a building (or onto its rooftop) as part of a move. Offers 'climb' (ground -> elevated, only where an anchor zone is at or next to the zone) and an approach of 1 zone that may end elevated. Does not give extra movement distance.",
+  "needs": [
+   "Offer.stress is paid by the engine before run() (models never call api.stress for it)",
+   "state.map (zones.mjs map) with zone fields terrain / water / elevatedPossible; borders are mutated (edge.open) by Tunneling and Transformation"
+  ],
+  "tests": [
+   "power:Adhesion: climbing to an elevated position next to a building"
+  ],
+  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+ },
+ "power:Shapeshifting": {
+  "modelled": "partial",
+  "ignored": [
+   "impersonation and the INTUITION check against it",
+   "other physical traits of the new form",
+   "Enhanced Senses seeing through the disguise"
+  ],
+  "notes": "Full action: assume another form (status 'shapeshifted') for the scene. Wings: fly 2 zones per quick or full action, 4 with 1 stress (basic Flight movement) while shapeshifted. Potent Form: STRENGTH +2 while shapeshifted (reading: STRENGTH, the pack lets the player choose; ctx.item.potentAttr = 'agility' overrides). Specific Form limit has no combat effect. Undone when broken. [F12] wings: up to 2 zones in one (quick or full) action, no stress boost.",
+  "needs": [
+   "Offer.stress is paid by the engine before run() (models never call api.stress for it)",
+   "Core plain moves and charges should use c.flags.moveZones {base, boosted} (zones per quick action)",
+   "state.map (zones.mjs map) with zone fields terrain / water / elevatedPossible; borders are mutated (edge.open) by Tunneling and Transformation"
+  ],
+  "tests": [
+   "power:Shapeshifting + boost:Potent Form: full action shapeshift; wings fly 2 zones (no stress boost); Potent Form STRENGTH +2; undone when broken"
+  ],
+  "scenarios": "engine/test-scenarios-mod-talents.mjs",
+  "fixes": [
+   "F12"
+  ],
+  "regression": "engine/effects/test-fixes.mjs"
+ },
+ "power:Elongation": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Slugfest attacks (and reaching items) against enemies in any adjacent zone without moving: own attack offer 'stretch-reach' (range 1, FIGHTING, slugfest damage) and flags.slugfestReach = 1. Plasticity: armorBonus 3 against kinetic damage (slugfest, shooting, charge; not fire / electric / energy elements). Stretch Grapple: +3 dice to a grapple attack and to the STRENGTH roll to resist breaking free. Elongated Stride: 2 / 4 zones (1 stress) per action, through doors only, may end elevated (climbing walls).",
+  "needs": [
+   "Core slugfest range should honour flags.slugfestReach (adjacent zone); the model also offers its own 'stretch-reach' / 'copies-reach' attack",
+   "api.attack(c, target, {...}) resolving block / dodge / stunts is missing: models use a local resolveAttack and spend the defender's quick action by incrementing target.turn.spentQuick",
+   "hit.element ('fire', 'electric', ...) is needed for Plasticity to tell kinetic damage apart",
+   "Core must tag grapple rolls (roll.attackerKind 'grapple' or roll.grapple) and charge rolls (roll.attackerKind 'charge'); honour flags.grappleFree / multiGrapple",
+   "Core plain moves and charges should use c.flags.moveZones {base, boosted} (zones per quick action)"
+  ],
+  "tests": [
+   "power:Elongation: slugfest across a border (range 1) with slugfest damage; reach flag"
+  ],
+  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+ },
+ "power:Healing": {
+  "modelled": "full",
+  "ignored": [
+   "healing diseases and poisons outside simple status ids (poison|toxin|toxic|disease|contagion)"
+  ],
+  "notes": "Full action, PRESENCE roll: target in the same zone (touch) regains 3 Health per 6. Distant Healing: target in an adjacent zone too. Mass Healing: +1 target (in the caster's zone) per stress, one roll applied to all. Miraculous Recovery: one critical injury of the target removed on at least one 6 instead of healing Health (worst injury first). Life Leech: self only, the touched target loses the same Health (armor ignored), a FIGHTING roll to touch is combined into the action. Cleansing Healing: removes disease / poison / toxin statuses instead of healing. Healing does not cure critical injuries otherwise.",
+  "needs": [
+   "Offer.stress is paid by the engine before run() (models never call api.stress for it)"
+  ],
+  "tests": [
+   "power:Healing: full action PRESENCE roll, 3 Health per 6 (self)",
+   "power:Healing + boost:Distant Healing: touch needs the same zone; Distant Healing reaches an adjacent zone",
+   "power:Healing + boost:Mass Healing: one more target per stress, one roll for all"
+  ],
+  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+ },
+ "power:Quickness": {
+  "modelled": "full",
+  "ignored": [
+   "extra initiative card (reading: extra action only)"
+  ],
+  "notes": "Once per round, 1 stress: an extra quick or full action, on your turn (free offers) or as an interrupt (when attacked with no quick action left). Granted through api.grantAction. The book's initiative chapter calls it an extra turn with its own initiative card; here it is an extra action (speed is not raised).",
+  "needs": [
+   "Offer.stress is paid by the engine before run() (models never call api.stress for it)",
+   "onRoundStart(c) must be called for every combatant each round (Quickness, Duplication reset); onAttackResolved result.attacker identifies the attacker"
+  ],
+  "tests": [
+   "power:Quickness: 1 stress, once per round: extra quick or full action on the turn",
+   "power:Quickness: as an interrupt: extra quick action when attacked with none left"
+  ],
+  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+ },
+ "power:Swinging": {
+  "modelled": "full",
+  "ignored": [
+   "target weight rating <= STRENGTH check for the pull"
+  ],
+  "notes": "2/4 zones per single action (Fast Swinging: 4/8); may only move into anchor zones (rooftops, trees, cranes: zone.elevatedPossible, unknown terrain counts as city) or zones next to one; Brachiation: anchor zones only and no pull. Pull: full action, shooting-style AGILITY roll opposed by the target's AGILITY, no damage, moves the target into the swinger's zone.",
+  "needs": [
+   "Offer.stress is paid by the engine before run() (models never call api.stress for it)",
+   "Core plain moves and charges should use c.flags.moveZones {base, boosted} (zones per quick action)",
+   "state.map (zones.mjs map) with zone fields terrain / water / elevatedPossible; borders are mutated (edge.open) by Tunneling and Transformation"
+  ],
+  "tests": [
+   "power:Swinging + boost:Fast Swinging + limit:Brachiation: 2/4 zones, Fast 4/8, anchors only; Brachiation needs an anchor zone itself and cannot pull",
+   "power:Swinging: pull: full action, shooting-style opposed roll, no damage, moves the target into the swinger's zone"
+  ],
+  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+ },
+ "power:Swimming": {
+  "modelled": "full",
+  "ignored": [
+   "staying underwater (hours / Surface Breather minutes)"
+  ],
+  "notes": "2/4 zones per action (Fast Swimmer: 4/8, i.e. the Major row), only through water zones (zone.water or a water terrain). Underwater endurance (hours; Surface Breather limit = minutes) is not simulated.",
+  "needs": [
+   "Offer.stress is paid by the engine before run() (models never call api.stress for it)",
+   "Core plain moves and charges should use c.flags.moveZones {base, boosted} (zones per quick action)",
+   "state.map (zones.mjs map) with zone fields terrain / water / elevatedPossible; borders are mutated (edge.open) by Tunneling and Transformation"
+  ],
+  "tests": [
+   "power:Swimming + boost:Fast Swimmer: 2/4 zones, Fast Swimmer 4/8, only through water"
+  ],
+  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+ },
+ "power:Burrowing": {
+  "modelled": "full",
+  "ignored": [
+   "wrecking zones burrowed under (optional in the book)",
+   "being unreachable while underground"
+  ],
+  "notes": "2/4 zones per action, like ground movement but ignoring walls and doors; ends on the ground. Tunneling: the borders crossed are opened (edge.open = true) so anyone can follow.",
+  "needs": [
+   "Offer.stress is paid by the engine before run() (models never call api.stress for it)",
+   "Core plain moves and charges should use c.flags.moveZones {base, boosted} (zones per quick action)",
+   "state.map (zones.mjs map) with zone fields terrain / water / elevatedPossible; borders are mutated (edge.open) by Tunneling and Transformation"
+  ],
+  "tests": [
+   "power:Burrowing + boost:Tunneling: 2/4 zones through walls; Tunneling leaves the crossed borders open"
+  ],
+  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+ },
+ "power:Flight": {
+  "modelled": "full",
+  "ignored": [
+   "carrying another character",
+   "falling damage",
+   "interstellar travel"
+  ],
+  "notes": "Zones per single (quick or full) action 2/4/8/16 for basic/major/massive/monstrous, double with 1 stress. Aerial movement crosses every border (flying over buildings); ends airborne (elevated) or on the ground; sky high / orbit and back cost a full action (zones.altitudeCost); orbit needs Life Support or a space suit. Gliding limit: may not end higher than it started, cannot go sky high, and lands at the end of any turn without a flight move.",
+  "needs": [
+   "Offer.stress is paid by the engine before run() (models never call api.stress for it)",
+   "Core plain moves and charges should use c.flags.moveZones {base, boosted} (zones per quick action)",
+   "state.map (zones.mjs map) with zone fields terrain / water / elevatedPossible; borders are mutated (edge.open) by Tunneling and Transformation",
+   "c.alt / api.setAlt semantics: ground 0, elevated 1, sky 2, orbit 3; Flight altitude change offers have cost 'full' for sky / orbit"
+  ],
+  "tests": [
+   "power:Flight: basic: 2 zones per action, 4 with 1 stress",
+   "power:Flight: major: 4 zones per action, 8 with 1 stress",
+   "power:Flight: massive: 8 zones per action, 16 with 1 stress",
+   "power:Flight: monstrous: 16 zones per action, 32 with 1 stress",
+   "power:Flight: full action offered when the quick action is spent",
+   "power:Flight: boosted offer scores below zero when the plain move already reaches the target",
+   "power:Flight: flies over a wall; ends elevated next to an elevated enemy",
+   "power:Flight: sky high is a full action (zones.altitudeCost); orbit needs Life Support",
+   "power:Flight: from sky high a full action brings the flyer down to the enemy's altitude",
+   "power:Flight + limit:Gliding: Gliding: never ends higher than it started, no sky offers, lands at the end of a turn without a flight move"
+  ],
+  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+ },
+ "power:Teleportation": {
+  "modelled": "full",
+  "ignored": [
+   "Portal (two-way portals)",
+   "Distant Travel (outside combat)"
+  ],
+  "notes": "2/4/8/16 zones per single action, 4/8/16/32 with 1 stress (x2). Jumps over any border; basic text says quick action, major+ 'single action': both quick and full are offered. Quick Teleport boost: 1 stress quick interrupt, out of reach of the attack = miss. Teleport Allies: one willing ally in the zone, up to three more for an equal amount of stress. Specific Location limit: only the stored destination (ctx.item.destination) is usable. [F10] Specific Location: the destination is ctx.item.destination or flags.teleportDestination (zone id). The adapter does not supply it yet (request in dev/fixes-effects.md): without one there is no Teleportation offer, a documented reading.",
+  "needs": [
+   "Offer.stress is paid by the engine before run() (models never call api.stress for it)",
+   "Interrupt offers with auto:true must be resolved by the engine without the AI choosing, and event.cancel / event.forfeit (attack action lost) and event.autoMiss (attack misses) must be honoured",
+   "Core plain moves and charges should use c.flags.moveZones {base, boosted} (zones per quick action)",
+   "state.map (zones.mjs map) with zone fields terrain / water / elevatedPossible; borders are mutated (edge.open) by Tunneling and Transformation"
+  ],
+  "tests": [
+   "power:Teleportation: basic: 2 zones per action, 4 with 1 stress",
+   "power:Teleportation: major: 4 zones per action, 8 with 1 stress",
+   "power:Teleportation: massive: 8 zones per action, 16 with 1 stress",
+   "power:Teleportation: monstrous: 16 zones per action, 32 with 1 stress",
+   "power:Teleportation + limit:Specific Location (Teleport): Specific Location: no teleport without a stored destination, only that zone with one",
+   "power:Teleportation + boost:Teleport Allies: one ally comes along free, each further ally costs 1 stress (max 4 with the boost's three extra)",
+   "power:Teleportation + boost:Quick Teleport: shooting attack at range 0/1: Major teleport (4 zones) ends beyond the range, the shot misses"
+  ],
+  "scenarios": "engine/test-scenarios-mod-talents.mjs",
+  "fixes": [
+   "F10"
+  ],
+  "regression": "engine/effects/test-fixes.mjs"
+ },
+ "power:Super-Speed": {
+  "modelled": "full",
+  "ignored": [
+   "Fast Tasks (tasks of minutes done in one round: no combat effect)"
+  ],
+  "notes": "Same zone table as Flight; runs over buildings, elevated zones and water but must end on the ground or a rooftop. Untouchable Speed: 1 stress, quick interrupt, move up to the power's single-action zones (2x with 1 more stress); out of reach of the declared attack = it misses.",
+  "needs": [
+   "Offer.stress is paid by the engine before run() (models never call api.stress for it)",
+   "Interrupt offers with auto:true must be resolved by the engine without the AI choosing, and event.cancel / event.forfeit (attack action lost) and event.autoMiss (attack misses) must be honoured",
+   "Core plain moves and charges should use c.flags.moveZones {base, boosted} (zones per quick action)",
+   "state.map (zones.mjs map) with zone fields terrain / water / elevatedPossible; borders are mutated (edge.open) by Tunneling and Transformation"
+  ],
+  "tests": [
+   "power:Super-Speed: basic: 2 zones per action, 4 with 1 stress",
+   "power:Super-Speed: major: 4 zones per action, 8 with 1 stress",
+   "power:Super-Speed: massive: 8 zones per action, 16 with 1 stress",
+   "power:Super-Speed: monstrous: 16 zones per action, 32 with 1 stress",
+   "power:Super-Speed + boost:Untouchable Speed: 1 stress quick interrupt: moves out of a slugfest attacker's zone, the attack misses"
+  ],
+  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+ },
+ "power:Leaping": {
+  "modelled": "full",
+  "ignored": [
+   "the charge bonus needs the movement to be the leap itself (every charge counts)"
+  ],
+  "notes": "Same zone table as Flight; leaps over buildings and ends on the ground or a rooftop (elevated allowed), no sky. +2 dice to a charge; a charge may target elevated characters (flag chargeElevated). The charge bonus is applied to every charge of a Leaping character.",
+  "needs": [
+   "Offer.stress is paid by the engine before run() (models never call api.stress for it)",
+   "Core plain moves and charges should use c.flags.moveZones {base, boosted} (zones per quick action)",
+   "state.map (zones.mjs map) with zone fields terrain / water / elevatedPossible; borders are mutated (edge.open) by Tunneling and Transformation",
+   "Core must tag grapple rolls (roll.attackerKind 'grapple' or roll.grapple) and charge rolls (roll.attackerKind 'charge'); honour flags.grappleFree / multiGrapple"
+  ],
+  "tests": [
+   "power:Leaping: basic: 2 zones per action, 4 with 1 stress",
+   "power:Leaping: major: 4 zones per action, 8 with 1 stress",
+   "power:Leaping: massive: 8 zones per action, 16 with 1 stress",
+   "power:Leaping: monstrous: 16 zones per action, 32 with 1 stress",
+   "power:Leaping: +2 dice on a charge, none on other attacks"
+  ],
+  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+ },
+ "power:Precognition": {
+  "modelled": "partial",
+  "ignored": [
+   "GM questions",
+   "visions of the future"
+  ],
+  "notes": "Yes / no question to the GM (full action, 1 stress) or visions (3 stress, minutes): no combat numbers.",
+  "needs": [],
+  "tests": [
+   "power:Precognition + power:Postcognition + power:Clairvoyance: narrative powers add no offers, interrupts or dice (0 bonus)"
+  ],
+  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+ },
+ "power:Empathy": {
+  "modelled": "partial",
+  "ignored": [
+   "sensing emotional states",
+   "Detect Lies (automatic lie detection)"
+  ],
+  "notes": "Full action, PRESENCE roll against a target in your zone: each 6 takes 1 Resolve (stress) from an enemy, or restores 3 Resolve to an ally. Mass Empathy: 1 stress, one roll applied to every enemy (or every ally) in the zone except you. +3 dice to INTUITION rolls to tell if an NPC lies (objective rolls with roll.lying). Detect Lies has no combat effect.",
+  "needs": [
+   "Offer.stress is paid by the engine before run() (models never call api.stress for it)"
+  ],
+  "tests": [
+   "power:Empathy: PRESENCE roll: each 6 takes 1 Resolve from an enemy or restores 3 Resolve to an ally; +3 dice to lie detection"
+  ],
+  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+ },
+ "power:Enhanced Senses": {
+  "modelled": "partial",
+  "ignored": [
+   "interpretation INTUITION rolls",
+   "faraway detail detection",
+   "darkness / smoke penalties (no such rules in the engine)"
+  ],
+  "notes": "Senses through darkness, smoke and fog and through any disguise or shapeshift (flags seesThroughDisguise, ignoreDarkness). Penetrating Sense: also through walls (flag sensesThroughBarriers). Specific Sense / Reduced Sense limits only narrow the narrative use.",
+  "needs": [],
+  "tests": [
+   "power:Enhanced Senses + boost:Penetrating Sense: sees through disguises and darkness; Penetrating Sense also barriers"
+  ],
+  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+ },
+ "power:Postcognition": {
+  "modelled": "partial",
+  "ignored": [
+   "visions of the past"
+  ],
+  "notes": "Visions of the past: no combat numbers.",
+  "needs": [],
+  "tests": [
+   "power:Precognition + power:Postcognition + power:Clairvoyance: narrative powers add no offers, interrupts or dice (0 bonus)"
+  ],
+  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+ },
+ "power:Detection": {
+  "modelled": "partial",
+  "ignored": [
+   "sensing energies",
+   "scan within 3 zones"
+  ],
+  "notes": "Senses invisible energies in the zone, INTUITION roll (quick action) within 3 zones: informational only.",
+  "needs": [],
+  "tests": [
+   "power:Detection + power:Telepathy: informational powers: flags only, no offers"
+  ],
+  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+ },
+ "power:Invisibility": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Quick action: invisible for the scene (status 'invisible'). Every enemy declaring an attack against you must pass a passive INTUITION roll at -3 dice (no action, not pushable) or the attack is forfeited (auto interrupt, rolled for each declared attack: the most literal reading). Your first attack from invisibility is unaware: +2 dice and cannot be blocked (flag attacksUnaware, core to apply); the effect ends when you attack or are broken. Surprise ambushes: flag spotPenalty = 3 while invisible. [F16] the first attack is unaware (+2, no defence) only against enemies that failed a passive INTUITION -3 spotting roll (rolled when turning invisible and at each of my turns while hidden); flags.unawareTo per enemy, flags.attacksUnaware only when every standing enemy failed (the core reads one flag per attack). [F21] surprise spotPenalty 3 only when I ambush alone (live flag).",
+  "needs": [
+   "Offer.stress is paid by the engine before run() (models never call api.stress for it)",
+   "Interrupt offers with auto:true must be resolved by the engine without the AI choosing, and event.cancel / event.forfeit (attack action lost) and event.autoMiss (attack misses) must be honoured",
+   "Core must subtract flags.spotPenalty (3) from enemy INTUITION rolls to spot c, including the surprise-attack roll when c ambushes",
+   "onRoundStart(c) must be called for every combatant each round (Quickness, Duplication reset); onAttackResolved result.attacker identifies the attacker",
+   "Core must tag grapple rolls (roll.attackerKind 'grapple' or roll.grapple) and charge rolls (roll.attackerKind 'charge'); honour flags.grappleFree / multiGrapple"
+  ],
+  "tests": [
+   "power:Invisibility: quick action; attackers roll INTUITION at -3 or forfeit; first attack +2 dice then visible",
+   "power:Invisibility: ends when broken; no passive roll when visible"
+  ],
+  "scenarios": "engine/test-scenarios-mod-talents.mjs",
+  "fixes": [
+   "F16",
+   "F21"
+  ],
+  "regression": "engine/effects/test-fixes.mjs"
+ },
+ "power:Telepathy": {
+  "modelled": "partial",
+  "ignored": [
+   "surface thoughts / projection",
+   "deep probe",
+   "sensing lifeforms within 3 zones",
+   "Memory Alteration",
+   "Distant Telepathy",
+   "Read Only limit"
+  ],
+  "notes": "Reading and projecting thoughts, probing deeper (full action INTUITION roll, opposed by PRESENCE) and sensing life have no combat numbers. Telepathic Link: full action, 1 stress, up to five known allies linked for comms at any distance (flag telepathicLink = ids).",
+  "needs": [
+   "Offer.stress is paid by the engine before run() (models never call api.stress for it)",
+   "Communication code should read flags.telepathicLink / telepathy"
+  ],
+  "tests": [
+   "power:Telepathy + boost:Telepathic Link: full action, 1 stress, up to five allies linked",
+   "power:Detection + power:Telepathy: informational powers: flags only, no offers"
+  ],
+  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+ },
+ "power:Clairvoyance": {
+  "modelled": "partial",
+  "ignored": [
+   "remote viewing and its range levels",
+   "Specific Location limit"
+  ],
+  "notes": "Remote viewing (full action): informational only; levels extend range (few zones / miles / planet / universe).",
+  "needs": [],
+  "tests": [
+   "power:Precognition + power:Postcognition + power:Clairvoyance: narrative powers add no offers, interrupts or dice (0 bonus)"
+  ],
+  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+ },
+ "power:Danger Sense": {
+  "modelled": "partial",
+  "ignored": [
+   "adventure / GM defined detection of hidden threats outside combat"
+  ],
+  "notes": "Cannot be the target of a surprise attack: the INTUITION roll to spot it always succeeds (flag noSurprise, and a +60 dice bonus on initiative / surprise INTUITION rolls so the roll cannot fail).",
+  "needs": [
+   "Core should skip the surprise INTUITION roll for c when flags.noSurprise (the model also adds +60 dice to roll {kind:'initiative', attr:'intuition'} / roll.surprise)"
+  ],
+  "tests": [
+   "power:Danger Sense: never surprised: flag and +60 dice on the surprise INTUITION roll"
+  ],
+  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+ },
+ "boost:Shared Camouflage": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Implemented inside the Camouflage model (read via ctx.boosts); this entry has no hooks.",
+  "needs": [
+   "Offer.stress is paid by the engine before run() (models never call api.stress for it)",
+   "Interrupt offers with auto:true must be resolved by the engine without the AI choosing, and event.cancel / event.forfeit (attack action lost) and event.autoMiss (attack misses) must be honoured",
+   "Core must subtract flags.spotPenalty (3) from enemy INTUITION rolls to spot c, including the surprise-attack roll when c ambushes",
+   "onRoundStart(c) must be called for every combatant each round (Quickness, Duplication reset); onAttackResolved result.attacker identifies the attacker"
+  ],
+  "tests": [
+   "boost:Shared Camouflage: quick action, 1 stress per ally (up to 3) in the zone gets the same protection"
+  ],
+  "parent": "power:Camouflage",
+  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+ },
+ "boost:Restorative Duplication": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Implemented inside the Duplication model (read via ctx.boosts); this entry has no hooks.",
+  "needs": [
+   "Offer.stress is paid by the engine before run() (models never call api.stress for it)",
+   "Core slugfest range should honour flags.slugfestReach (adjacent zone); the model also offers its own 'stretch-reach' / 'copies-reach' attack",
+   "api.attack(c, target, {...}) resolving block / dodge / stunts is missing: models use a local resolveAttack and spend the defender's quick action by incrementing target.turn.spentQuick",
+   "Core should honour flags.noRally / flags.noCrit (Sequestered Original) and trim crits; flags.disabledPowers (Signature Item lost) must disable those powers",
+   "onRoundStart(c) must be called for every combatant each round (Quickness, Duplication reset); onAttackResolved result.attacker identifies the attacker"
+  ],
+  "tests": [
+   "boost:Restorative Duplication: full action, 1 stress: heal Health equal to the copy bonus"
+  ],
+  "parent": "power:Duplication",
+  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+ },
+ "boost:Sequestered Original": {
+  "modelled": "partial",
+  "ignored": [
+   "critical injury not trimmed from c.crits",
+   "return a few hours later"
+  ],
+  "notes": "Implemented inside the Duplication model (read via ctx.boosts); this entry has no hooks.",
+  "needs": [
+   "Offer.stress is paid by the engine before run() (models never call api.stress for it)",
+   "Core slugfest range should honour flags.slugfestReach (adjacent zone); the model also offers its own 'stretch-reach' / 'copies-reach' attack",
+   "api.attack(c, target, {...}) resolving block / dodge / stunts is missing: models use a local resolveAttack and spend the defender's quick action by incrementing target.turn.spentQuick",
+   "Core should honour flags.noRally / flags.noCrit (Sequestered Original) and trim crits; flags.disabledPowers (Signature Item lost) must disable those powers",
+   "onRoundStart(c) must be called for every combatant each round (Quickness, Duplication reset); onAttackResolved result.attacker identifies the attacker"
+  ],
+  "tests": [
+   "boost:Sequestered Original: broken: cannot be rallied, no critical injury (flags)"
+  ],
+  "parent": "power:Duplication",
+  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+ },
+ "boost:Plasticity": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Implemented inside the Elongation model (read via ctx.boosts); this entry has no hooks.",
+  "needs": [
+   "Core slugfest range should honour flags.slugfestReach (adjacent zone); the model also offers its own 'stretch-reach' / 'copies-reach' attack",
+   "api.attack(c, target, {...}) resolving block / dodge / stunts is missing: models use a local resolveAttack and spend the defender's quick action by incrementing target.turn.spentQuick",
+   "hit.element ('fire', 'electric', ...) is needed for Plasticity to tell kinetic damage apart",
+   "Core must tag grapple rolls (roll.attackerKind 'grapple' or roll.grapple) and charge rolls (roll.attackerKind 'charge'); honour flags.grappleFree / multiGrapple",
+   "Core plain moves and charges should use c.flags.moveZones {base, boosted} (zones per quick action)"
+  ],
+  "tests": [
+   "boost:Plasticity: Armor 3 against kinetic damage only"
+  ],
+  "parent": "power:Elongation",
+  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+ },
+ "boost:Stretch Grapple": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Implemented inside the Elongation model (read via ctx.boosts); this entry has no hooks.",
+  "needs": [
+   "Core slugfest range should honour flags.slugfestReach (adjacent zone); the model also offers its own 'stretch-reach' / 'copies-reach' attack",
+   "api.attack(c, target, {...}) resolving block / dodge / stunts is missing: models use a local resolveAttack and spend the defender's quick action by incrementing target.turn.spentQuick",
+   "hit.element ('fire', 'electric', ...) is needed for Plasticity to tell kinetic damage apart",
+   "Core must tag grapple rolls (roll.attackerKind 'grapple' or roll.grapple) and charge rolls (roll.attackerKind 'charge'); honour flags.grappleFree / multiGrapple",
+   "Core plain moves and charges should use c.flags.moveZones {base, boosted} (zones per quick action)"
+  ],
+  "tests": [
+   "boost:Stretch Grapple: +3 dice to grapple and to resist breaking free"
+  ],
+  "parent": "power:Elongation",
+  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+ },
+ "boost:Elongated Stride": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Implemented inside the Elongation model (read via ctx.boosts); this entry has no hooks.",
+  "needs": [
+   "Core slugfest range should honour flags.slugfestReach (adjacent zone); the model also offers its own 'stretch-reach' / 'copies-reach' attack",
+   "api.attack(c, target, {...}) resolving block / dodge / stunts is missing: models use a local resolveAttack and spend the defender's quick action by incrementing target.turn.spentQuick",
+   "hit.element ('fire', 'electric', ...) is needed for Plasticity to tell kinetic damage apart",
+   "Core must tag grapple rolls (roll.attackerKind 'grapple' or roll.grapple) and charge rolls (roll.attackerKind 'charge'); honour flags.grappleFree / multiGrapple",
+   "Core plain moves and charges should use c.flags.moveZones {base, boosted} (zones per quick action)"
+  ],
+  "tests": [
+   "boost:Elongated Stride: 2 zones per quick or full action, 4 with 1 stress"
+  ],
+  "parent": "power:Elongation",
+  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+ },
+ "boost:Multiple Limbs": {
+  "modelled": "partial",
+  "ignored": [
+   "core must allow three grapple targets (flag multiGrapple)"
+  ],
+  "notes": "Implemented inside the Extra Limb(s) model (read via ctx.boosts); this entry has no hooks.",
+  "needs": [
+   "Core must tag grapple rolls (roll.attackerKind 'grapple' or roll.grapple) and charge rolls (roll.attackerKind 'charge'); honour flags.grappleFree / multiGrapple"
+  ],
+  "tests": [
+   "power:Extra Limb(s) + boost:Multiple Limbs: Multiple Limbs: three grapple targets"
+  ],
+  "parent": "power:Extra Limb(s)",
+  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+ },
+ "boost:Distant Healing": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Implemented inside the Healing model (read via ctx.boosts); this entry has no hooks.",
+  "needs": [
+   "Offer.stress is paid by the engine before run() (models never call api.stress for it)"
+  ],
+  "tests": [
+   "power:Healing + boost:Distant Healing: touch needs the same zone; Distant Healing reaches an adjacent zone"
+  ],
+  "parent": "power:Healing",
+  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+ },
+ "boost:Mass Healing": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Implemented inside the Healing model (read via ctx.boosts); this entry has no hooks.",
+  "needs": [
+   "Offer.stress is paid by the engine before run() (models never call api.stress for it)"
+  ],
+  "tests": [
+   "power:Healing + boost:Mass Healing: one more target per stress, one roll for all"
+  ],
+  "parent": "power:Healing",
+  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+ },
+ "boost:Cleansing Healing": {
+  "modelled": "partial",
+  "ignored": [
+   "only status ids matching poison|toxin|toxic|disease|contagion"
+  ],
+  "notes": "Implemented inside the Healing model (read via ctx.boosts); this entry has no hooks.",
+  "needs": [
+   "Offer.stress is paid by the engine before run() (models never call api.stress for it)"
+  ],
+  "tests": [
+   "boost:Cleansing Healing: removes poison / disease statuses instead of healing"
+  ],
+  "parent": "power:Healing",
+  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+ },
+ "boost:Miraculous Recovery": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Implemented inside the Healing model (read via ctx.boosts); this entry has no hooks.",
+  "needs": [
+   "Offer.stress is paid by the engine before run() (models never call api.stress for it)"
+  ],
+  "tests": [
+   "boost:Miraculous Recovery: a 6 removes a critical injury instead of healing Health"
+  ],
+  "parent": "power:Healing",
+  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+ },
+ "boost:Prolonged Phasing": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Implemented inside the Intangibility model (read via ctx.boosts); this entry has no hooks.",
+  "needs": [
+   "Offer.stress is paid by the engine before run() (models never call api.stress for it)",
+   "Interrupt offers with auto:true must be resolved by the engine without the AI choosing, and event.cancel / event.forfeit (attack action lost) and event.autoMiss (attack misses) must be honoured",
+   "Core must forbid physical attacks by a combatant with flags.intangible / status 'intangible' (except after Controlled Phasing) and honour status 'trapped' (no move / slugfest, break-free STRENGTH roll at data.dicePenalty fewer dice, quick action)",
+   "state.map (zones.mjs map) with zone fields terrain / water / elevatedPossible; borders are mutated (edge.open) by Tunneling and Transformation"
+  ],
+  "tests": [
+   "boost:Prolonged Phasing + boost:Controlled Phasing: intangible: immune to physical damage but not stress; Controlled Phasing solidifies for one action for 1 stress"
+  ],
+  "parent": "power:Intangibility",
+  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+ },
+ "boost:Controlled Phasing": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Implemented inside the Intangibility model (read via ctx.boosts); this entry has no hooks.",
+  "needs": [
+   "Offer.stress is paid by the engine before run() (models never call api.stress for it)",
+   "Interrupt offers with auto:true must be resolved by the engine without the AI choosing, and event.cancel / event.forfeit (attack action lost) and event.autoMiss (attack misses) must be honoured",
+   "Core must forbid physical attacks by a combatant with flags.intangible / status 'intangible' (except after Controlled Phasing) and honour status 'trapped' (no move / slugfest, break-free STRENGTH roll at data.dicePenalty fewer dice, quick action)",
+   "state.map (zones.mjs map) with zone fields terrain / water / elevatedPossible; borders are mutated (edge.open) by Tunneling and Transformation"
+  ],
+  "tests": [
+   "boost:Prolonged Phasing + boost:Controlled Phasing: intangible: immune to physical damage but not stress; Controlled Phasing solidifies for one action for 1 stress"
+  ],
+  "parent": "power:Intangibility",
+  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+ },
+ "boost:Shared Intangibility": {
+  "modelled": "none",
+  "ignored": [
+   "sharing the effect with up to four others"
+  ],
+  "notes": "Implemented inside the Intangibility model (read via ctx.boosts); this entry has no hooks.",
+  "needs": [],
+  "tests": [],
+  "parent": "power:Intangibility",
+  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+ },
+ "boost:Environment Phasing": {
+  "modelled": "partial",
+  "ignored": [
+   "core must honour the 'trapped' status"
+  ],
+  "notes": "Implemented inside the Intangibility model (read via ctx.boosts); this entry has no hooks.",
+  "needs": [
+   "Offer.stress is paid by the engine before run() (models never call api.stress for it)",
+   "Interrupt offers with auto:true must be resolved by the engine without the AI choosing, and event.cancel / event.forfeit (attack action lost) and event.autoMiss (attack misses) must be honoured",
+   "Core must forbid physical attacks by a combatant with flags.intangible / status 'intangible' (except after Controlled Phasing) and honour status 'trapped' (no move / slugfest, break-free STRENGTH roll at data.dicePenalty fewer dice, quick action)",
+   "state.map (zones.mjs map) with zone fields terrain / water / elevatedPossible; borders are mutated (edge.open) by Tunneling and Transformation"
+  ],
+  "tests": [
+   "boost:Environment Phasing: full action traps an enemy in the zone (break free: STRENGTH roll at -2 dice, quick action)"
+  ],
+  "parent": "power:Intangibility",
+  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+ },
+ "boost:Effective Support": {
+  "modelled": "partial",
+  "ignored": [
+   "duration (weeks instead of days)"
+  ],
+  "notes": "Implemented inside the Life Support model (read via ctx.boosts); this entry has no hooks.",
+  "needs": [
+   "Offer.stress is paid by the engine before run() (models never call api.stress for it)",
+   "state.hazard (or state.environment.hazard) and the challenge code should read flags.hazardImmune / status 'life-support'"
+  ],
+  "tests": [
+   "power:Life Support + boost:Effective Support + limit:Breathing Only: 1 stress: hazard immunity flags; Breathing Only drops radiation and hunger; Effective Support marks weeks"
+  ],
+  "parent": "power:Life Support",
+  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+ },
+ "boost:Potent Form": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Implemented inside the Shapeshifting model (read via ctx.boosts); this entry has no hooks.",
+  "needs": [
+   "Offer.stress is paid by the engine before run() (models never call api.stress for it)",
+   "Core plain moves and charges should use c.flags.moveZones {base, boosted} (zones per quick action)",
+   "state.map (zones.mjs map) with zone fields terrain / water / elevatedPossible; borders are mutated (edge.open) by Tunneling and Transformation"
+  ],
+  "tests": [
+   "power:Shapeshifting + boost:Potent Form: full action shapeshift; wings fly 2 zones (no stress boost); Potent Form STRENGTH +2; undone when broken"
+  ],
+  "parent": "power:Shapeshifting",
+  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+ },
+ "boost:Blocking Item": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Implemented inside the Signature Item model (read via ctx.boosts); this entry has no hooks.",
+  "needs": [
+   "Offer.stress is paid by the engine before run() (models never call api.stress for it)",
+   "api.attack(c, target, {...}) resolving block / dodge / stunts is missing: models use a local resolveAttack and spend the defender's quick action by incrementing target.turn.spentQuick",
+   "Interrupt offers of kind 'defend' with attr (Blocking Item) must be used by the engine as the defender's declared defence roll; event.defence is set",
+   "Core should honour flags.noRally / flags.noCrit (Sequestered Original) and trim crits; flags.disabledPowers (Signature Item lost) must disable those powers"
+  ],
+  "tests": [
+   "boost:Blocking Item: quick interrupt block with FIGHTING against shooting only"
+  ],
+  "parent": "power:Signature Item",
+  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+ },
+ "boost:Throwable Item": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Implemented inside the Signature Item model (read via ctx.boosts); this entry has no hooks.",
+  "needs": [
+   "Offer.stress is paid by the engine before run() (models never call api.stress for it)",
+   "api.attack(c, target, {...}) resolving block / dodge / stunts is missing: models use a local resolveAttack and spend the defender's quick action by incrementing target.turn.spentQuick",
+   "Interrupt offers of kind 'defend' with attr (Blocking Item) must be used by the engine as the defender's declared defence roll; event.defence is set",
+   "Core should honour flags.noRally / flags.noCrit (Sequestered Original) and trim crits; flags.disabledPowers (Signature Item lost) must disable those powers"
+  ],
+  "tests": [
+   "boost:Throwable Item: shooting attack with Damage and max Range = half STRENGTH rounded up, min range 0"
+  ],
+  "parent": "power:Signature Item",
+  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+ },
+ "boost:Tunneling": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Implemented inside the Burrowing model (read via ctx.boosts); this entry has no hooks.",
+  "needs": [
+   "Offer.stress is paid by the engine before run() (models never call api.stress for it)",
+   "Core plain moves and charges should use c.flags.moveZones {base, boosted} (zones per quick action)",
+   "state.map (zones.mjs map) with zone fields terrain / water / elevatedPossible; borders are mutated (edge.open) by Tunneling and Transformation"
+  ],
+  "tests": [
+   "power:Burrowing + boost:Tunneling: 2/4 zones through walls; Tunneling leaves the crossed borders open"
+  ],
+  "parent": "power:Burrowing",
+  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+ },
+ "boost:Interstellar Flight": {
+  "modelled": "none",
+  "ignored": [
+   "outside combat only"
+  ],
+  "notes": "Implemented inside the Flight model (read via ctx.boosts); this entry has no hooks.",
+  "needs": [],
+  "tests": [],
+  "parent": "power:Flight",
+  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+ },
+ "boost:Fast Tasks": {
+  "modelled": "none",
+  "ignored": [
+   "tasks of minutes in one round: no combat effect"
+  ],
+  "notes": "Implemented inside the Super-Speed model (read via ctx.boosts); this entry has no hooks.",
+  "needs": [],
+  "tests": [],
+  "parent": "power:Super-Speed",
+  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+ },
+ "boost:Untouchable Speed": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Implemented inside the Super-Speed model (read via ctx.boosts); this entry has no hooks. [suspicion 1] the move is the quick action: no dodge roll on top; the AI scores the interrupt negative when the move cannot leave the attack's range (the core puts the range in event.spec.range).",
+  "needs": [
+   "Offer.stress is paid by the engine before run() (models never call api.stress for it)",
+   "Interrupt offers with auto:true must be resolved by the engine without the AI choosing, and event.cancel / event.forfeit (attack action lost) and event.autoMiss (attack misses) must be honoured",
+   "Core plain moves and charges should use c.flags.moveZones {base, boosted} (zones per quick action)",
+   "state.map (zones.mjs map) with zone fields terrain / water / elevatedPossible; borders are mutated (edge.open) by Tunneling and Transformation"
+  ],
+  "tests": [
+   "power:Super-Speed + boost:Untouchable Speed: 1 stress quick interrupt: moves out of a slugfest attacker's zone, the attack misses"
+  ],
+  "parent": "power:Super-Speed",
+  "scenarios": "engine/test-scenarios-mod-talents.mjs",
+  "fixes": [
+   "S1"
+  ],
+  "regression": "engine/effects/test-fixes.mjs"
+ },
+ "boost:Fast Swimmer": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Implemented inside the Swimming model (read via ctx.boosts); this entry has no hooks.",
+  "needs": [
+   "Offer.stress is paid by the engine before run() (models never call api.stress for it)",
+   "Core plain moves and charges should use c.flags.moveZones {base, boosted} (zones per quick action)",
+   "state.map (zones.mjs map) with zone fields terrain / water / elevatedPossible; borders are mutated (edge.open) by Tunneling and Transformation"
+  ],
+  "tests": [
+   "power:Swimming + boost:Fast Swimmer: 2/4 zones, Fast Swimmer 4/8, only through water"
+  ],
+  "parent": "power:Swimming",
+  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+ },
+ "boost:Fast Swinging": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Implemented inside the Swinging model (read via ctx.boosts); this entry has no hooks.",
+  "needs": [
+   "Offer.stress is paid by the engine before run() (models never call api.stress for it)",
+   "Core plain moves and charges should use c.flags.moveZones {base, boosted} (zones per quick action)",
+   "state.map (zones.mjs map) with zone fields terrain / water / elevatedPossible; borders are mutated (edge.open) by Tunneling and Transformation"
+  ],
+  "tests": [
+   "power:Swinging + boost:Fast Swinging + limit:Brachiation: 2/4 zones, Fast 4/8, anchors only; Brachiation needs an anchor zone itself and cannot pull"
+  ],
+  "parent": "power:Swinging",
+  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+ },
+ "boost:Teleport Allies": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Implemented inside the Teleportation model (read via ctx.boosts); this entry has no hooks.",
+  "needs": [
+   "Offer.stress is paid by the engine before run() (models never call api.stress for it)",
+   "Interrupt offers with auto:true must be resolved by the engine without the AI choosing, and event.cancel / event.forfeit (attack action lost) and event.autoMiss (attack misses) must be honoured",
+   "Core plain moves and charges should use c.flags.moveZones {base, boosted} (zones per quick action)",
+   "state.map (zones.mjs map) with zone fields terrain / water / elevatedPossible; borders are mutated (edge.open) by Tunneling and Transformation"
+  ],
+  "tests": [
+   "power:Teleportation + boost:Teleport Allies: one ally comes along free, each further ally costs 1 stress (max 4 with the boost's three extra)"
+  ],
+  "parent": "power:Teleportation",
+  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+ },
+ "boost:Quick Teleport": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Implemented inside the Teleportation model (read via ctx.boosts); this entry has no hooks. [suspicion 1] same as Untouchable Speed.",
+  "needs": [
+   "Offer.stress is paid by the engine before run() (models never call api.stress for it)",
+   "Interrupt offers with auto:true must be resolved by the engine without the AI choosing, and event.cancel / event.forfeit (attack action lost) and event.autoMiss (attack misses) must be honoured",
+   "Core plain moves and charges should use c.flags.moveZones {base, boosted} (zones per quick action)",
+   "state.map (zones.mjs map) with zone fields terrain / water / elevatedPossible; borders are mutated (edge.open) by Tunneling and Transformation"
+  ],
+  "tests": [
+   "power:Teleportation + boost:Quick Teleport: shooting attack at range 0/1: Major teleport (4 zones) ends beyond the range, the shot misses"
+  ],
+  "parent": "power:Teleportation",
+  "scenarios": "engine/test-scenarios-mod-talents.mjs",
+  "fixes": [
+   "S1"
+  ],
+  "regression": "engine/effects/test-fixes.mjs"
+ },
+ "boost:Portal": {
+  "modelled": "none",
+  "ignored": [
+   "two-way portals"
+  ],
+  "notes": "Implemented inside the Teleportation model (read via ctx.boosts); this entry has no hooks.",
+  "needs": [],
+  "tests": [],
+  "parent": "power:Teleportation",
+  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+ },
+ "boost:Distant Travel": {
+  "modelled": "none",
+  "ignored": [
+   "outside combat only"
+  ],
+  "notes": "Implemented inside the Teleportation model (read via ctx.boosts); this entry has no hooks.",
+  "needs": [],
+  "tests": [],
+  "parent": "power:Teleportation",
+  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+ },
+ "boost:Mass Empathy": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Implemented inside the Empathy model (read via ctx.boosts); this entry has no hooks.",
+  "needs": [
+   "Offer.stress is paid by the engine before run() (models never call api.stress for it)"
+  ],
+  "tests": [
+   "boost:Mass Empathy: 1 stress, one roll applied to everyone in the zone (enemies lose Resolve / allies regain 3 per 6)"
+  ],
+  "parent": "power:Empathy",
+  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+ },
+ "boost:Detect Lies": {
+  "modelled": "none",
+  "ignored": [
+   "automatic lie detection: no combat effect"
+  ],
+  "notes": "Implemented inside the Enhanced Senses model (read via ctx.boosts); this entry has no hooks.",
+  "needs": [],
+  "tests": [],
+  "parent": "power:Enhanced Senses",
+  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+ },
+ "boost:Penetrating Sense": {
+  "modelled": "partial",
+  "ignored": [
+   "flag only"
+  ],
+  "notes": "Implemented inside the Enhanced Senses model (read via ctx.boosts); this entry has no hooks.",
+  "needs": [],
+  "tests": [
+   "power:Enhanced Senses + boost:Penetrating Sense: sees through disguises and darkness; Penetrating Sense also barriers"
+  ],
+  "parent": "power:Enhanced Senses",
+  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+ },
+ "boost:Distant Telepathy": {
+  "modelled": "none",
+  "ignored": [
+   "range"
+  ],
+  "notes": "Implemented inside the Telepathy model (read via ctx.boosts); this entry has no hooks.",
+  "needs": [],
+  "tests": [],
+  "parent": "power:Telepathy",
+  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+ },
+ "boost:Telepathic Link": {
+  "modelled": "partial",
+  "ignored": [
+   "flag only (comms)"
+  ],
+  "notes": "Implemented inside the Telepathy model (read via ctx.boosts); this entry has no hooks.",
+  "needs": [
+   "Offer.stress is paid by the engine before run() (models never call api.stress for it)",
+   "Communication code should read flags.telepathicLink / telepathy"
+  ],
+  "tests": [
+   "power:Telepathy + boost:Telepathic Link: full action, 1 stress, up to five allies linked"
+  ],
+  "parent": "power:Telepathy",
+  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+ },
+ "boost:Memory Alteration": {
+  "modelled": "none",
+  "ignored": [
+   "altering memories"
+  ],
+  "notes": "Implemented inside the Telepathy model (read via ctx.boosts); this entry has no hooks.",
+  "needs": [],
+  "tests": [],
+  "parent": "power:Telepathy",
+  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+ },
+ "limit:Traumatic Duplication": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Implemented inside the Duplication model (read via ctx.limits); this entry has no hooks.",
+  "needs": [
+   "Offer.stress is paid by the engine before run() (models never call api.stress for it)",
+   "Core slugfest range should honour flags.slugfestReach (adjacent zone); the model also offers its own 'stretch-reach' / 'copies-reach' attack",
+   "api.attack(c, target, {...}) resolving block / dodge / stunts is missing: models use a local resolveAttack and spend the defender's quick action by incrementing target.turn.spentQuick",
+   "Core should honour flags.noRally / flags.noCrit (Sequestered Original) and trim crits; flags.disabledPowers (Signature Item lost) must disable those powers",
+   "onRoundStart(c) must be called for every combatant each round (Quickness, Duplication reset); onAttackResolved result.attacker identifies the attacker"
+  ],
+  "tests": [
+   "power:Duplication + limit:Traumatic Duplication: 1 stress each time the copy bonus is reduced"
+  ],
+  "parent": "power:Duplication",
+  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+ },
+ "limit:Life Leech": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Implemented inside the Healing model (read via ctx.limits); this entry has no hooks.",
+  "needs": [
+   "Offer.stress is paid by the engine before run() (models never call api.stress for it)"
+  ],
+  "tests": [
+   "limit:Life Leech: self only; the touched target loses the same Health, armor ignored"
+  ],
+  "parent": "power:Healing",
+  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+ },
+ "limit:Breathing Only": {
+  "modelled": "partial",
+  "ignored": [
+   "food and sleep"
+  ],
+  "notes": "Implemented inside the Life Support model (read via ctx.limits); this entry has no hooks.",
+  "needs": [
+   "Offer.stress is paid by the engine before run() (models never call api.stress for it)",
+   "state.hazard (or state.environment.hazard) and the challenge code should read flags.hazardImmune / status 'life-support'"
+  ],
+  "tests": [
+   "power:Life Support + boost:Effective Support + limit:Breathing Only: 1 stress: hazard immunity flags; Breathing Only drops radiation and hunger; Effective Support marks weeks"
+  ],
+  "parent": "power:Life Support",
+  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+ },
+ "limit:Specific Form": {
+  "modelled": "none",
+  "ignored": [
+   "only one form: no combat effect"
+  ],
+  "notes": "Implemented inside the Shapeshifting model (read via ctx.limits); this entry has no hooks.",
+  "needs": [],
+  "tests": [],
+  "parent": "power:Shapeshifting",
+  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+ },
+ "limit:Item Dependent": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Implemented inside the Signature Item model (read via ctx.limits); this entry has no hooks.",
+  "needs": [
+   "Offer.stress is paid by the engine before run() (models never call api.stress for it)",
+   "api.attack(c, target, {...}) resolving block / dodge / stunts is missing: models use a local resolveAttack and spend the defender's quick action by incrementing target.turn.spentQuick",
+   "Interrupt offers of kind 'defend' with attr (Blocking Item) must be used by the engine as the defender's declared defence roll; event.defence is set",
+   "Core should honour flags.noRally / flags.noCrit (Sequestered Original) and trim crits; flags.disabledPowers (Signature Item lost) must disable those powers"
+  ],
+  "tests": [
+   "limit:Item Dependent: highest three attributes halved (rounded up); max Health / Resolve recomputed"
+  ],
+  "parent": "power:Signature Item",
+  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+ },
+ "limit:Grow Only": {
+  "modelled": "partial",
+  "ignored": [
+   "always-huge alternative"
+  ],
+  "notes": "Implemented inside the Size Alteration model (read via ctx.limits); this entry has no hooks.",
+  "needs": [
+   "Offer.stress is paid by the engine before run() (models never call api.stress for it)",
+   "New hook attackPenalty(c, roll, ctx) -> dice subtracted from the pools of rolls that target c (mirrored in flags.attackPenalty): Size Alteration shrink",
+   "Core plain moves and charges should use c.flags.moveZones {base, boosted} (zones per quick action)",
+   "state.map (zones.mjs map) with zone fields terrain / water / elevatedPossible; borders are mutated (edge.open) by Tunneling and Transformation"
+  ],
+  "tests": [
+   "limit:Grow Only + limit:Shrink Only: only the allowed direction is offered"
+  ],
+  "parent": "power:Size Alteration",
+  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+ },
+ "limit:Shrink Only": {
+  "modelled": "partial",
+  "ignored": [
+   "always-tiny alternative"
+  ],
+  "notes": "Implemented inside the Size Alteration model (read via ctx.limits); this entry has no hooks.",
+  "needs": [
+   "Offer.stress is paid by the engine before run() (models never call api.stress for it)",
+   "New hook attackPenalty(c, roll, ctx) -> dice subtracted from the pools of rolls that target c (mirrored in flags.attackPenalty): Size Alteration shrink",
+   "Core plain moves and charges should use c.flags.moveZones {base, boosted} (zones per quick action)",
+   "state.map (zones.mjs map) with zone fields terrain / water / elevatedPossible; borders are mutated (edge.open) by Tunneling and Transformation"
+  ],
+  "tests": [
+   "limit:Grow Only + limit:Shrink Only: only the allowed direction is offered"
+  ],
+  "parent": "power:Size Alteration",
+  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+ },
+ "limit:Temporary Transformation": {
+  "modelled": "none",
+  "ignored": [
+   "reverting after a few minutes"
+  ],
+  "notes": "Implemented inside the Transformation model (read via ctx.limits); this entry has no hooks.",
+  "needs": [],
+  "tests": [],
+  "parent": "power:Transformation",
+  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+ },
+ "limit:Gliding": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Implemented inside the Flight model (read via ctx.limits); this entry has no hooks.",
+  "needs": [
+   "Offer.stress is paid by the engine before run() (models never call api.stress for it)",
+   "Core plain moves and charges should use c.flags.moveZones {base, boosted} (zones per quick action)",
+   "state.map (zones.mjs map) with zone fields terrain / water / elevatedPossible; borders are mutated (edge.open) by Tunneling and Transformation",
+   "c.alt / api.setAlt semantics: ground 0, elevated 1, sky 2, orbit 3; Flight altitude change offers have cost 'full' for sky / orbit"
+  ],
+  "tests": [
+   "power:Flight + limit:Gliding: Gliding: never ends higher than it started, no sky offers, lands at the end of a turn without a flight move"
+  ],
+  "parent": "power:Flight",
+  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+ },
+ "limit:Surface Breather": {
+  "modelled": "none",
+  "ignored": [
+   "breath held for minutes"
+  ],
+  "notes": "Implemented inside the Swimming model (read via ctx.limits); this entry has no hooks.",
+  "needs": [],
+  "tests": [],
+  "parent": "power:Swimming",
+  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+ },
+ "limit:Brachiation": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Implemented inside the Swinging model (read via ctx.limits); this entry has no hooks.",
+  "needs": [
+   "Offer.stress is paid by the engine before run() (models never call api.stress for it)",
+   "Core plain moves and charges should use c.flags.moveZones {base, boosted} (zones per quick action)",
+   "state.map (zones.mjs map) with zone fields terrain / water / elevatedPossible; borders are mutated (edge.open) by Tunneling and Transformation"
+  ],
+  "tests": [
+   "power:Swinging + boost:Fast Swinging + limit:Brachiation: 2/4 zones, Fast 4/8, anchors only; Brachiation needs an anchor zone itself and cannot pull"
+  ],
+  "parent": "power:Swinging",
+  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+ },
+ "limit:Specific Location (Teleport)": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Implemented inside the Teleportation model (read via ctx.limits); this entry has no hooks. [F10] needs ctx.item.destination / flags.teleportDestination (zone id); the adapter must fill it (request to adapter).",
+  "needs": [
+   "Offer.stress is paid by the engine before run() (models never call api.stress for it)",
+   "Interrupt offers with auto:true must be resolved by the engine without the AI choosing, and event.cancel / event.forfeit (attack action lost) and event.autoMiss (attack misses) must be honoured",
+   "Core plain moves and charges should use c.flags.moveZones {base, boosted} (zones per quick action)",
+   "state.map (zones.mjs map) with zone fields terrain / water / elevatedPossible; borders are mutated (edge.open) by Tunneling and Transformation"
+  ],
+  "tests": [
+   "power:Teleportation + limit:Specific Location (Teleport): Specific Location: no teleport without a stored destination, only that zone with one"
+  ],
+  "parent": "power:Teleportation",
+  "scenarios": "engine/test-scenarios-mod-talents.mjs",
+  "fixes": [
+   "F10"
+  ],
+  "regression": "engine/effects/test-fixes.mjs"
+ },
+ "limit:Specific Location (CLAIRVOYANCE)": {
+  "modelled": "none",
+  "ignored": [
+   "fixed viewing place"
+  ],
+  "notes": "Implemented inside the Clairvoyance model (read via ctx.limits); this entry has no hooks.",
+  "needs": [],
+  "tests": [],
+  "parent": "power:Clairvoyance",
+  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+ },
+ "limit:Specific Sense": {
+  "modelled": "none",
+  "ignored": [
+   "narrative"
+  ],
+  "notes": "Implemented inside the Enhanced Senses model (read via ctx.limits); this entry has no hooks.",
+  "needs": [],
+  "tests": [],
+  "parent": "power:Enhanced Senses",
+  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+ },
+ "limit:Reduced Sense": {
+  "modelled": "none",
+  "ignored": [
+   "narrative"
+  ],
+  "notes": "Implemented inside the Enhanced Senses model (read via ctx.limits); this entry has no hooks.",
+  "needs": [],
+  "tests": [],
+  "parent": "power:Enhanced Senses",
+  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+ },
+ "limit:Read Only": {
+  "modelled": "none",
+  "ignored": [
+   "no projecting"
+  ],
+  "notes": "Implemented inside the Telepathy model (read via ctx.limits); this entry has no hooks.",
+  "needs": [],
+  "tests": [],
+  "parent": "power:Telepathy",
+  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+ }
+}

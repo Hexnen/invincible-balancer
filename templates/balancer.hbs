@@ -1,0 +1,144 @@
+<div class="ib-root" aria-busy="{{busy}}" data-phase="{{phase}}" data-has-result="{{#if h.has}}1{{else}}0{{/if}}">
+
+  {{#if missing.length}}
+  <section class="ib-missing" role="alert" aria-labelledby="ib-missing-h">
+    <h3 id="ib-missing-h"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> {{ibt "IB.Missing.Title"}}</h3>
+    <p>{{ibt "IB.Missing.Lead"}}</p>
+    <ul>
+      {{#each missing}}<li><code>{{name}}</code> <span>{{what}}</span>{{#if detail}} <small>{{detail}}</small>{{/if}}</li>{{/each}}
+    </ul>
+  </section>
+  {{/if}}
+
+  {{#if problem}}<p class="ib-notice" role="status"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> {{problem}}</p>{{/if}}
+  {{#if error}}<p class="ib-notice ib-notice-error" role="alert"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> {{error}}</p>{{/if}}
+
+  <header class="ib-head">
+    <div class="ib-sides">
+      <div class="ib-side ib-side-enemy"><span class="ib-side-name">{{ibt "IB.Side.enemy"}}</span><span class="ib-side-count" aria-label="{{ibt 'IB.Side.count' n=counts.enemy}}">{{counts.enemy}}</span></div>
+      <div class="ib-side ib-side-friendly"><span class="ib-side-count" aria-label="{{ibt 'IB.Side.count' n=counts.friendly}}">{{counts.friendly}}</span><span class="ib-side-name">{{ibt "IB.Side.friendly"}}</span></div>
+    </div>
+
+    <div class="ib-meter" role="meter" aria-label="{{ibt 'IB.Advantage.Aria'}}" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="{{h.pct}}" aria-valuetext="{{h.label}}" data-ib="meter">
+      <span class="ib-meter-fill ib-meter-neg" style="width: {{h.neg}}%" data-ib="neg"></span>
+      <span class="ib-meter-fill ib-meter-pos" style="width: {{h.pos}}%" data-ib="pos"></span>
+      <span class="ib-meter-mid" aria-hidden="true"></span>
+    </div>
+    <p class="ib-label" data-side="{{h.side}}" data-ib="label">{{h.label}}</p>
+    <p class="ib-sr" role="status">{{announce}}</p>
+
+    <dl class="ib-stats">
+      <div><dt>{{ibt "IB.Stat.win"}}</dt><dd data-ib="win">{{h.win}}</dd></div>
+      <div><dt>{{ibt "IB.Stat.rounds"}}</dt><dd data-ib="rounds">{{h.rounds}}</dd></div>
+      <div><dt>{{ibt "IB.Stat.lostFriendly"}}</dt><dd data-ib="lostF">{{h.lostF}}</dd></div>
+      <div><dt>{{ibt "IB.Stat.lostEnemy"}}</dt><dd data-ib="lostE">{{h.lostE}}</dd></div>
+    </dl>
+    <p class="ib-source"><span data-ib="sourceText">{{h.source}}</span> <span class="ib-verdict" data-ib="verdict" data-verdict="{{h.verdictKey}}" {{#unless h.verdict}}hidden{{/unless}}>{{h.verdict}}</span></p>
+  </header>
+
+  {{#if fight}}<p class="ib-fight" role="status"><i class="fa-solid fa-hourglass-half" aria-hidden="true"></i> <b>{{ibt "IB.Fight.title"}}</b> {{fight}}</p>{{/if}}
+
+  <div class="ib-actions" role="group" aria-label="{{ibt 'IB.Action.group'}}">
+    <button type="button" class="ib-btn ib-btn-primary" data-action="evaluate" data-ctl="evaluate" {{#if ctl.evaluate.hidden}}hidden{{/if}}><i class="fa-solid fa-bolt" aria-hidden="true"></i> {{ibt "IB.Action.evaluate"}}</button>
+    <button type="button" class="ib-btn" data-action="cancel" data-ctl="cancel" {{#if ctl.cancel.hidden}}hidden{{/if}}><i class="fa-solid fa-stop" aria-hidden="true"></i> {{ibt "IB.Action.cancel"}}</button>
+    <button type="button" class="ib-btn" data-action="advise" data-ctl="advise" title="{{ibt 'IB.Action.adviseHint'}}" {{#if ctl.advise.hidden}}hidden{{/if}} {{#if ctl.advise.disabled}}disabled{{/if}}><i class="fa-solid fa-lightbulb" aria-hidden="true"></i> {{ibt "IB.Action.advise"}}</button>
+    <button type="button" class="ib-btn" data-action="rescan" data-ctl="rescan" {{#if ctl.rescan.disabled}}disabled{{/if}}><i class="fa-solid fa-rotate" aria-hidden="true"></i> {{ibt "IB.Action.rescan"}}</button>
+    <button type="button" class="ib-btn" data-action="copyReport" data-ctl="copy" title="{{ibt 'IB.Action.copyHint'}}" {{#if ctl.copy.disabled}}disabled{{/if}}><i class="fa-solid fa-copy" aria-hidden="true"></i> {{ibt "IB.Action.copy"}}</button>
+    <span class="ib-scene" title="{{scene.title}}">{{scene.label}}</span>
+  </div>
+
+  <div class="ib-run">
+    <ol class="ib-stages" aria-label="{{ibt 'IB.Stage.Aria'}}">
+      {{#each stages}}
+      <li class="ib-stage" data-stage="{{key}}" data-state="{{state}}" {{#if active}}aria-current="step"{{/if}}><span class="ib-stage-name">{{label}}</span> <span class="ib-stage-state" data-ib="stageState">{{stateText}}</span></li>
+      {{/each}}
+    </ol>
+    <div class="ib-progress-wrap">
+      <progress class="ib-progress" max="100" {{#if progress.has}}value="{{progress.pct}}"{{/if}} aria-label="{{ibt 'IB.Progress.Aria'}}" data-ib="progress"></progress>
+      <span class="ib-progress-text" aria-live="off" data-ib="progressText">{{progress.text}}</span>
+    </div>
+    <p class="ib-copy-note" data-ib="copyNote" role="status">{{copyNote}}</p>
+  </div>
+
+  <div class="ib-cols">
+    {{#each columns}}
+    <section class="ib-col" data-side="{{side}}" aria-labelledby="ib-col-{{side}}">
+      <h3 id="ib-col-{{side}}">{{title}}</h3>
+      {{#if cards.length}}
+      <ul class="ib-cards">
+        {{#each cards}}
+        <li class="ib-card" data-role="{{role}}">
+          <div class="ib-card-top">
+            {{#if img}}<img class="ib-portrait" src="{{img}}" alt="" loading="lazy">{{/if}}
+            <div class="ib-card-id">
+              <span class="ib-card-name" title="{{name}}">{{name}}</span>
+              <span class="ib-card-meta"><span class="ib-chip">{{kindLabel}}</span> <span class="ib-chip">{{zoneText}}</span></span>
+            </div>
+            {{#if roleLabel}}<span class="ib-badge" data-role="{{role}}">{{roleLabel}}</span>{{/if}}
+          </div>
+          <div class="ib-vitals">
+            <span class="ib-vital ib-hp"><b>{{ibt "IB.Card.health"}}</b> {{hp}}</span>
+            <span class="ib-vital ib-res"><b>{{ibt "IB.Card.resolve"}}</b> {{res}}</span>
+          </div>
+          {{#if chips.length}}<ul class="ib-chips" aria-label="{{ibt 'IB.Live.Aria'}}">{{#each chips}}<li class="ib-chip" data-kind="{{kind}}">{{text}}</li>{{/each}}</ul>{{/if}}
+          <div class="ib-result" {{#unless hasResult}}aria-hidden="true" data-empty="1"{{/unless}}>
+            <div class="ib-contrib" style="--v: {{contribPct}}%"><span class="ib-contrib-label">{{contribText}}</span><span class="ib-contrib-bar" aria-hidden="true"><i></i></span></div>
+            <div class="ib-risk">{{riskText}}&nbsp;</div>
+          </div>
+        </li>
+        {{/each}}
+      </ul>
+      {{else}}<p class="ib-empty">{{emptyText}}</p>{{/if}}
+    </section>
+    {{/each}}
+  </div>
+
+  {{#if challenges.length}}
+  <section class="ib-challenges" aria-labelledby="ib-ch-h">
+    <h3 id="ib-ch-h">{{ibt "IB.Challenges.Title"}}</h3>
+    <ul>
+      {{#each challenges}}<li data-hazard="{{hazard}}"><b>{{name}}</b> {{#each badges}}<span class="ib-chip ib-cbadge" data-kind="{{kind}}">{{text}}</span> {{/each}}<span>{{ibt "IB.Challenges.cr"}} {{cr}}</span> <span>{{ibt "IB.Challenges.time"}} {{time}}</span>{{#if odds}} <span class="ib-odds">{{ibt "IB.Challenges.odds"}} {{odds}}</span>{{/if}}</li>{{/each}}
+    </ul>
+    {{#if outcomes.length}}<p class="ib-outcomes">{{#each outcomes}}<span class="ib-chip">{{label}} {{pct}}%</span> {{/each}}</p>{{/if}}
+  </section>
+  {{/if}}
+
+  <section class="ib-advice" aria-labelledby="ib-adv-h">
+    <h3 id="ib-adv-h">{{ibt "IB.Advice.Title"}}</h3>
+    <p class="ib-advice-live" data-ib="adviceLive" aria-live="off">{{adviceLive}}</p>
+    {{#if advicePartial}}
+    <p class="ib-partial" data-ctl="partial" {{#if ctl.partial.hidden}}hidden{{/if}}><span class="ib-badge ib-badge-partial">{{partialText}}</span> <span class="ib-partial-note">{{partialNote}}</span>
+      <button type="button" class="ib-btn ib-btn-small" data-action="keepSearching" data-ctl="keep" {{#if ctl.keep.disabled}}disabled{{/if}}><i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i> {{ibt "IB.Action.keep"}}</button></p>
+    {{/if}}
+    <ol class="ib-advice-list ib-advice-stream" data-ib="adviceStream" aria-live="off" {{#unless adviceRunning}}hidden{{/unless}}>
+      {{#each stream}}<li data-key="{{key}}" style="order: {{order}}" data-inband="{{inBand}}" data-best="{{best}}" data-provisional="{{provisional}}"><span class="ib-advice-text">{{text}}</span><span class="ib-advice-reason">{{reason}}</span><span class="ib-advice-meta"><span class="ib-chip ib-advice-win">{{winAfterText}}</span><span class="ib-chip ib-advice-best">{{../bestSoFar}}</span><span class="ib-chip ib-advice-prov">{{../checking}}</span></span></li>{{/each}}
+    </ol>
+    <p class="ib-empty" data-ib="adviceWorking" {{#if adviceRunning}}{{#unless stream.length}}{{else}}hidden{{/unless}}{{else}}hidden{{/if}}>{{adviceWorking}}</p>
+    {{#if advice.length}}
+    <ol class="ib-advice-list" data-ib="adviceFinal" {{#if adviceRunning}}hidden{{/if}}>
+      {{#each advice}}<li data-inband="{{inBand}}" data-best="{{best}}"><span class="ib-advice-text">{{text}}</span>{{#if reason}}<span class="ib-advice-reason">{{reason}}</span>{{/if}}<span class="ib-advice-meta">{{#if winAfter}}<span class="ib-chip ib-advice-win">{{winAfterText}}</span>{{/if}}<span class="ib-chip ib-advice-best">{{bestText}}</span></span></li>{{/each}}
+    </ol>
+    {{else}}<p class="ib-empty" data-ib="adviceEmpty" {{#if adviceRunning}}hidden{{/if}}>{{adviceEmpty}}</p>{{/if}}
+  </section>
+
+  <details class="ib-settings" {{#if settingsOpen}}open{{/if}}>
+    <summary>{{ibt "IB.Settings.Title"}}</summary>
+    <div class="ib-fields">
+      {{#each fields}}
+      <div class="ib-field" data-kind="{{#if isBool}}bool{{else}}{{#if isSelect}}select{{else}}number{{/if}}{{/if}}">
+        {{#if isBool}}
+        <label class="ib-check"><input type="checkbox" data-setting="{{key}}" {{#if value}}checked{{/if}}> <span>{{label}}</span></label>
+        {{else}}
+        <label for="ib-f-{{key}}">{{label}}</label>
+        {{#if isSelect}}
+        <select id="ib-f-{{key}}" data-setting="{{key}}">{{#each options}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+        {{else}}
+        <input id="ib-f-{{key}}" type="number" data-setting="{{key}}" value="{{value}}" min="{{min}}" max="{{max}}" step="{{step}}">
+        {{/if}}
+        {{/if}}
+        <small>{{hint}}</small>
+      </div>
+      {{/each}}
+    </div>
+  </details>
+</div>

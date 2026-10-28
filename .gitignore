@@ -1,0 +1,4 @@
+data/raw/
+data/book/
+node_modules/
+*.log

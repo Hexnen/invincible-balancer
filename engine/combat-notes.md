@@ -1,0 +1,52 @@
+# Combat core notes (engine/combat.mjs, tactics.mjs, initiative.mjs, crits.mjs, sim.mjs)
+
+## Conventions added on top of CONTRACT.md
+- `api` additions: `attack(att, target, spec)` (full attack resolution, spec = { kind: slugfest|shooting|charge|grapple|power, attr, dice, damage, sharp, range, defense, stunts, helpers, area, ... }; profile aliases `attackKind`),
+  `shoot`, `defend(def, "block"|"dodge")`, `dodge`, `crit(target, bonus)`, `spendAction`, `offers(c,{all})`, `targetsFor`, `execute`, `knockback`, `blast`, `spawn(group,{owner})`, `wreckZone`,
+  `takeTurn(target,{controller})`, `removeFromPlay`, `hasQuick`, `canPay`, `armorOf`, `slugfestDamage`, `moveZones`, `standing`, `weapons`. `alliesOf(c)` excludes c.
+- Model offer `valid(state, c, target)` (builtin offers use `valid(target)` and carry `builtin:true`). `stressPaid:true` = engine does not charge `stress`. `auto:true` offers run once at turn start, no AI. `extraAction` is ignored
+  (grantAction just adds an action). `hintDice`/`attackKind` informational (attackKind picks the stunt list).
+- Interrupt event: `{ type:"attacked", attacker, target, kind, spec, defense, pool, damage }`. Interrupts are requested from the target AND its standing allies. Model `interrupts` may set `event.cancel/forfeit/autoMiss` (attack misses).
+  `run()` result: `{ defenseSixes }`, `{ cancel|autoMiss|negate }`, `{ defense:{type,attr,free,bonus} }` (rolled as block/dodge; `free` refunds the quick action), `{ block:{attr} }`, `{ redirect: combatant }`.
+  Interrupt offers of kind "defend" without result are rolled as the defence. Not done: `counterDamage`, `rerollCrit` (Luck), `defense.counterattack`, `event.type "critical"`.
+- Hit: `{ amount, kind, sharp, bypassArmor, armorHalve, from, stress (number) | stress:true (damage left after armor goes to Resolve), deadly, element, tags }`. All armorBonus hooks and `data.armor` of statuses are armor SOURCES; the best one wins.
+- Flags read: moveZones (number or {base,boosted}), extraPushes, maxPush[attr], pushBlock[] (fn(c,info)), nextRollBonus(+Round), helpBonus, initiativeDraws, critImmuneBelow, immuneStunts, impervious, noCrit, noRally,
+  disabledPowers/disabledSources, sharp.slugfest/sharpSlugfest, attackPenalty (+ hook attackPenalty), attacksUnaware, slugfestReach, chargeElevated, hazardImmune, noSurprise, telepathicLink, noMoveThisRound, movedThisRound, unaware, major, ranges.
+  Hooks called: prepare, offers, interrupts, diceBonus (roll has kind, attr, target, offer, attackerKind, source, mental, purpose, subject, surprise), modifyIncoming, armorBonus, adjustPushStress, critRoll, attackPenalty,
+  onRoundStart, onTurnStart/End, onDamaged(taken), onBroken, onDeath, onAttackResolved (attacker AND defender), stuntBonus. Status models: `registerStatusModels({id: model})` exported from combat.mjs; hooks run for combatants carrying the status.
+  Status `data.dice {n,kinds,exceptKinds,once}` adds dice. Statuses honoured by the engine: stunned, grappled/grappling, trapped, immobilised (moveOnly), afflicted (move = full action), order, burning (engine ticks it, models must not).
+- Not done / best effort: `chooseInitiative`/returned cards, `spotPenalty`, `multiGrapple`, `grappleFree`, `intangible`, Luck reroll, `state.animals`, zone `env`, falling damage, elevated knock-off, breaching walls by movement, full-auto weapons,
+  vehicles/chases, stabilising dying characters, spacing of a minion group's defence (option `minionDefenseHelp`), helping on non-attack rolls, an NPC retreat/kite plan.
+
+## Reading choices (ambiguities in ch.4)
+- Counterattack: the surplus sixes ARE the counter roll (first six = hit, extra = stunts). Blocker needs strictly more sixes. Counters are never blocked/dodged.
+- Second quick action as an interrupt forfeits the full action (policy refuses while the own turn is still to come).
+- Extra turns from `speed N`: each extra turn restores up to 1 full + 1 quick (option `extraTurnActions`). Quickness is a granted action (api.grantAction), not a card.
+- Knockback/Slam barrier damage = the distance, compared to barrier Armor BEFORE the target's armor (as in the book example); zones.mjs `knockback()` was not used (it reduces by the barrier). Direction = greedy away from the attacker's zone.
+- Grappled / trapped characters count as "restrained": cannot block, attackers get +2 (option `restrainedBonus`). Grappled cannot dodge either. Initial grapple does no damage and takes no stunts.
+- Area attacks: each target dodges separately; stunts only for the named target. Friendly fire included.
+- Deadly Hit crit when the same hit breaks the target: only the normal broken crit is rolled. Dying (10-11) is reported (`flags.dying`, result.deaths) but not resolved; dead = 12+.
+- Broken NPCs are KO'd (no crit) unless `flags.major` or option brokenNpcs:"crit"; KO'd NPCs cannot rally. Broken heroes only act by rallying (own full action or an ally's). Unconscious (9+) cannot rally.
+- Minions attack together in groups of at most ten (+1 die per helper, max +9); more members = extra attacks. Their block/dodge uses the plain attribute.
+- Challenges: `onFail.kind "blast"` uses `blast ?? damage` as the Blast RATING (base damage = ceil(rating/2)). Hazards read from def.hazard (intensity -> fire, strengthRollOrLoseFullAction -> toxin, wrecksZone), def.ward, def.perRound.
+  Failed challenge = winner "enemy"; with enemies present the fight goes on after they are down until the challenge is done/failed. Hostage challenge: friendly attack before the end fails it.
+- Hold off: partner is any later non-held, non-challenge entry; the initiator cannot hold off twice; NPC group entries swap whole.
+
+## [gaps] additions (details and reading choices: dev/gaps-notes.md, tests: engine/test-gaps.mjs)
+The "Not done / best effort" list above is partly obsolete: DONE now = falling damage and elevated knock-off, full-auto weapons (and single use / no movement / area / target classes from the weapon table), vehicles (kind `vehicle`, pilot + crew, ram, component damage, crashes),
+chases (`engine/chase.mjs`, separate engine), stabilising dying characters (+ death clock), helping on non-attack rolls, Fastball Special, carrying, sky / orbit shots at the same altitude, vacuum / drowning / poison / disease / D6 fire spread (`engine/hazards.mjs`), several challenges with sides.
+- API additions: `api.kill(c, reason)`, `api.dropToZero(c)`, `api.wreck(vehicle, reason, opts)`, `api.fire(c, intensity)`, `api.fall(c, fromAlt, opts)`, `api.stabilize(healer, target)`, `api.addHazard(def)`, `api.vehicleOf(c)`. `api.hit` accepts `noCrit` (broken without a critical injury) and `ram` (wrecking a vehicle passes the damage to its occupants).
+- State: `state.challenges[]` (`state.challenge` = first), challenge fields `side`, `hazardOnly`, `against`, `required`, `index`, `id`; `createState({ challenges, hazards })`; zone `hazard`, zone `flammable`; options `orbitVacuum`, `helpNonAttack`, `stabilize`, `stabilizeNeedsGear`, `dyingRounds`.
+- Offers added: `vweapon:NAME`, `ram`, `board:<id>`, `disembark`, `fastball`, `fastball-charge`, `carry`, `stabilize`; objective offers carry `.challenge`. Weapon spec fields: `fullAuto`, `noMovement`, `only` ("ground" | "aerial" | "space"), `mounted`, `ram`. Policy hook (optional): `fullAutoTargets(state, att, target, candidates, spec, pool)`.
+- Combatant flags: `insideVehicle`, `vehicleId`, `vehicleRole` ("pilot" | "passenger"), `thrownMoveZones`, `carryMe`, `canStabilize`, `canFly`/`flying`/`flight`/`noFall` (no falling damage); statuses `carrying` / `carried`; crit entries get `stabilised` / `tried`.
+- Rule: `moveZones(pilot)` = the vehicle's Speed; a vehicle never acts or draws initiative; `sideLive` ignores vehicles; vehicles are excluded from `state.initial` Health sums.
+
+## [fixes-core] additions (details, tests and rationale: dev/fixes-core.md, tests: engine/test-core-fixes.mjs)
+- Extra turns (speed N): every turn after a combatant's first one in the round, in card order and after hold-offs, restores a full + quick action (not the `extra` flag of the draw). Hold off is once per PERSON per round (a speed-N character, or their other card, cannot be the partner either).
+- Challenge clock: option `challengeTick` = "endOfRound" (default, the book: a limit of N rounds = N full rounds, no initiative card for a challenge) | "ownCard" (old / Foundry system reading: ticks on the challenge's own card) | "roundStart" (also `challengeTickAtRoundStart: true`).
+- Walls: a locked door is an edge `{ open: false, door: true, locked: true, armor }`. `move` crashes through when no open route exists (STRENGTH roll, half STRENGTH rounded up must exceed Armor, success breaks the barrier for good, failure = stop + damage = Armor, not reduced by armor); an AI-visible `breach` offer (score 1.5) exists when walls are all that separate a hero from its goal. Option `breachWalls: false` switches it off.
+- Pseudo combatants (`api.pseudo(def)`, flag `pseudo`): full shape (gear, talents, powers, crits, flags, hooks) for Ward / Blast / hazard / explosives attackers; they are not in `state.combatants`, take no damage, cannot be countered.
+- Diagnostics per state: `state.errors` (`{ item, hook, message, count, round }`, one per distinct message, capped by option `maxErrors`, 50), `state.errorCount`, `state.warnings` (clamped inputs). `runFight` result: `errors`, `warnings`. Option `strict` is per state. `modelErrors()` is only a bounded legacy mirror (strings, last 500-1000); `clearModelErrors()` empties it.
+- Input hygiene: speed is an integer 1..10 (also initiative draws), non-finite attributes / Health / armor / altitude are read as safe values with a warning, an unknown zone throws `combatant "x" is in unknown zone "y"`, dice pools are finite and 1..60 (NaN = 1, Infinity = 60, warning), Resolve is capped at its maximum and Health never below 0 after every turn / round (a group of minions with 0 Health is dead, a hand-dismissed group ends consistent and its death hook runs once).
+- `createState` mutates the objects it is given (combatants, gear `used`, map `wrecked` / breached walls) unless option `isolate: true`, which deep-clones map, combatants, challenges and hazards first. sim / advisor / adapter clone themselves.
+- `flags.hugeLike` (Size Alteration, grown): cannot be grappled, reaches elevated targets in slugfest; its Knockback / Slam immunity comes from `flags.immuneStunts`.

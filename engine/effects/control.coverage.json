@@ -1,0 +1,942 @@
+{
+ "power:Action Plan": {
+  "modelled": "full",
+  "ignored": [
+   "hearing/comms range",
+   "minions, vehicles and challenges are not buffed"
+  ],
+  "notes": "Full action REASON roll; +1 die per six to all other teammates for attack / block+dodge / all other rolls until my next turn. Teammates need not be in hearing range.",
+  "needs": [
+   "engine must add statusDice(c, roll) from statuses with data.dice to every roll (exported helper)",
+   "OFFER CONVENTION: Offer.stress is paid by the engine before run (outcome-dependent stress is paid inside run)",
+   "api.shoot / api.dodge: attack, dodge and area resolution are done by a local fallback in control.mjs (strike()), engine versions preferred if exposed"
+  ],
+  "tests": [
+   "Action Plan: sixes on REASON give allies +1 die each for attack; self excluded",
+   "Action Plan: Defend covers blocking and dodging, Misdirect all other rolls",
+   "Action Plan: failed roll does nothing; full action; utility challenge offer present"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Action Plan"
+ },
+ "power:Animal Control": {
+  "modelled": "partial",
+  "ignored": [
+   "out-of-ordinary command PRESENCE roll",
+   "animal stats",
+   "spawning animals"
+  ],
+  "notes": "Takes over animals present in state.animals (neutral/hostile animal combatants) in my zone/adjacent zone; huge excluded. No animals exist in scenarios by default; animal stats come from the creature list and are not invented.",
+  "needs": [
+   "state.animals or api.spawn(group, {owner}) for animal groups"
+  ],
+  "tests": [
+   "Animal Control: takes over animals in my zone (full action), not huge ones",
+   "Specific Animal Only: only animals of the chosen type"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Animal Control"
+ },
+ "power:Cold Control": {
+  "modelled": "full",
+  "ignored": [
+   "frost/ice terrain",
+   "water-source requirement (assumed present)",
+   "barrier ends on leaving the zone only for self (armorBonus checks flags.iceBarrierZone)"
+  ],
+  "notes": "Shooting Damage 2/3/4/5 Range 0/1..0/4; immobilise alternative; ice barrier Armor 3 (self via armorBonus, ally via status ice-barrier); max 3 barriers. [F9] the ice barrier is also offered as a quick interrupt (self or an ally in the zone). [F17] freeze works on huge creatures (no huge clause in the text). [F1] shots / freeze are blocked while immobilised (shooting flag).",
+  "needs": [
+   "engine: statusArmor(c) as an armor source for ally barriers",
+   "engine: immobilised status blocks physical actions and a break-free offer (breakFree helper exported)",
+   "api.shoot/dodge (local fallback used)"
+  ],
+  "tests": [
+   "Cold Control: basic Damage 2, Range 0/1; Major 3, 0/2; Massive 4, 0/3; Monstrous 5, 0/4",
+   "Cold Control: shot rolls AGILITY, hit deals base Damage 2",
+   "Cold Control: immobilise instead of damage; breakFree needs a STRENGTH six",
+   "Cold Control: ice barrier Armor 3, breached once by damage, up to three barriers",
+   "Cold Control: barrier on an ally is an ice-barrier status with armor 3"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Cold Control",
+  "fixes": [
+   "F1",
+   "F9",
+   "F17"
+  ],
+  "regression": "engine/effects/test-fixes.mjs"
+ },
+ "power:Darkness Control": {
+  "modelled": "full",
+  "ignored": [
+   "exit AGILITY roll is engine side",
+   "allies in the darkness are affected too (literal)"
+  ],
+  "notes": "Darkness in 1/2/3/4 zones; occupants (not me) get -2 dice to attacks and cannot attack out of the zone; statuses refreshed every round start; ends when I am broken.",
+  "needs": [
+   "engine: statusDice; status data.noAttackOutside / exitRoll"
+  ],
+  "tests": [
+   "Darkness Control: zones by level 1/2/3/4; -2 dice to attacks inside, owner unaffected",
+   "Darkness Control: basic covers one zone; Monstrous four",
+   "Darkness Control: ends when the caster is broken"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Darkness Control"
+ },
+ "power:Dimensional Travel": {
+  "modelled": "partial",
+  "ignored": [
+   "destination dimension",
+   "travelling with allies",
+   "portals",
+   "rejoining after a retreat"
+  ],
+  "notes": "Quick-action retreat (only chosen when Health <= 30%); Quick Travel interrupt auto-miss. Everything about destinations is outside the simulator.",
+  "needs": [
+   "engine: result.autoMiss on interrupts; flags.dimension === 'away' means out of play",
+   "api.removeFromPlay"
+  ],
+  "tests": [
+   "Dimensional Travel: single quick action to leave (retreat)"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Dimensional Travel"
+ },
+ "power:Earthquake": {
+  "modelled": "full",
+  "ignored": [
+   "wrecked-zone consequences are the combat core's"
+  ],
+  "notes": "Area shooting attack Damage 2/3/4/5 +2 dice over 1/2/3/4 zones, auto-wrecks them, immune self; Shockwave single target Damage+1. Multi-zone: every covered zone must be wreckable and unwrecked (literal).",
+  "needs": [
+   "api.wreckZone(zone) (falls back to map zone .wrecked = true)",
+   "api.shoot/dodge (local fallback used)"
+  ],
+  "tests": [
+   "Earthquake: basic Damage 2 with +2 dice, area, wrecks my zone; self immune",
+   "Earthquake: cannot be used in an already wrecked zone or where nothing can be wrecked",
+   "Earthquake: Major Damage 3 over two zones, Massive 4, Monstrous 5 over four",
+   "Earthquake: allies in the zone are hit too (area), enemies avoided if allies dominate"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Earthquake"
+ },
+ "power:Electricity Control": {
+  "modelled": "full",
+  "ignored": [
+   "controlling currents is utility/challenge only"
+  ],
+  "notes": "Shooting Damage 3/4/5/6 Range 0/1..0/4; armor halved; +2 dice vs conductive; stun mode; electricity assumed present unless zone env.electric === false.",
+  "needs": [
+   "api.armorOf(target) for the armor-halving (falls back to target.armor)",
+   "stunned status handled by engine"
+  ],
+  "tests": [
+   "Electricity Control: Damage 3/4/5/6 and Range 0/1..0/4",
+   "Electricity Control: Armor halved rounding up (Armor 3 -> 2): 3 damage becomes 1",
+   "Electricity Control: +2 dice against conductive (metal) targets",
+   "Electricity Control: stun if it penetrates Armor: PRESENCE roll or lose next turn",
+   "Electricity Control: no electricity when the zones say so"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Electricity Control"
+ },
+ "power:Fire Control": {
+  "modelled": "full",
+  "ignored": [
+   "zone fire spreading / dying",
+   "fire must be provided by the scenario (zone.fire)"
+  ],
+  "notes": "Shooting Damage 3/4/5/6 Range 0/1..0/4 needing fire nearby; target catches fire at Intensity = base Damage (ticked by my onRoundStart); 1 stress zone blaze Intensity 6; immune to fire.",
+  "needs": [
+   "hit.kind === 'fire' on fire damage",
+   "burning ticks: statuses with data.ticked === 'owner' must not be ticked by the engine again",
+   "zone fire hazard (entering a burning zone)"
+  ],
+  "tests": [
+   "Fire Control: Damage 3/4/5/6, Range 0/1..0/4 with fire nearby; Intensity raise 3/4/5/6",
+   "Fire Control: no shot without fire (unless Firestarter)",
+   "Fire Control: a damaged target burns with Intensity = base Damage; tick does 2 per six; ends on a no-damage tick",
+   "Fire Control: immune to fire damage; 1 stress sets the target zone ablaze at Intensity 6"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Fire Control"
+ },
+ "power:Gravity Control": {
+  "modelled": "partial",
+  "ignored": [
+   "AGILITY gate / STRENGTH movement are engine side",
+   "object weights"
+  ],
+  "notes": "Reduce: everyone in the zone floats to elevated + AGILITY gate; increase: elevated characters crash (D6 minus AGILITY sixes) + STRENGTH full-action movement. [suspicion 6] a flier (Flight / Levitation / flags.flying) is still forced to the ground by increased gravity but takes no falling damage (ch.4: some powers negate the risk of falling).",
+  "needs": [
+   "engine: statuses low-gravity / high-gravity (actionGate, moveCostsFull, moveRoll, noAerial)"
+  ],
+  "tests": [
+   "Gravity Control: reducing gravity floats everyone to elevated and gates actions with AGILITY",
+   "Gravity Control: increasing gravity crashes elevated characters (D6 minus AGILITY sixes) and makes ground movement a full STRENGTH action",
+   "Precise Control: only chosen (enemy) targets are affected"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Gravity Control",
+  "fixes": [
+   "S6"
+  ],
+  "regression": "engine/effects/test-fixes.mjs"
+ },
+ "power:Guidance": {
+  "modelled": "full",
+  "ignored": [
+   "communication range",
+   "refusal"
+  ],
+  "notes": "PRESENCE roll; each six = one other hero takes a bonus full action via api.grantAction. [F11] quick interrupt: a PRESENCE roll (one six needed) lets another hero block or dodge without spending its own action (guide pays the quick action).",
+  "needs": [],
+  "tests": [
+   "Guidance: each PRESENCE six lets one other hero take a bonus full action"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Guidance",
+  "fixes": [
+   "F11"
+  ],
+  "regression": "engine/effects/test-fixes.mjs"
+ },
+ "power:Illusion": {
+  "modelled": "full",
+  "ignored": [
+   "illusion content / revealed by attacks"
+  ],
+  "notes": "No roll for me; target passive INTUITION (-0/-1/-2/-3 dice, not pushable); failure = forfeits its next full action (reading) via status deceived. Not on huge. [F2] the INTUITION resist roll carries source 'Illusion' (Defiance +dice apply).",
+  "needs": [
+   "engine: status deceived {forfeitNextFull}"
+  ],
+  "tests": [
+   "Illusion: INTUITION penalty 0/-1/-2/-3 by level; a failed roll makes the target forfeit its next full action",
+   "Illusion: no effect on huge creatures"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Illusion",
+  "fixes": [
+   "F2"
+  ],
+  "regression": "engine/effects/test-fixes.mjs"
+ },
+ "power:Light Control": {
+  "modelled": "full",
+  "ignored": [
+   "light shaping utility"
+  ],
+  "notes": "Blinding shot Range 0/1, no damage, PRESENCE or lose next turn; ignores armor; huge and sightless immune.",
+  "needs": [
+   "engine: stunned status (skipNextTurn, noInterrupts)"
+  ],
+  "tests": [
+   "Light Control: shooting Range 0/1, no damage; hit then PRESENCE roll or miss next turn",
+   "Light Control: huge creatures and targets without vision are immune; armor has no effect"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Light Control"
+ },
+ "power:Luck Control": {
+  "modelled": "partial",
+  "ignored": [
+   "engine must consume once-statuses and honour rerollCrit"
+  ],
+  "notes": "Quick interrupt, 1 stress: +-1/2/3/4 dice on a roll (once-statuses) and crit re-roll choice (result.rerollCrit). [suspicion 2] real core: luck:ward gives an ally's own block / dodge +N dice (defense result with for + bonus); both quick actions are spent, 1 stress for the luck user.",
+  "needs": [
+   "event {type:'critical', target} interrupt; status data.dice.once; event.defender on 'attacked'"
+  ],
+  "tests": [
+   "Luck Control: +-1/2/3/4 dice by level for 1 stress, quick interrupt",
+   "Luck Control: boon for an ally on his roll; critical-injury re-roll choice"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Luck Control",
+  "fixes": [
+   "S2"
+  ],
+  "regression": "engine/effects/test-fixes.mjs"
+ },
+ "power:Magnetism Control": {
+  "modelled": "full",
+  "ignored": [
+   "weight limit / lifting"
+  ],
+  "notes": "Shooting Damage 3/4/5/6 Range 0/2..0/5 with metal around (or a metal target); immobilise; interrupt block of metal attacks with counterattack Damage 3/4/5/6 (scaled reading; block rolled with AGILITY). [F17] the pin works on huge creatures (no huge clause in the text); only Snare, Stun, Light, Sound, Mind / Animal Control, Illusion, Water push and the grapple rule exclude them.",
+  "needs": [
+   "engine: honour result.block {attr, counterDamage}",
+   "event.metal or attacker gear with metal weapons"
+  ],
+  "tests": [
+   "Magnetism Control: Damage 3/4/5/6, Range 0/2..0/5",
+   "Magnetism Control: immobilise instead of damage; no metal means no attack unless the opponent is metal",
+   "Magnetism Control: blocks metal attacks (even shots) with a quick interrupt, counterattack Damage 3"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Magnetism Control",
+  "fixes": [
+   "F17"
+  ],
+  "regression": "engine/effects/test-fixes.mjs"
+ },
+ "power:Matter Control": {
+  "modelled": "full",
+  "ignored": [
+   "versatile manipulation beyond challenge usage"
+  ],
+  "notes": "Shooting Damage 3/4/5/6 Range 0/1; 1 stress area; wreck the source zone for the terrain bonus dice when the controllable weight rating (4/6/8/10, +2 for stress) reaches the terrain's minimum STRENGTH.",
+  "needs": [
+   "api.wreckZone(zone)"
+  ],
+  "tests": [
+   "Matter Control: Damage 3/4/5/6, Range 0/1; weight 4/6/8/10",
+   "Matter Control: wrecking a street needs weight rating 6: basic pays 2 stress for +3 dice; Major pays none",
+   "Matter Control: 1 extra stress for area effect; a wrecked zone cannot be used again"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Matter Control"
+ },
+ "power:Mimicry": {
+  "modelled": "partial",
+  "ignored": [
+   "copy lasts for the fight",
+   "restoring leeched powers"
+  ],
+  "notes": "Copies a power (at most the level cap, with boosts and limits) through the registered model of the same name, or an attribute up to 6/8/10/12; keeps 1 copy (3 with Multiple Mimicry). [suspicion 9] any of the six attributes can be copied (AI weights: physical 0.8, PRESENCE 0.35, INTUITION 0.2, REASON 0.15 per point).",
+  "needs": [
+   "models of the copied powers must be registered (getModel at call time)"
+  ],
+  "tests": [
+   "Mimicry: attribute copy capped at 6 (basic), 8 (Major), 10, 12",
+   "Mimicry: copies a power at basic level, running through the borrowed model"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Mimicry",
+  "fixes": [
+   "S9"
+  ],
+  "regression": "engine/effects/test-fixes.mjs"
+ },
+ "power:Mind Control": {
+  "modelled": "partial",
+  "ignored": [
+   "command AI",
+   "outside-combat control and the break-control roll"
+  ],
+  "notes": "Opposed PRESENCE; on a win the target takes a commanded turn (api.takeTurn, else a borrowed power offer fired at its own friends) and loses its next turn. [F2] the PRESENCE resist roll carries source 'Mind Control' (Defiance +dice apply).",
+  "needs": [
+   "api.takeTurn(target, {controller}) to run a commanded turn with generic slugfest/shooting"
+  ],
+  "tests": [
+   "Mind Control: opposed PRESENCE; a win makes the target lose its next turn (status) after the commanded turn",
+   "Mind Control: not on huge creatures; controlled target fires its own power at its friends",
+   "Area Control: 1 stress per target beyond the first, one roll for me and one per target",
+   "Hypnosis: no combat offer (outside combat only)",
+   "Requires Touch: needs a successful slugfest touch first, range 0/0"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Mind Control",
+  "fixes": [
+   "F2"
+  ],
+  "regression": "engine/effects/test-fixes.mjs"
+ },
+ "power:Nullification": {
+  "modelled": "partial",
+  "ignored": [
+   "engine must honour nullified / power-negated statuses and result.negate"
+  ],
+  "notes": "Quick action ends ongoing enemy power effects (statuses with data.power/levelIdx/ownerSide/fxKey) up to my level; interrupt opposed PRESENCE negates a power use; passive powers suppressed one round (status nullified). [F2] the opposed PRESENCE roll carries source 'Nullification' (not a mind-altering power: no Defiance bonus).",
+  "needs": [
+   "event {type:'attacked', kind:'power', level, attacker} interrupts before the power roll",
+   "engine: statuses nullified / power-negated"
+  ],
+  "tests": [
+   "Nullification: interrupt opposed PRESENCE negates a basic power only at basic level",
+   "Nullification: Major/Massive/Monstrous negate up to that level",
+   "Nullification: quick action ends an enemy zone effect (darkness) when the level fits",
+   "Nullification: passive powers are suppressed until my next turn (nullified status)"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Nullification",
+  "fixes": [
+   "F2"
+  ],
+  "regression": "engine/effects/test-fixes.mjs"
+ },
+ "power:Plant Control": {
+  "modelled": "full",
+  "ignored": [
+   "growing greenery as terrain"
+  ],
+  "notes": "Slugfest (FIGHTING) Damage 3/4/5/6 at targets in the affected zones with plants (woods or env.plants); blockable; grapple version immobilises.",
+  "needs": [
+   "engine: immobilised status; zone env.plants"
+  ],
+  "tests": [
+   "Plant Control: slugfest Damage 3/4/5/6 rolled with FIGHTING, can be blocked",
+   "Plant Control: grapple immobilises without damage",
+   "Plant Control: needs plants in the target zone"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Plant Control"
+ },
+ "power:Sorcery": {
+  "modelled": "partial",
+  "ignored": [
+   "spell duration",
+   "powers lacking a model"
+  ],
+  "notes": "PRESENCE roll, 1 stress, then the borrowed power runs through its registered model at basic (or the Signature Spell level) until I am broken.",
+  "needs": [
+   "ctx.item.spells / ctx.item.signatureSpells configuration"
+  ],
+  "tests": [
+   "Sorcery: full action PRESENCE roll, success costs 1 stress and activates the borrowed power at basic level",
+   "Sorcery: failed roll blocks a retry of the same power",
+   "Sorcery: the spell ends when I am broken",
+   "Signature Spell: the chosen power is cast at Major (Massive after another pick)",
+   "Ritual Casting: no in-combat preparation"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Sorcery"
+ },
+ "power:Sound Control": {
+  "modelled": "full",
+  "ignored": [
+   "imitation, sound shaping"
+  ],
+  "notes": "Sonic burst Range 0/1, no damage, PRESENCE or lose next turn; huge and deaf immune.",
+  "needs": [
+   "engine: stunned status"
+  ],
+  "tests": [
+   "Sound Control: shooting Range 0/1, no damage, PRESENCE roll or lose next turn; huge/deaf immune"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Sound Control"
+ },
+ "power:Summoning": {
+  "modelled": "partial",
+  "ignored": [
+   "powered allies' powers",
+   "talent choice",
+   "shared perception"
+  ],
+  "notes": "Minion group of 3 (+2 per More allies), attributes 4 (+2 on FIGHTING/STRENGTH per Versatile), Resolve 6; features 1/2/3/4 by level. api.spawn if present, else pushed to state.combatants and acted through a local routine on my turn end.",
+  "needs": [
+   "api.spawn(group, {owner}) so the engine schedules summoned groups",
+   "state.combatants (array)"
+  ],
+  "tests": [
+   "Summoning: three allies, rating 4 in all attributes and Resolve 6, as one minion group",
+   "Summoning: More allies adds two; Versatile adds +2 steps to two attributes; Major gives two features",
+   "Summoning: Powered allies cost 1 stress and carry a basic power",
+   "Summoning: no new summoning while allies live; allies act on my turn (slugfest, Damage half STRENGTH)",
+   "Summoning: allies vanish when I am broken",
+   "Delayed Summoning: allies arrive at the start of my next turn"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Summoning"
+ },
+ "power:Technology Control": {
+  "modelled": "partial",
+  "ignored": [
+   "restricted-operation REASON roll",
+   "vehicle/machinery scenes"
+  ],
+  "notes": "Combat use: turns an enemy's weapon on its holder (AGILITY, weapon Damage); everything else is utility/challenge (REASON).",
+  "needs": [],
+  "tests": [
+   "Technology Control: seizes an enemy weapon and fires it with AGILITY at its Damage"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Technology Control"
+ },
+ "power:Telekinesis": {
+  "modelled": "full",
+  "ignored": [
+   "precise manipulation",
+   "Multiple Targets"
+  ],
+  "notes": "Hurl Damage 3/4/5/6 Range 0/2..0/5; AGILITY throw of an unwilling character up to 2/3/4/5 zones with barrier impacts; weight 4/6/8/10 + up to 2 steps of stress; assumed character weight 3 (huge 7). [F8] a thrown character takes the power's Damage at each barrier (-1 after the first) reduced by ITS OWN armor (Knockback stunt rules); barrier Armor only stops it.",
+  "needs": [
+   "target.weight (optional)",
+   "state.map for throws"
+  ],
+  "tests": [
+   "Telekinesis: hurl Damage 3/4/5/6, Range 0/2..0/5; move 2/3/4/5 zones; weight 4/6/8/10",
+   "Telekinesis: throwing an unwilling character is an AGILITY roll the target may dodge; moves it up to the level's zones",
+   "Telekinesis: a thrown character crashing through barriers takes the power's Damage per impact reduced by ITS OWN armor, not the barrier's (wall Armor 3, Major Damage 4)",
+   "Telekinesis: weight limit can be raised 2 steps for an equal amount of stress, no more",
+   "Multiple Targets: not simulated"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Telekinesis",
+  "fixes": [
+   "F8"
+  ],
+  "regression": "engine/effects/test-fixes.mjs"
+ },
+ "power:Water Control": {
+  "modelled": "full",
+  "ignored": [
+   "flooding/draining as terrain",
+   "Knockback stunt"
+  ],
+  "notes": "Shooting Damage 1/3/4/5 Range 0/1; 1 stress area; alternative: move target to an adjacent zone; Knockback stunt not used.",
+  "needs": [],
+  "tests": [
+   "Water Control: Damage 1/3/4/5, Range 0/1",
+   "Water Control: 1 stress for area; alternative: move the target to an adjacent zone instead of damage",
+   "Wellspring: own water for 1 stress when no water is around",
+   "Submersion: only while fully submerged"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Water Control"
+ },
+ "power:Weather Control": {
+  "modelled": "full",
+  "ignored": [
+   "weather changes"
+  ],
+  "notes": "Weather shot Damage 3/4/5/6 Range 0/1..0/4 (basic read from the Major pattern: the book text of the basic attack is cut off); storm over 1/2/3/4 zones: -3 dice to shooting, movement a full STRENGTH action; ends when I am broken. [F20] Cyclone: the caster picks the adjacent zone a character is thrown into (enemies away from me and my friends, friends close to me).",
+  "needs": [
+   "engine: status storm data.moveCostsFull / moveRoll / shootingDice"
+  ],
+  "tests": [
+   "Weather Control: lightning Damage 3/4/5/6, Range 0/1..0/4",
+   "Weather Control: storm = -3 dice to shooting, movement a full STRENGTH action, covers 1/2/3/4 zones, I am unaffected",
+   "Weather Control: storm ends when I am broken",
+   "Hurricane: weather shot with area effect for 1 stress",
+   "Cyclone: the storm zone is wrecked and everyone inside rolls STRENGTH or is thrown out",
+   "Air Control Only: no general weather change (Tame the Weather excluded)"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Weather Control",
+  "fixes": [
+   "F20"
+  ],
+  "regression": "engine/effects/test-fixes.mjs"
+ },
+ "boost:Animal Mindlink": {
+  "modelled": "none",
+  "ignored": [
+   "Communication only."
+  ],
+  "notes": "Communication only.",
+  "needs": [],
+  "tests": [],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Animal Control (boost Animal Mindlink)"
+ },
+ "boost:Ice Armor": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Armor 2 for the scene (quick/interrupt).",
+  "needs": [],
+  "tests": [
+   "Ice Armor: Armor 2 for the scene as a quick action"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Cold Control (boost Ice Armor)"
+ },
+ "boost:Ice Slide": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Move up to 2 zones (4 for 1 stress) as quick or full.",
+  "needs": [],
+  "tests": [
+   "Ice Slide: 2 zones in a quick or full action, 4 zones for 1 stress"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Cold Control (boost Ice Slide)"
+ },
+ "boost:Dreadful Darkness": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "2 stress per turn on those in the darkness minus INTUITION sixes.",
+  "needs": [],
+  "tests": [
+   "Dreadful Darkness: 2 stress per turn minus INTUITION sixes"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Darkness Control (boost Dreadful Darkness)"
+ },
+ "boost:Additional Travelers": {
+  "modelled": "none",
+  "ignored": [
+   "Not simulated."
+  ],
+  "notes": "Not simulated.",
+  "needs": [],
+  "tests": [],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Dimensional Travel (boost Additional Travelers)"
+ },
+ "boost:Quick Travel": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "1 stress quick interrupt auto-miss.",
+  "needs": [],
+  "tests": [
+   "Quick Travel: 1 stress quick interrupt, the attack misses automatically; back on next turn costing a quick action"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Dimensional Travel (boost Quick Travel)"
+ },
+ "boost:Create Portals": {
+  "modelled": "none",
+  "ignored": [
+   "Not simulated."
+  ],
+  "notes": "Not simulated.",
+  "needs": [],
+  "tests": [],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Dimensional Travel (boost Create Portals)"
+ },
+ "boost:Shockwave": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Single target Damage +1, no wrecking.",
+  "needs": [],
+  "tests": [
+   "Shockwave: one target, base Damage +1 (basic 3), zone not wrecked, needs wreckable zones between"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Earthquake (boost Shockwave)"
+ },
+ "boost:Earth Drift": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Move 2 zones (4 for 1 stress).",
+  "needs": [],
+  "tests": [
+   "Earth Drift: move 2 zones as quick or full, 4 zones for 1 stress"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Earthquake (boost Earth Drift)"
+ },
+ "boost:Discharge": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Stress on a hit adds damage after Double Damage (AI spends 3).",
+  "needs": [],
+  "tests": [
+   "Discharge: stress on a hit adds that much damage after Double Damage"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Electricity Control (boost Discharge)"
+ },
+ "boost:Body Battery": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "3 Resolve per six.",
+  "needs": [],
+  "tests": [
+   "Body Battery: 3 Resolve per six, can exceed max"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Electricity Control (boost Body Battery)"
+ },
+ "boost:Conflagration": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Area effect for 1 stress.",
+  "needs": [],
+  "tests": [
+   "Conflagration: fire shot with area effect for 1 stress"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Fire Control (boost Conflagration)"
+ },
+ "boost:Firestarter": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Own fire / Intensity 6 blaze.",
+  "needs": [],
+  "tests": [
+   "Firestarter: Intensity 6 blaze in my zone without any existing fire"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Fire Control (boost Firestarter)"
+ },
+ "boost:Precise Control": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Choose targets: allies skipped.",
+  "needs": [],
+  "tests": [
+   "Precise Control: only chosen (enemy) targets are affected"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Gravity Control (boost Precise Control)"
+ },
+ "boost:Area Projection": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Any number of targets for 1 stress.",
+  "needs": [],
+  "tests": [
+   "Area Projection: 1 stress, every target in my zone or an adjacent zone"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Illusion (boost Area Projection)"
+ },
+ "boost:Terrifying Illusions": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "3 stress minus sixes, no sixes = lose turn.",
+  "needs": [],
+  "tests": [
+   "Terrifying Illusions: 3 stress minus INTUITION sixes; no sixes also loses the next turn"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Illusion (boost Terrifying Illusions)"
+ },
+ "boost:Remote Projection": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Any distance for 1 stress.",
+  "needs": [],
+  "tests": [
+   "Remote Projection: 1 stress, any distance"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Illusion (boost Remote Projection)"
+ },
+ "boost:Dream Projection": {
+  "modelled": "none",
+  "ignored": [
+   "No fight effect."
+  ],
+  "notes": "No fight effect.",
+  "needs": [],
+  "tests": [],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Illusion (boost Dream Projection)"
+ },
+ "boost:Burst Effect (Light Control)": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Area blinding burst for 1 stress.",
+  "needs": [],
+  "tests": [
+   "Burst Effect (Light Control): 1 stress area effect blinding everyone in the zone"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Light Control (boost Burst Effect (Light Control))"
+ },
+ "boost:Multiple Mimicry": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Three copies.",
+  "needs": [],
+  "tests": [
+   "Multiple Mimicry: three copies at once instead of one"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Mimicry (boost Multiple Mimicry)"
+ },
+ "boost:Power Leech": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Touch first; target loses power / attribute halved.",
+  "needs": [],
+  "tests": [
+   "Power Leech: touch roll first; target attribute is halved rounding up"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Mimicry (boost Power Leech)"
+ },
+ "boost:Area Control": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "1 stress per extra target.",
+  "needs": [],
+  "tests": [
+   "Area Control: 1 stress per target beyond the first, one roll for me and one per target"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Mind Control (boost Area Control)"
+ },
+ "boost:Massive Growth": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Area plant attack for 1 stress.",
+  "needs": [],
+  "tests": [
+   "Massive Growth: area effect for 1 stress"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Plant Control (boost Massive Growth)"
+ },
+ "boost:Lifeseed": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Plants appear in my zone for 1 stress.",
+  "needs": [],
+  "tests": [
+   "Lifeseed: 1 stress quick action creates plants in my zone"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Plant Control (boost Lifeseed)"
+ },
+ "boost:Signature Spell": {
+  "modelled": "partial",
+  "ignored": [],
+  "notes": "Level of the chosen spell via ctx.item.signatureSpells (the boost itself carries no power name).",
+  "needs": [],
+  "tests": [
+   "Signature Spell: the chosen power is cast at Major (Massive after another pick)"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Sorcery (boost Signature Spell)"
+ },
+ "boost:Sonic Boom": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Area sonic burst for 1 stress.",
+  "needs": [],
+  "tests": [
+   "Sonic Boom: 1 stress area effect"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Sound Control (boost Sonic Boom)"
+ },
+ "boost:Sonar": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Immune to Darkness Control.",
+  "needs": [],
+  "tests": [
+   "Sonar: perceives in darkness, immune to Darkness Control"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Sound Control (boost Sonar)"
+ },
+ "boost:Multiple Targets": {
+  "modelled": "none",
+  "ignored": [
+   "Not simulated."
+  ],
+  "notes": "Not simulated.",
+  "needs": [],
+  "tests": [],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Telekinesis (boost Multiple Targets)"
+ },
+ "boost:Wellspring": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Own water for 1 stress.",
+  "needs": [],
+  "tests": [
+   "Wellspring: own water for 1 stress when no water is around"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Water Control (boost Wellspring)"
+ },
+ "boost:Hurricane": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Area weather shot for 1 stress.",
+  "needs": [],
+  "tests": [
+   "Hurricane: weather shot with area effect for 1 stress"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Weather Control (boost Hurricane)"
+ },
+ "boost:Cyclone": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Storm wrecks zones, STRENGTH or thrown out. [F20] thrown characters go to the zone the caster would choose (cycloneDest), not the first neighbour.",
+  "needs": [],
+  "tests": [
+   "Cyclone: the storm zone is wrecked and everyone inside rolls STRENGTH or is thrown out"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Weather Control (boost Cyclone)",
+  "fixes": [
+   "F20"
+  ],
+  "regression": "engine/effects/test-fixes.mjs"
+ },
+ "limit:Specific Animal Only": {
+  "modelled": "partial",
+  "ignored": [],
+  "notes": "Animal type filter.",
+  "needs": [],
+  "tests": [
+   "Specific Animal Only: only animals of the chosen type"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Animal Control (limit Specific Animal Only)"
+ },
+ "limit:Parallel Dimensions Only": {
+  "modelled": "none",
+  "ignored": [
+   "Destination restriction only."
+  ],
+  "notes": "Destination restriction only.",
+  "needs": [],
+  "tests": [],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Dimensional Travel (limit Parallel Dimensions Only)"
+ },
+ "limit:Specific Dimension": {
+  "modelled": "none",
+  "ignored": [
+   "Destination restriction only."
+  ],
+  "notes": "Destination restriction only.",
+  "needs": [],
+  "tests": [],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Dimensional Travel (limit Specific Dimension)"
+ },
+ "limit:Destructive Flames": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "No extinguishing.",
+  "needs": [],
+  "tests": [
+   "Destructive Flames: cannot extinguish fire"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Fire Control (limit Destructive Flames)"
+ },
+ "limit:Good Luck Only": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Only +dice, lower crit.",
+  "needs": [],
+  "tests": [
+   "Good Luck Only: only adds dice; crit re-roll takes the lower roll"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Luck Control (limit Good Luck Only)"
+ },
+ "limit:Bad Luck Only": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Only -dice, higher crit.",
+  "needs": [],
+  "tests": [
+   "Bad Luck Only: only removes dice; crit re-roll takes the higher roll"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Luck Control (limit Bad Luck Only)"
+ },
+ "limit:Specific Matter": {
+  "modelled": "partial",
+  "ignored": [],
+  "notes": "Only matter of one type (not enforced by default).",
+  "needs": [],
+  "tests": [
+   "Specific Matter: partial, no fight effect"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Matter Control (limit Specific Matter)"
+ },
+ "limit:Hypnosis": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "No combat use.",
+  "needs": [],
+  "tests": [
+   "Hypnosis: no combat offer (outside combat only)"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Mind Control (limit Hypnosis)"
+ },
+ "limit:Requires Touch": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Slugfest touch first.",
+  "needs": [],
+  "tests": [
+   "Requires Touch: needs a successful slugfest touch first, range 0/0"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Mind Control (limit Requires Touch)"
+ },
+ "limit:Ritual Casting": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "No in-combat preparation.",
+  "needs": [],
+  "tests": [
+   "Ritual Casting: no in-combat preparation"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Sorcery (limit Ritual Casting)"
+ },
+ "limit:Delayed Summoning": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Arrive next turn.",
+  "needs": [],
+  "tests": [
+   "Delayed Summoning: allies arrive at the start of my next turn"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Summoning (limit Delayed Summoning)"
+ },
+ "limit:Submersion": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "Only while submerged.",
+  "needs": [],
+  "tests": [
+   "Submersion: only while fully submerged"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Water Control (limit Submersion)"
+ },
+ "limit:Air Control Only": {
+  "modelled": "full",
+  "ignored": [],
+  "notes": "No general weather change.",
+  "needs": [],
+  "tests": [
+   "Air Control Only: no general weather change (Tame the Weather excluded)"
+  ],
+  "scenario": "engine/test-scenarios-ad-control.mjs section power:Weather Control (limit Air Control Only)"
+ }
+}
