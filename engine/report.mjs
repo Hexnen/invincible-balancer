@@ -28,7 +28,7 @@ const ADV_TEXT = {
   clear: { pl: "Wyraźna przewaga", en: "Clear advantage" },
   overwhelming: { pl: "Przytłaczająca przewaga", en: "Overwhelming advantage" },
 };
-const SIDE_PL = { friendly: "bohaterów", enemy: "przeciwników" }, SIDE_EN = { friendly: "the heroes", enemy: "the enemies" };
+const SIDE_PL = { friendly: "bohaterów", enemy: "wrogów" }, SIDE_EN = { friendly: "the heroes", enemy: "the enemies" };
 
 function advText(label) {
   const t = ADV_TEXT[label.level];

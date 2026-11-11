@@ -17,7 +17,10 @@ import { sanitizeInput, normalizeBand } from "./sanitize.mjs";
 
 export const BANDS = { balanced: [0.40, 0.60], hard: [0.25, 0.40], easy: [0.70, 0.85] };
 const LEVELS = ["basic", "major", "massive", "monstrous"];
-const ATTR_PL = { fighting: "WALKA", agility: "ZRĘCZNOŚĆ", strength: "SIŁA", reason: "ROZUM", intuition: "INTUICJA", presence: "OBECNOŚĆ" };
+/* Polish game terms follow the glossary of invincible-plus-ultra (dev/glossary-pl.md there); dev/glossary.test.mjs pins them. */
+const ATTR_PL = { fighting: "Walka", agility: "Zwinność", strength: "Siła", reason: "Rozum", intuition: "Intuicja", presence: "Prezencja" };
+const LEVEL_PL = { basic: "Podstawowy", major: "Większy", massive: "Potężny", monstrous: "Monstrualny" };
+const LEVEL_EN = { basic: "Basic", major: "Major", massive: "Massive", monstrous: "Monstrous" };
 const ATTR_EN = { fighting: "FIGHTING", agility: "AGILITY", strength: "STRENGTH", reason: "REASON", intuition: "INTUITION", presence: "PRESENCE" };
 
 const clone = (x) => { try { return structuredClone(x); } catch { return JSON.parse(JSON.stringify(x)); } };
@@ -49,7 +52,7 @@ function chKey(c, i) { return c.id ?? `__challenge${i ? i + 1 : ""}`; }
 function chOf(inp, key) { const l = chList(inp); return (key != null ? l.find((c, i) => chKey(c, i) === key) : l.find(workable) ?? l[0]) ?? null; }
 function syncChallenge(inp) { if (Array.isArray(inp.challenges)) inp.challenge = inp.challenges.find(workable) ?? null; }
 const chName = (inp, c) => (chList(inp).length > 1 ? ` «${c.name ?? c.id}»` : "");
-const chSide = (c) => (c.side === "enemy" ? { pl: " przeciwnika", en: " (enemy side)" } : { pl: "", en: "" });
+const chSide = (c) => (c.side === "enemy" ? { pl: " (po stronie wrogów)", en: " (enemy side)" } : { pl: "", en: "" });
 
 /* ------------------------------------------------------------------ edits ------------------------------------------------------------------ */
 
@@ -101,7 +104,7 @@ function enumerateEdits(input, { editSide = "enemy", maxEnemies = 10, maxChallen
     for (const by of [-6, -4, -3, -2, -1, 1, 2, 3, 4, 6, 8]) {
       if (n0 + by < 1) continue;
       out.push({ type: "minions", id: g.id, by, cost: Math.abs(by) * 0.4,
-        text: by > 0 ? { pl: `Dodaj ${by} ${plN(by, "pachołka", "pachołki", "pachołków")} do grupy ${nm(g)}`, en: `Add ${by} minion${by === 1 ? "" : "s"} to ${nm(g)}` } : { pl: `Usuń ${-by} ${plN(-by, "pachołka", "pachołki", "pachołków")} z grupy ${nm(g)}`, en: `Remove ${-by} minion${-by === 1 ? "" : "s"} from ${nm(g)}` } });
+        text: by > 0 ? { pl: `Dodaj ${by} ${plN(by, "sługusa", "sługusy", "sługusów")} do grupy ${nm(g)}`, en: `Add ${by} minion${by === 1 ? "" : "s"} to ${nm(g)}` } : { pl: `Usuń ${-by} ${plN(-by, "sługusa", "sługusy", "sługusów")} z grupy ${nm(g)}`, en: `Remove ${-by} minion${-by === 1 ? "" : "s"} from ${nm(g)}` } });
     }
   }
   for (const c of npcs) {
@@ -111,7 +114,7 @@ function enumerateEdits(input, { editSide = "enemy", maxEnemies = 10, maxChallen
       const v = c.attrs?.[attr] ?? 0;
       if (v + by < 1 || v + by > 12) continue;
       out.push({ type: "attr", id: c.id, attr, by, cost: 1,
-        text: { pl: `${by > 0 ? "Podnieś" : "Obniż"} ${ATTR_PL[attr]} u: ${nm(c)} o 1 (${v} -> ${v + by})`, en: `${by > 0 ? "Raise" : "Lower"} ${nm(c)}'s ${ATTR_EN[attr]} by 1 (${v} -> ${v + by})` } });
+        text: { pl: `${by > 0 ? "Podnieś" : "Obniż"} atrybut ${ATTR_PL[attr]} u: ${nm(c)} o 1 (${v} -> ${v + by})`, en: `${by > 0 ? "Raise" : "Lower"} ${nm(c)}'s ${ATTR_EN[attr]} by 1 (${v} -> ${v + by})` } });
     }
     for (const by of [-1, 1]) {
       const a = c.armor ?? 0;
@@ -128,7 +131,7 @@ function enumerateEdits(input, { editSide = "enemy", maxEnemies = 10, maxChallen
         const j = i + by;
         if (j < 0 || j >= LEVELS.length) continue;
         out.push({ type: "power", id: c.id, power: p.name, by, cost: 1.5,
-          text: { pl: `${by > 0 ? "Podnieś" : "Obniż"} moc ${p.name} u: ${nm(c)} (${LEVELS[i]} -> ${LEVELS[j]})`, en: `${by > 0 ? "Raise" : "Lower"} ${nm(c)}'s ${p.name} (${LEVELS[i]} -> ${LEVELS[j]})` } });
+          text: { pl: `${by > 0 ? "Podnieś" : "Obniż"} moc ${p.name} u: ${nm(c)} (${LEVEL_PL[LEVELS[i]]} -> ${LEVEL_PL[LEVELS[j]]})`, en: `${by > 0 ? "Raise" : "Lower"} ${nm(c)}'s ${p.name} (${LEVEL_EN[LEVELS[i]]} -> ${LEVEL_EN[LEVELS[j]]})` } });
       }
     }
   }
@@ -144,7 +147,7 @@ function enumerateEdits(input, { editSide = "enemy", maxEnemies = 10, maxChallen
     for (const by of [-6, -4, -3, -2, -1, 1, 2, 3, 4, 6, 8]) {
       const cr = ch.maxCr ?? ch.cr;
       if (cr + by < 1) continue;
-      out.push({ type: "cr", challenge: key, by, cost: 0.8, text: { pl: `${by > 0 ? "Podnieś" : "Obniż"} Poziom Trudności wyzwania${tag}${sd.pl} o ${Math.abs(by)} (CR ${cr} -> ${cr + by})`, en: `${by > 0 ? "Raise" : "Lower"} the challenge rating${tag}${sd.en} by ${Math.abs(by)} (CR ${cr} -> ${cr + by})` } });
+      out.push({ type: "cr", challenge: key, by, cost: 0.8, text: { pl: `${by > 0 ? "Podnieś" : "Obniż"} SW wyzwania${tag}${sd.pl} o ${Math.abs(by)} (SW ${cr} -> ${cr + by})`, en: `${by > 0 ? "Raise" : "Lower"} the challenge rating${tag}${sd.en} by ${Math.abs(by)} (CR ${cr} -> ${cr + by})` } });
     }
     if (chs.filter(workable).length < maxChallenges) out.push({ type: "addChallenge", challenge: key, by: 1, cost: 3, text: { pl: `Dodaj kolejne wyzwanie: kopia${tag}`, en: `Add another challenge: a copy of${tag || " it"}` } });
     const others = chs.some((x, j) => j !== i && workable(x) && x.side !== "enemy" && x.required !== false), foes = input.combatants.some((c) => c.side === "enemy" && c.kind !== "challenge" && !c.dead && !c.flags?.ko && !c.flags?.fled);
@@ -173,15 +176,15 @@ export function describe(orig, e) {
   const nm = c ? (c.name ?? c.id) : "";
   const up = e.by > 0, n = Math.abs(e.by);
   switch (e.type) {
-    case "minions": return up ? { pl: `Dodaj ${n} ${plN(n, "pachołka", "pachołki", "pachołków")} do grupy ${nm}`, en: `Add ${n} minion${n === 1 ? "" : "s"} to ${nm}` } : { pl: `Usuń ${n} ${plN(n, "pachołka", "pachołki", "pachołków")} z grupy ${nm}`, en: `Remove ${n} minion${n === 1 ? "" : "s"} from ${nm}` };
+    case "minions": return up ? { pl: `Dodaj ${n} ${plN(n, "sługusa", "sługusy", "sługusów")} do grupy ${nm}`, en: `Add ${n} minion${n === 1 ? "" : "s"} to ${nm}` } : { pl: `Usuń ${n} ${plN(n, "sługusa", "sługusy", "sługusów")} z grupy ${nm}`, en: `Remove ${n} minion${n === 1 ? "" : "s"} from ${nm}` };
     case "addFighter": return n === 1 ? { pl: `Dodaj kolejnego: ${nm} (kopia)`, en: `Add another ${nm} (copy)` } : { pl: `Dodaj ${n} ${plN(n, "kopię", "kopie", "kopii")}: ${nm}`, en: `Add ${n} more copies of ${nm}` };
     case "removeFighter": return { pl: `Usuń: ${nm}`, en: `Remove ${nm}` };
-    case "attr": { const v = c.attrs[e.attr]; return { pl: `${up ? "Podnieś" : "Obniż"} ${ATTR_PL[e.attr]} u: ${nm} o ${n} (${v} -> ${v + e.by})`, en: `${up ? "Raise" : "Lower"} ${nm}'s ${ATTR_EN[e.attr]} by ${n} (${v} -> ${v + e.by})` }; }
+    case "attr": { const v = c.attrs[e.attr]; return { pl: `${up ? "Podnieś" : "Obniż"} atrybut ${ATTR_PL[e.attr]} u: ${nm} o ${n} (${v} -> ${v + e.by})`, en: `${up ? "Raise" : "Lower"} ${nm}'s ${ATTR_EN[e.attr]} by ${n} (${v} -> ${v + e.by})` }; }
     case "armor": { const a = c.armor ?? 0; return { pl: `${up ? "Dodaj" : "Zabierz"} ${n} Pancerza u: ${nm} (${a} -> ${a + e.by})`, en: `${up ? "Add" : "Remove"} ${n} Armor ${up ? "to" : "from"} ${nm} (${a} -> ${a + e.by})` }; }
     case "health": return { pl: `${up ? "Dodaj" : "Odejmij"} ${n} Zdrowia u: ${nm}`, en: `${up ? "Add" : "Remove"} ${n} Health ${up ? "to" : "from"} ${nm}` };
     case "power": { const p = c.powers.find((q) => q.name === e.power); const i = LEVELS.indexOf(p.level ?? "basic"); const j = Math.max(0, Math.min(LEVELS.length - 1, i + e.by)); return { pl: `${up ? "Podnieś" : "Obniż"} moc ${e.power} u: ${nm} (${LEVELS[i]} -> ${LEVELS[j]})`, en: `${up ? "Raise" : "Lower"} ${nm}'s ${e.power} (${LEVELS[i]} -> ${LEVELS[j]})` }; }
     case "timeLimit": { const ch = chOf(orig, e.challenge), tag = chName(orig, ch), sd = chSide(ch); return { pl: `${up ? "Wydłuż" : "Skróć"} limit czasu wyzwania${tag}${sd.pl} o ${n} (${ch.timeLimit} -> ${ch.timeLimit + e.by} rund)`, en: `${up ? "Lengthen" : "Shorten"} the time limit of the challenge${tag}${sd.en} by ${n} (${ch.timeLimit} -> ${ch.timeLimit + e.by} rounds)` }; }
-    case "cr": { const ch = chOf(orig, e.challenge), tag = chName(orig, ch), sd = chSide(ch), cr = ch.maxCr ?? ch.cr; return { pl: `${up ? "Podnieś" : "Obniż"} Poziom Trudności wyzwania${tag}${sd.pl} o ${n} (CR ${cr} -> ${cr + e.by})`, en: `${up ? "Raise" : "Lower"} the challenge rating${tag}${sd.en} by ${n} (CR ${cr} -> ${cr + e.by})` }; }
+    case "cr": { const ch = chOf(orig, e.challenge), tag = chName(orig, ch), sd = chSide(ch), cr = ch.maxCr ?? ch.cr; return { pl: `${up ? "Podnieś" : "Obniż"} SW wyzwania${tag}${sd.pl} o ${n} (SW ${cr} -> ${cr + e.by})`, en: `${up ? "Raise" : "Lower"} the challenge rating${tag}${sd.en} by ${n} (CR ${cr} -> ${cr + e.by})` }; }
     case "addChallenge": { const ch = chOf(orig, e.challenge), tag = chName(orig, ch); return n === 1 ? { pl: `Dodaj kolejne wyzwanie: kopia${tag}`, en: `Add another challenge: a copy of${tag || " it"}` } : { pl: `Dodaj ${n} ${plN(n, "kopię", "kopie", "kopii")} wyzwania${tag}`, en: `Add ${n} more copies of the challenge${tag}` }; }
     case "removeChallenge": { const ch = chOf(orig, e.challenge), tag = chName(orig, ch); return { pl: `Usuń wyzwanie${tag}`, en: `Remove the challenge${tag}` }; }
     default: return { pl: e.type, en: e.type };
@@ -261,9 +264,9 @@ function reasonOf(base, after, edits, band, mode, model0, model1) {
   const why = { pl: "", en: "" };
   const e0 = edits[0];
   const worse = base.win > band[1];
-  if (worse) { why.pl = "Starcie jest zbyt łatwe dla bohaterów, więc wzmacniamy stronę przeciwnika. "; why.en = "The fight is too easy for the heroes, so the opposition is strengthened. "; }
-  else if (base.win < band[0]) { why.pl = "Starcie jest zbyt trudne dla bohaterów, więc osłabiamy stronę przeciwnika. "; why.en = "The fight is too hard for the heroes, so the opposition is weakened. "; }
-  else { why.pl = "Starcie mieści się w paśmie; to zmiana w stronę wybranego poziomu trudności. "; why.en = "The fight is already inside the band; this nudges it toward the chosen difficulty. "; }
+  if (worse) { why.pl = "Starcie jest zbyt łatwe dla bohaterów, więc wzmacniamy stronę wrogów. "; why.en = "The fight is too easy for the heroes, so the opposition is strengthened. "; }
+  else if (base.win < band[0]) { why.pl = "Starcie jest zbyt trudne dla bohaterów, więc osłabiamy stronę wrogów. "; why.en = "The fight is too hard for the heroes, so the opposition is weakened. "; }
+  else { why.pl = "Starcie mieści się w docelowym przedziale; to zmiana w stronę wybranej trudności. "; why.en = "The fight is already inside the band; this nudges it toward the chosen difficulty. "; }
   const rd = Math.round((after.rounds - base.rounds) * 10) / 10 || 0;   // no "-0.0"
   const tail = { pl: ` Przewidywana długość walki: ${dc(after.rounds)} rundy (${rd >= 0 ? "+" : ""}${dc(rd)}).`, en: ` Expected length: ${after.rounds.toFixed(1)} rounds (${rd >= 0 ? "+" : ""}${rd.toFixed(1)}).` };
   void dir; void e0; void ruleOf; void model0; void model1; void inBand;
@@ -358,7 +361,7 @@ export function advise(opts) {
     if (SINK.errors.size) warnings.push(`effect models failed in ${SINK.errorRuns} of ${SINK.runs} simulated fights (${[...SINK.errors.keys()].slice(0, 3).join("; ")}): the numbers are computed without those effects`);
     res.stats = { ms: res.elapsedMs, candidates: nCand, simulated: nSim, runs: nRuns, cached: nCached, steps, bias: round3(base.win - m0.pWin), budgetMs, errorRuns: SINK.errorRuns }; report("done", { partial, final: true, suggestions: res.suggestions.map((x, i) => ({ ...x, rank: i + 1, provisional: false })) }); return res; };
   if (modelOnly) { res.reason = { code: "too-large-for-budget", pl: `Starcie jest zbyt duże na budżet ${Math.round(budgetMs)} ms: pokazano tylko szybką ocenę modelu, bez symulacji i bez sugestii.`, en: `The encounter is too large for a ${Math.round(budgetMs)} ms budget: only the fast model's estimate is shown, no simulation and no suggestions.` }; return finish(); }
-  if (!input.combatants.some(heroCanAct)) { res.reason = { code: "no-heroes", pl: "Brak bohatera zdolnego do walki: edycje po stronie przeciwnika niczego nie zmienią.", en: "No hero is able to act: edits on the enemy side cannot change the outcome." }; return finish(); }
+  if (!input.combatants.some(heroCanAct)) { res.reason = { code: "no-heroes", pl: "Brak bohatera zdolnego do walki: zmiany po stronie wrogów niczego nie zmienią.", en: "No hero is able to act: edits on the enemy side cannot change the outcome." }; return finish(); }
   if (res.baseline.inBand && !opts.alwaysSuggest) return finish();
 
   const cache = new Map();        // edit-set key -> entry: the same combination is never simulated twice

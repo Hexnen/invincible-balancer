@@ -293,7 +293,7 @@ const multiEnc = () => ({ map: line(), combatants: [
 {
   const inp = hard();
   const pl = (by) => describe(inp, { type: "minions", id: "Thugs", by }).pl;
-  ok(/1 pachołka /.test(pl(1)) && /3 pachołki /.test(pl(3)) && /5 pachołków /.test(pl(5)) && /12 pachołków /.test(pl(12)) && /22 pachołki /.test(pl(22)), "Polish plurals of minions: 1 pachołka, 3 pachołki, 5 / 12 pachołków, 22 pachołki");
+  ok(/1 sługusa /.test(pl(1)) && /3 sługusy /.test(pl(3)) && /5 sługusów /.test(pl(5)) && /12 sługusów /.test(pl(12)) && /22 sługusy /.test(pl(22)), "Polish plurals of minions: 1 sługusa, 3 sługusy, 5 / 12 sługusów, 22 sługusy");
   ok(/2 kopie:/.test(describe(inp, { type: "addFighter", id: "Villain", by: 2 }).pl) && /5 kopii:/.test(describe(inp, { type: "addFighter", id: "Villain", by: 5 }).pl), "Polish plurals of copies");
 }
 
