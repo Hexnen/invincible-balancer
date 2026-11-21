@@ -343,6 +343,20 @@ ok(ctx.problem.includes("friendly"), `problem notice: ${ctx.problem}`);
 await app.close();
 ok(EncounterBalancerApp.instance === null && hooks.size === 0, "close removes hooks and the instance");
 {
+  // closing mid-run, then rendering the SAME instance again (api.open() during the close animation): the window must come back idle, not stuck busy
+  const a2 = new EncounterBalancerApp();
+  await a2._preFirstRender({}, {}); a2._onFirstRender({}, {});
+  canvas.scene.tokens = [tk("t1", heroes[0], 6, 1, 0), tk("t2", npc, 4, -1, 400)];
+  store.runs = 20000;
+  const pr = a2.evaluate();
+  await new Promise((r) => setTimeout(r, 300));
+  const wasBusy = a2.busy;
+  await a2.close(); await pr;
+  const c2 = await a2._prepareContext({});
+  ok(wasBusy && !a2.busy && c2.ctl.evaluate.hidden === false && c2.ctl.cancel.hidden === true && !c2.stages.some((x) => x.active), "a window closed mid-run comes back idle when the same instance renders again");
+  store.runs = 200;
+}
+{
   // (2) module.mjs: concurrent open() / toggle() share ONE window; non-GM api calls refuse
   const warns = [];
   globalThis.ui = { notifications: { warn: (m) => warns.push(m) } };

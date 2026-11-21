@@ -89,6 +89,14 @@ export class EncounterBalancerApp extends HandlebarsApplicationMixin(Application
   }
   async _onClose(options) {
     this.#runId++; this.#cancelled = true; clearTimeout(this.#timer); this.#closeScaleDlg();
+    /* the run in progress is abandoned (its id is stale, so it never reaches #finish): leave the instance idle, because ApplicationV2 can render this same
+       instance again (api.open() during the close animation queues a render behind the close), and a phase stuck on "sim" would keep Stop shown and Evaluate hidden forever */
+    if (this.busy) {
+      this.#phase = "done";
+      for (const k of STAGES) { if (this.#stages[k] === "active") this.#stages[k] = "stopped"; else if (this.#stages[k] === "pending") this.#stages[k] = "skipped"; }
+      if (this.#adviceState === "running") { this.#adviceState = "stopped"; this.#adviceLive = ""; }
+      this.#prog = { pct: this.#prog.pct ?? 0, text: t("IB.Progress.stopped") };
+    }
     for (const [name, id] of this.#hooks) Hooks.off(name, id);
     this.#hooks = [];
     if (EncounterBalancerApp.instance === this) EncounterBalancerApp.instance = null;
