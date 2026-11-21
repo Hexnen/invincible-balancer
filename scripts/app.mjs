@@ -51,7 +51,7 @@ export class EncounterBalancerApp extends HandlebarsApplicationMixin(Application
   #phase = "idle"; #runId = 0; #cancelled = false; #error = null; #warnings = []; #chDefs = new Map();
   #prog = { pct: 0, text: "" }; #stages = {}; #stageT = {};
   #advT0 = 0; #advLast = null; #adviceState = "idle"; #advicePartial = false; #adviceBudget = 0; #adviceElapsed = 0; #adviceLive = ""; #adviceFound = [];
-  #hooks = []; #relevance = null; #focusSetting = null; #runsTarget = 0; #sizeNote = ""; #adviceFiltered = 0; #scaleDlg = null; #adviceBase = null; #resultScene = null; #dirty = false; #timer = 0; #settingsOpen = false; #announce = ""; #copyNote = ""; #lastAction = "evaluate"; #focusKey = null;
+  #hooks = []; #relevance = null; #focusSetting = null; #runsTarget = 0; #sizeNote = ""; #adviceFiltered = 0; #scaleDlg = null; #adviceBase = null; #resultScene = null; #dirty = false; #timer = 0; #settingsOpen = false; #announce = ""; #copyNote = ""; #lastAction = "evaluate"; #focusKey = null; #draft = null;
 
   static async #onEvaluate() { return this.evaluate(); }
   static async #onAdvise() { return this.advise(); }
@@ -632,13 +632,26 @@ export class EncounterBalancerApp extends HandlebarsApplicationMixin(Application
     return "";
   }
 
+  /* a number being typed in the panel (no change event yet) must survive a re-render caused by something else (a token moved, a run ended): Foundry puts the
+     focus back on the field (it has an id) but rebuilds it with the stored value, so the digits typed so far would silently revert */
+  async _preRender(context, options) {
+    await super._preRender?.(context, options);
+    const a = this.element?.contains?.(document.activeElement) ? document.activeElement : null;
+    const key = a?.type === "number" ? a.dataset?.setting : null;
+    this.#draft = key && String(a.value) !== String(Settings.get(key)) ? { key, value: a.value } : null;
+  }
   _onRender(context, options) {
     super._onRender?.(context, options);
     const root = this.element;
+    if (this.#draft) {
+      const { key, value } = this.#draft; this.#draft = null;
+      const n = root.querySelector(`input[type="number"][data-setting="${key}"]`); if (n) n.value = value;
+    }
     for (const input of root.querySelectorAll("[data-setting]")) {
       input.addEventListener("change", (ev) => {
         const el = ev.currentTarget, key = el.dataset.setting;
         if (el.type === "number" && (String(el.value).trim() === "" || !Number.isFinite(Number(el.value)))) { el.value = Settings.get(key); return; }   // garbage keeps the old value
+        if (el.type === "number") el.value = String(Settings.clean(key, el.value));   // show the clamped value now: an out-of-range entry equal to the old value fires no onChange (no re-render)
         this.#focusSetting = key;   // the re-render replaces this control: _onRender puts the keyboard back
         Settings.set(key, el.type === "checkbox" ? el.checked : el.value);
       });
