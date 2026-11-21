@@ -67,7 +67,7 @@ Hooks.on("getSceneControlButtons", (controls) => {
     order: Object.keys(group.tools).length,
     button: true,
     visible: game.user.isGM,
-    onChange: () => { toggle(); }
+    onChange: () => { toggle()?.catch?.((e) => { console.error(`${MODULE_ID} | open failed`, e); ui.notifications?.error(t("IB.Error.open", { msg: String(e?.message ?? e) })); }); }
   };
 });
 
