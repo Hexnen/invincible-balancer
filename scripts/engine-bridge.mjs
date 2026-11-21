@@ -64,6 +64,12 @@ export async function status() {
 }
 
 const need = (list) => { throw new BridgeError("engine pieces missing", list); };
+/* a worker failure { error, stack } -> an Error whose message is the short text the window shows; the worker's stack stays on the error for the console */
+function workerError(m, fallback) {
+  const e = new Error(m?.error || fallback);
+  if (m?.stack) e.workerStack = m.stack;
+  return e;
+}
 
 /* ---------- scan items -> engine objects ---------- */
 export const TACTICS_PRESETS = {
@@ -248,7 +254,7 @@ export async function createRunner(scan, items, settings, { shouldStop, useWorke
       if (m.progress) p.onProgress?.(m.progress);
       else if (m.calib) p.onCalib?.(m.calib);
       else if (m.ok) { pending.delete(m.id); p.resolve(m.result); }
-      else { pending.delete(m.id); p.reject(new Error(m.error ?? "simulation worker failed")); }
+      else { pending.delete(m.id); p.reject(workerError(m, "simulation worker failed")); }
     };
     w.onerror = (ev) => {
       if (w !== mine) return;
@@ -352,7 +358,7 @@ export async function advise(scan, items, settings, { sim, fast, target, shouldS
     const done = () => { clearInterval(poll); w.terminate(); };
     w.onmessage = (ev) => {
       if (ev.data.progress) { try { const p = ev.data.progress; onProgress?.(Array.isArray(p.suggestions) ? { ...p, list: p.suggestions.map((x, i) => uiSuggestion(x, i)) } : p); } catch { /* a failing UI callback never stops the advisor */ } return; }
-      done(); ev.data.ok ? resolve(ev.data.result) : reject(new Error(ev.data.error));
+      done(); ev.data.ok ? resolve(ev.data.result) : reject(workerError(ev.data, "advisor worker failed"));
     };
     w.onerror = (ev) => { done(); reject(new Error(ev.message || "advisor worker failed")); };
     w.postMessage({ id: 1, args });

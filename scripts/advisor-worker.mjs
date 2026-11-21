@@ -19,6 +19,6 @@ self.onmessage = async (ev) => {
     });
     self.postMessage({ id, ok: true, result: JSON.parse(JSON.stringify(result)) });
   } catch (e) {
-    self.postMessage({ id, ok: false, error: String(e?.stack ?? e?.message ?? e) });
+    self.postMessage({ id, ok: false, error: String(e?.message ?? e), stack: e?.stack ? String(e.stack) : null });   // message for the window, stack for the console
   }
 };

@@ -428,7 +428,7 @@ export class EncounterBalancerApp extends HandlebarsApplicationMixin(Application
   }
 
   #noteBridgeError(e, where) {
-    console.warn(`${MODULE_ID} | ${where}`, e);
+    console.warn(`${MODULE_ID} | ${where}`, e, ...(e?.workerStack ? [`\n(worker) ${e.workerStack}`] : []));
     if (e instanceof Bridge.BridgeError) {
       if (e.missing?.length && this.#status) {
         for (const m of e.missing) if (!this.#status.missing.some((x) => x.name === m.name)) this.#status.missing.push(m);

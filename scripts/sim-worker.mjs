@@ -74,6 +74,6 @@ self.onmessage = async (ev) => {
       post({ id, ok: true, result: out });
     }
   } catch (e) {
-    post({ id, ok: false, error: String(e?.stack ?? e?.message ?? e) });
+    post({ id, ok: false, error: String(e?.message ?? e), stack: e?.stack ? String(e.stack) : null });   // the message is shown in the window, the stack only goes to the console
   }
 };
