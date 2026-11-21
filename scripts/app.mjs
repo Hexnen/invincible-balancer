@@ -275,9 +275,14 @@ export class EncounterBalancerApp extends HandlebarsApplicationMixin(Application
   }
 
   #clearResult() { this.#result = null; this.#partial = false; this.#resultScene = null; }
-  /* the runner and the sim result carry the SAME conversion warnings (one list per conversion): add each token once, not twice */
+  /* the runner and the sim result carry the SAME conversion warnings (one list per conversion): add each token once, not twice. A multiset union, not a
+     name match: two tokens of the same actor ("Goon", "Goon") that fail the same way are two warnings, and must stay two */
   #addWarnings(list) {
-    for (const w of list ?? []) if (!this.#warnings.some((x) => x.name === w?.name && x.detail === w?.detail)) this.#warnings.push(w);
+    const key = (w) => `${w?.name}\u0000${w?.detail}`, seen = new Map();
+    for (const w of list ?? []) {
+      const k = key(w), n = (seen.get(k) ?? 0) + 1; seen.set(k, n);
+      if (this.#warnings.filter((x) => key(x) === k).length < n) this.#warnings.push(w);
+    }
   }
 
   /* the scale guard: called with the cost of ONE fight (the calibration) -> the number of runs to simulate, or null to cancel.
