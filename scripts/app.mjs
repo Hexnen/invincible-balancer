@@ -422,7 +422,8 @@ export class EncounterBalancerApp extends HandlebarsApplicationMixin(Application
     this.#phase = "done";
     if (this.#dirty) { this.#dirty = false; await this.#rescan(); this.#stale = !!this.#result; }
     const failed = STAGES.some((k) => this.#stages[k] === "failed");
-    this.#setProg(this.#cancelled ? this.#prog.pct : 100, this.#cancelled ? t("IB.Progress.stopped") : failed ? t("IB.Progress.failed") : t("IB.Progress.done"));
+    /* a stop during the scan / fast model / scale question leaves pct null (indeterminate): keep a still bar, never an endless "working" animation on an idle window */
+    this.#setProg(this.#cancelled ? (this.#prog.pct ?? 0) : 100,this.#cancelled ? t("IB.Progress.stopped") : failed ? t("IB.Progress.failed") : t("IB.Progress.done"));
     if (this.#result) {
       const S = Settings.all(), h = headline(this.#result, Settings.band(S.difficulty), { partial: this.#partial, done: this.#result.runs, total: this.#runsTarget || S.runs });
       const adv = this.#adviceState === "done" ? ` ${t("IB.Advice.announce", { n: this.#advice?.length ?? 0 })}${this.#advicePartial ? ` ${t("IB.Advice.partialShort")}` : ""}` : "";

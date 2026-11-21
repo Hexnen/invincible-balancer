@@ -119,6 +119,7 @@ const ps = app.evaluate();
 app.stop();
 await ps;
 ctx = await app._prepareContext({});
+ok(ctx.progress.has, "a stop during the scan leaves a still progress bar, not an endless indeterminate one");
 ok(!app.busy && ctx.stages.some((x) => x.state === "stopped") && ctx.progress.text.includes("Stopped"), `Stop right after pressing Evaluate (${ctx.stages.map((x) => x.state).join()})`);
 {
   const sc = canvas.scene;
@@ -181,6 +182,7 @@ const base3 = () => [tk("t1", heroes[0], 6, 1, 0), tk("t2", npc, 4, -1, 400), tk
   await app.evaluate();
   ctx = await app._prepareContext({});
   ok(ctx.stages[2].state === "stopped" && ctx.progress.text.includes("Stopped") && !app.busy, "cancelling the guard stops the run cleanly");
+  ok(ctx.progress.has, "cancelling the scale question leaves a still progress bar, not an endless indeterminate one");
   choice = "all"; SCALE.hardCapMs = 1200;
   await app.evaluate();
   ctx = await app._prepareContext({});
