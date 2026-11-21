@@ -70,6 +70,7 @@
   "IB.Warn.tokens": "Nie udało się przekonwertować żetonów ({n}), pominięto: {list}.",
   "IB.Error.scan": "Odczyt sceny się nie powiódł: {msg}",
   "IB.Error.evaluate": "Ocena się nie powiodła: {msg}",
+  "IB.Error.noCombatants": "Żadnego żetonu nie udało się przekonwertować na uczestnika walki, więc nic nie oceniono.",
   "IB.Error.engine": "Silnik zawiódł podczas: {where}: {msg}",
   "IB.Error.advice": "Doradca zawiódł: {msg}",
   "IB.Error.open": "Nie udało się otworzyć okna Balansera starć: {msg}",

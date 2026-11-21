@@ -70,6 +70,7 @@
   "IB.Warn.tokens": "{n} token(s) could not be converted and were left out: {list}.",
   "IB.Error.scan": "Reading the scene failed: {msg}",
   "IB.Error.evaluate": "Evaluation failed: {msg}",
+  "IB.Error.noCombatants": "No token could be converted into a combatant, so nothing was rated.",
   "IB.Error.engine": "The engine failed during {where}: {msg}",
   "IB.Error.advice": "The advisor failed: {msg}",
   "IB.Error.open": "The Encounter Balancer window could not open: {msg}",

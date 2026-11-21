@@ -433,7 +433,8 @@ export class EncounterBalancerApp extends HandlebarsApplicationMixin(Application
       if (e.missing?.length && this.#status) {
         for (const m of e.missing) if (!this.#status.missing.some((x) => x.name === m.name)) this.#status.missing.push(m);
       }
-      if (!e.missing?.length) this.#error = t("IB.Error.evaluate", { msg: e.message });
+      if (e.warnings?.length) this.#addWarnings(e.warnings);   // every token failed conversion: the warnings line says which and why
+      if (!e.missing?.length) this.#error = e.message === "no combatants" ? t("IB.Error.noCombatants") : t("IB.Error.evaluate", { msg: e.message });
     } else this.#error = t("IB.Error.engine", { where, msg: String(e?.message ?? e) });
   }
 

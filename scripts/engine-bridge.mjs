@@ -26,7 +26,7 @@ const PIECES = {
 const cache = new Map();   // name -> { mod?, error? }
 
 export class BridgeError extends Error {
-  constructor(message, missing = []) { super(message); this.name = "BridgeError"; this.missing = missing; }
+  constructor(message, missing = [], warnings = []) { super(message); this.name = "BridgeError"; this.missing = missing; this.warnings = warnings; }
 }
 
 async function load(name) {
@@ -173,7 +173,7 @@ export async function fastRate(scan, items, settings) {
   const ef = await load("effects");
   try { ef.mod?.registerAll?.(); } catch (e) { need([{ name: "effects/index.mjs", what: PIECES.effects.what, detail: String(e?.message ?? e) }]); }
   const conv = await toCombatants(items, settings, scan);
-  if (!conv.combatants.length) throw new BridgeError("no combatants", []);
+  if (!conv.combatants.length) throw new BridgeError("no combatants", [], conv.warnings);   // the warnings say WHY every token failed
   const map = await buildMap(scan), mkChallenge = await challengeFactory(conv.challenges);
   // model.mjs: rateEncounter(input) takes the same object a simulate() build returns
   const raw = await f.fn({ map: map(), combatants: conv.combatants, ...mkChallenge(), ...(conv.options ? { options: conv.options } : {}) });
@@ -194,7 +194,7 @@ export async function simulateChunked(scan, items, settings, opts = {}) {
   const [ef, sm, tc] = [await load("effects"), await load("sim"), await load("tactics")];
   try { ef.mod.registerAll(); } catch (e) { throw new BridgeError(`registerAll failed: ${e?.message ?? e}`, [{ name: "effects/index.mjs", what: PIECES.effects.what, detail: String(e?.message ?? e) }]); }
   const conv = await toCombatants(items, settings, scan);
-  if (!conv.combatants.length) throw new BridgeError("no combatants", []);
+  if (!conv.combatants.length) throw new BridgeError("no combatants", [], conv.warnings);   // the warnings say WHY every token failed
   const mkMap = await buildMap(scan), mkChallenge = await challengeFactory(conv.challenges);
   const policy = tc.mod?.makePolicy ? tc.mod.makePolicy(TACTICS_PRESETS[settings.tactics] ?? {}) : null;
   const build = () => ({ map: mkMap(), combatants: structuredCloneSafe(conv.combatants), ...mkChallenge(), ...(conv.options ? { options: structuredCloneSafe(conv.options) } : {}) });
@@ -232,7 +232,7 @@ const STOPPED = Symbol("stopped");
 export async function createRunner(scan, items, settings, { shouldStop, useWorker = true } = {}) {
   const st = await status();
   const conv = await toCombatants(items, settings, scan);
-  if (!conv.combatants.length) throw new BridgeError("no combatants", []);
+  if (!conv.combatants.length) throw new BridgeError("no combatants", [], conv.warnings);   // the warnings say WHY every token failed
   const challenges = orderChallenges(conv.challenges);
   const args = {
     zones: (scan.zones.length ? scan.zones : [{ id: "A" }]).map((z) => ({ id: z.id })), borders: scan.borders.map((b) => ({ a: b.a, b: b.b })),
