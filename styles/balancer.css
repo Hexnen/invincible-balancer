@@ -2,7 +2,7 @@
    the verdict, slim bars, one hard offset shadow on the primary button. Friendly = cyan, enemy = red, ALWAYS with a text label (colour is never the
    only cue). Contrast on the ink #0c1a2e: yellow 13.9 | text #d5dff0 13.0 | label #a9bcdc 9.1 | cyan #3bb8e8 7.7 | red #ff8178 7.2. */
 
-.ib-app .window-content { padding: 0; background: #0c1a2e; color: #d5dff0; overflow: auto; }
+.ib-app .window-content { padding: 0; background: #0c1a2e; color: #d5dff0; overflow: auto; color-scheme: dark; }   /* always dark ink: native controls (select popup, spinners, scrollbar) must not follow Foundry's light theme */
 .ib-app {
   --ib-ink: #0c1a2e; --ib-ink-2: #12253f; --ib-track: #1b2d4a; --ib-yellow: #ffe72a; --ib-cyan: #0096cb; --ib-cyan-lt: #3bb8e8; --ib-red: #e5483f;
   --ib-red-lt: #ff8178; --ib-label: #a9bcdc; --ib-text: #d5dff0; --ib-frame: #7d93b9;
@@ -99,7 +99,9 @@
 .ib-field label { color: #fff; font-weight: 600; }
 .ib-field small { color: var(--ib-label); font-size: 11px; line-height: 1.3; }
 .ib-field input[type="number"], .ib-field select { width: 100%; background: var(--ib-ink); color: #fff; border: 1px solid var(--ib-frame); border-radius: 0; height: 30px; }
+.ib-field select option { background: var(--ib-ink); color: #fff; }   /* Foundry's light theme paints options cream (--color-select-option-bg): white text would vanish */
 .ib-check { display: flex; align-items: center; gap: 8px; }
+.ib-check input[type="checkbox"] { --checkbox-background-color: var(--ib-frame); --checkbox-checked-color: var(--ib-yellow); --checkbox-checkmark-color: var(--ib-ink); --checkbox-disabled-color: var(--ib-track); }   /* Foundry's theme colours (#302831 dark, #666 light) hardly show on the ink */
 
 /* ---- responsive to the window width ---- */
 @container ib (max-width: 620px) {
