@@ -99,7 +99,7 @@ export async function toCombatants(items, settings = {}, scan = null) {
     if (now() - lastYield > 30) { await yieldToUi(); lastYield = now(); }   // 100 tokens: never hold the UI thread for more than ~30 ms
     try {
       if (it.kind === "challenge") {
-        const def = typeof ad.mod.challengeFromActor === "function" ? ad.mod.challengeFromActor(it.actorData) : null;
+        const def = typeof ad.mod.challengeFromActor === "function" ? ad.mod.challengeFromActor(it.actorData, { index: indexCache.index }) : null;   // the index lets powers named in the objectives ("... with TELEPATHY") resolve
         if (!def) { warnings.push({ name: it.name, detail: "adapter.challengeFromActor missing" }); continue; }
         def.id = it.key; challenges.push(def);
         continue;
