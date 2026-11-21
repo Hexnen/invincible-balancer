@@ -308,8 +308,29 @@ const base3 = () => [tk("t1", heroes[0], 6, 1, 0), tk("t2", npc, 4, -1, 400), tk
     const pe = app.evaluate(); app.stop(); await pe;
     ctx = await app._prepareContext({});
     ok(ctx.h.has && ctx.stale,`a stopped Evaluate keeps the old result marked stale (stale=${ctx.stale})`);
+    // the same when a second Evaluate replaces the first before either produced a result (api.evaluate() twice), then Stop
+    const pA = app.evaluate(), pB = app.evaluate(); app.stop(); await pA; await pB;
+    ctx = await app._prepareContext({});
+    ok(ctx.h.has && ctx.stale && ctx.ctl.advise.disabled === true, `a stopped Evaluate that replaced another keeps the old result marked stale (stale=${ctx.stale})`);
   }
   sc2.id = idWas;
+  {
+    // auto re-evaluate: a scene change starts a run; stopped before it replaced the result, the old result (from before the change) shows as stale
+    await app.evaluate();
+    const before = await app._prepareContext({});
+    ok(!before.stale, "fresh result before the auto re-evaluation");
+    store.autoReevaluate = true; game.combats = null;
+    // the GM presses Stop right as the debounced re-evaluation starts (before it produced anything of its own)
+    let pAuto = null;
+    app.evaluate = function (o) { pAuto = Object.getPrototypeOf(this).evaluate.call(this, o); this.stop(); return pAuto; };
+    for (const [n, fn] of hooks.values()) if (n === "createCombat") fn({ scene: { id: "s" } });
+    for (let t0 = Date.now(); Date.now() - t0 < 5000 && !pAuto; ) await sleep(20);
+    delete app.evaluate;
+    const started = !!pAuto; await pAuto;
+    store.autoReevaluate = false;
+    ctx = await app._prepareContext({});
+    ok(started && ctx.h.has && ctx.stale && ctx.ctl.advise.disabled === true, `a stopped auto re-evaluation keeps the old result marked stale (started=${started}, stale=${ctx.stale})`);
+  }
   workerMode = "full";
 }
 {
