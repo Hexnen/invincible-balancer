@@ -249,6 +249,14 @@ const base3 = () => [tk("t1", heroes[0], 6, 1, 0), tk("t2", npc, 4, -1, 400), tk
   ok(T("updateCombatant", { parent: cmb }, { initiative: 12 }) && T("updateCombatant", { parent: cmb }, { defeated: true }) && !T("updateCombatant", { parent: cmb }, { hidden: true }) && T("createCombatant", { parent: cmb }) && T("deleteCombatant", { parent: cmb }) && !T("createCombatant", { parent: { scene: { id: "x" } } }), "combatant: initiative / defeated / add / remove");
   ok(T("updateScene", { id: "s" }, { grid: { size: 50 } }) && !T("updateScene", { id: "x" }, { grid: { size: 50 } }) && !T("updateScene", { id: "s" }, { fog: { exploration: false } }), "scene: only this scene, only grid / size / name");
   ok(changedPaths({ system: { a: { b: 1 }, "-=c": null }, name: "x" }).join() === "system.a.b,system.c,name", "changedPaths flattens diffs");
+  {
+    const chal = { documentName: "Actor", id: "t1", type: "challenge" };
+    ok(T("updateActor", onActor, { flags: { "invincible-balancer": { major: true } } }) && T("updateActor", chal, { flags: { "invincible-plus-ultra": { timeUnit: "days" } } })
+      && !T("updateActor", onActor, { flags: { "invincible-plus-ultra": { other: 1 } } }) && !T("updateActor", onActor, { flags: { dice: 1 } }), "updateActor: flags the adapter reads count, other flags do not");
+    ok(T("updateToken", sc.tokens[0], { delta: { flags: { "invincible-plus-ultra": { timeUnit: "hours" } } } }), "updateToken: a synthetic actor's time unit flag counts");
+    ok(T("updateActor", chal, { system: { biography: "Time Limit: 3 rounds" } }) && !T("updateActor", onActor, { system: { biography: "x" } })
+      && T("updateItem", { parent: chal }, { system: { description: "rolling for REASON" } }) && !T("updateItem", { parent: onActor }, { system: { description: "x" } }), "challenge text (biography, item descriptions) counts, other actors' does not");
+  }
 
   // in the window: an unrelated actor edit does nothing; a combat change updates the "Fight in progress" line and marks the result stale
   const fire = (name, ...a) => [...hooks.values()].filter(([n]) => n === name).forEach(([, fn]) => fn(...a));

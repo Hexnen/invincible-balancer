@@ -16,10 +16,10 @@ export function changedPaths(changes, prefix = "", depth = 0) {
   return out;
 }
 const under = (path, roots) => roots.some((r) => path === r || path.startsWith(`${r}.`));
-const touches = (changes, { only = null, ignore = [] } = {}) => {
+const touches = (changes, { only = null, ignore = [], keep = [] } = {}) => {
   const paths = changedPaths(changes).filter((p) => p !== "_id" && !under(p, ["_stats"]));
   if (only) return paths.some((p) => under(p, only));
-  return paths.some((p) => !under(p, ignore));
+  return paths.some((p) => under(p, keep) || !under(p, ignore));
 };
 
 export const FIELDS = {
@@ -31,8 +31,17 @@ export const FIELDS = {
   /* an actor: everything except these (text, permissions, bookkeeping) */
   actorIgnore: ["ownership", "folder", "sort", "flags", "prototypeToken", "system.biography", "system.notes", "system.description", "system.details.biography", "img"],
   effectIgnore: ["flags", "duration", "origin", "description", "img", "tint", "sort"],
-  itemIgnore: ["ownership", "folder", "sort", "flags", "system.description", "img"]
+  itemIgnore: ["ownership", "folder", "sort", "flags", "system.description", "img"],
+  /* flags the engine adapter DOES read (engine/adapter.mjs): this module's own overrides (major, book, side, hazard...) and the challenge time unit that
+     invincible-plus-ultra writes (flags["invincible-plus-ultra"].timeUnit); a change there counts although "flags" is ignored */
+  flagKeep: ["flags.invincible-balancer", "flags.invincible-plus-ultra.timeUnit"],
+  /* a challenge's CR, time limit, objectives and book match are read from its subtitle, biography, item descriptions and prototype token name
+     (adapter.challengeFromActor), so for a challenge actor those text fields are inputs, not cosmetics */
+  challengeText: ["system.biography", "system.description", "system.details.biography", "prototypeToken"]
 };
+const isChallenge = (actor) => { try { return actor?.type === "challenge"; } catch { return false; } };
+const actorChange = (actor, ch) => touches(ch, { ignore: FIELDS.actorIgnore, keep: isChallenge(actor) ? [...FIELDS.flagKeep, ...FIELDS.challengeText] : FIELDS.flagKeep });
+const itemChange = (actor, ch) => touches(ch, { ignore: FIELDS.itemIgnore, keep: isChallenge(actor) ? FIELDS.challengeText : [] });
 
 /* getScene() -> the viewed scene (or null). Returns { names: [hook names], test(name, ...hookArgs) -> boolean } */
 export function makeRelevance(getScene) {
@@ -57,15 +66,15 @@ export function makeRelevance(getScene) {
   const rules = {
     createToken: (td) => onScene(td, sceneOf()),
     deleteToken: (td) => onScene(td, sceneOf()),
-    updateToken: (td, ch) => onScene(td, sceneOf()) && (touches(ch, { only: FIELDS.token.filter((f) => f !== "delta") }) || (!!ch?.delta && touches(ch.delta, { ignore: FIELDS.actorIgnore }))),   // delta = the unlinked actor's changes
-    updateActor: (a, ch) => actorOnScene(a, sceneOf()) && touches(ch, { ignore: FIELDS.actorIgnore }),
+    updateToken: (td, ch) => onScene(td, sceneOf()) && (touches(ch, { only: FIELDS.token.filter((f) => f !== "delta") }) || (!!ch?.delta && actorChange(td?.actor, ch.delta))),   // delta = the unlinked actor's changes
+    updateActor: (a, ch) => actorOnScene(a, sceneOf()) && actorChange(a, ch),
     deleteActor: (a) => actorOnScene(a, sceneOf()),
     createActiveEffect: (e) => actorOnScene(actorOf(e), sceneOf()),
     deleteActiveEffect: (e) => actorOnScene(actorOf(e), sceneOf()),
     updateActiveEffect: (e, ch) => actorOnScene(actorOf(e), sceneOf()) && touches(ch, { ignore: FIELDS.effectIgnore }),
     createItem: (i) => actorOnScene(i?.parent, sceneOf()),
     deleteItem: (i) => actorOnScene(i?.parent, sceneOf()),
-    updateItem: (i, ch) => actorOnScene(i?.parent, sceneOf()) && touches(ch, { ignore: FIELDS.itemIgnore }),
+    updateItem: (i, ch) => actorOnScene(i?.parent, sceneOf()) && itemChange(i?.parent, ch),
     updateScene: (s, ch) => !!sceneOf() && s?.id === sceneOf().id && touches(ch, { only: FIELDS.scene }),
     createRegion: (r) => regionOnScene(r, sceneOf()), deleteRegion: (r) => regionOnScene(r, sceneOf()),
     updateRegion: (r, ch) => regionOnScene(r, sceneOf()) && touches(ch, { only: FIELDS.region }),
