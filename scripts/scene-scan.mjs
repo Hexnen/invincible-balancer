@@ -172,8 +172,9 @@ export function sceneHasZoneRegions(scene) {
   try { return toArray(scene?.regions).some((r) => /^\s*zone\s*:\s*\S/i.test(r?.name ?? "")); } catch { return false; }
 }
 
-/* the combat to read for a scene: game.combats.active only looks at the ACTIVE scene (game.scenes.current), so a GM viewing another scene with its own
-   fight would get the active scene's combat (rejected by readCombat) and never that fight. Prefer a started combat of the scanned scene. */
+/* the combat to read for a scene. game.combats.active is the combat flagged active on game.scenes.current (the VIEWED scene once the canvas is ready,
+   the ACTIVE scene without a canvas), so it can miss the scanned scene's fight: without a canvas, or when the active-flagged combat of the scene is not
+   started while another one is. Prefer a started combat of the scanned scene, then fall back to the old lookup. */
 function combatOfScene(g, sceneId) {
   let list = [];
   try { const c = g?.combats; list = Array.isArray(c?.contents) ? c.contents : typeof c?.[Symbol.iterator] === "function" ? [...c] : []; } catch { list = []; }
