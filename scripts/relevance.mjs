@@ -82,7 +82,10 @@ export function makeRelevance(getScene) {
     updateCombat: (c, ch) => combatApplies(c, sceneOf()) && touches(ch, { only: FIELDS.combat }),
     createCombatant: (c) => combatApplies(c?.parent, sceneOf()), deleteCombatant: (c) => combatApplies(c?.parent, sceneOf()),
     updateCombatant: (c, ch) => combatApplies(c?.parent, sceneOf()) && touches(ch, { only: FIELDS.combatant }),
-    canvasReady: () => true   // the viewed scene changed
+    canvasReady: () => true,   // the viewed scene changed
+    /* the canvas is torn down: a switch (canvasReady follows) but also the viewed scene deleted or deactivated, where Foundry draws a BLANK canvas and
+       canvasReady never fires; without this the window kept that scene's tokens and result as current */
+    canvasTearDown: () => true
   };
   return { names: Object.keys(rules), test: (name, ...args) => { try { return !!rules[name]?.(...args); } catch { return false; } } };
 }

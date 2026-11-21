@@ -247,6 +247,7 @@ const base3 = () => [tk("t1", heroes[0], 6, 1, 0), tk("t2", npc, 4, -1, 400), tk
   ok(T("createCombat", { scene: { id: "s" } }) && T("deleteCombat", { scene: { id: "s" } }) && !T("deleteCombat", { scene: { id: "x" } }), "combat create / delete");
   const cmb = { scene: { id: "s" } };
   ok(T("updateCombatant", { parent: cmb }, { initiative: 12 }) && T("updateCombatant", { parent: cmb }, { defeated: true }) && !T("updateCombatant", { parent: cmb }, { hidden: true }) && T("createCombatant", { parent: cmb }) && T("deleteCombatant", { parent: cmb }) && !T("createCombatant", { parent: { scene: { id: "x" } } }), "combatant: initiative / defeated / add / remove");
+  ok(rel.names.includes("canvasTearDown") && T("canvasTearDown", {}, {}) && T("canvasReady", {}), "canvas tear-down (viewed scene deleted / deactivated -> blank canvas, no canvasReady) counts as a scene change");
   ok(T("updateScene", { id: "s" }, { grid: { size: 50 } }) && !T("updateScene", { id: "x" }, { grid: { size: 50 } }) && !T("updateScene", { id: "s" }, { fog: { exploration: false } }), "scene: only this scene, only grid / size / name");
   ok(changedPaths({ system: { a: { b: 1 }, "-=c": null }, name: "x" }).join() === "system.a.b,system.c,name", "changedPaths flattens diffs");
   {
