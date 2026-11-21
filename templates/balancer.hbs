@@ -116,7 +116,7 @@
     <p class="ib-empty" data-ib="adviceWorking" {{#if adviceRunning}}{{#unless stream.length}}{{else}}hidden{{/unless}}{{else}}hidden{{/if}}>{{adviceWorking}}</p>
     {{#if advice.length}}
     <ol class="ib-advice-list" data-ib="adviceFinal" {{#if adviceRunning}}hidden{{/if}}>
-      {{#each advice}}<li data-inband="{{inBand}}" data-best="{{best}}"><span class="ib-advice-text">{{text}}</span>{{#if reason}}<span class="ib-advice-reason">{{reason}}</span>{{/if}}<span class="ib-advice-meta">{{#if winAfter}}<span class="ib-chip ib-advice-win">{{winAfterText}}</span>{{/if}}<span class="ib-chip ib-advice-best">{{bestText}}</span></span></li>{{/each}}
+      {{#each advice}}<li data-inband="{{inBand}}" data-best="{{best}}"><span class="ib-advice-text">{{text}}</span>{{#if reason}}<span class="ib-advice-reason">{{reason}}</span>{{/if}}<span class="ib-advice-meta">{{#if winAfterText}}<span class="ib-chip ib-advice-win">{{winAfterText}}</span>{{/if}}<span class="ib-chip ib-advice-best">{{bestText}}</span></span></li>{{/each}}
     </ol>
     {{else}}<p class="ib-empty" data-ib="adviceEmpty" {{#if adviceRunning}}hidden{{/if}}>{{adviceEmpty}}</p>{{/if}}
   </section>

@@ -80,7 +80,7 @@ export class EncounterBalancerApp extends HandlebarsApplicationMixin(Application
   async _preFirstRender(context, options) {
     await super._preFirstRender?.(context, options);
     EncounterBalancerApp.instance = this;
-    await this.#rescan();
+    if (!this.#scan || !this.#status) await this.#rescan();   // _prepareContext (which runs first) has already read the scene
   }
   _onFirstRender(context, options) {
     super._onFirstRender?.(context, options);
@@ -105,6 +105,8 @@ export class EncounterBalancerApp extends HandlebarsApplicationMixin(Application
     if (Settings.get("autoReevaluate")) return this.evaluate();
     if (this.busy) { this.#dirty = true; return; }   // changed during a run: flag it when the run ends
     await this.#rescan();
+    if (!this.rendered) return;
+    if (this.busy) return;   // a run started while the scene was read: it read the scene after this change, so its result is not stale
     if (this.#result) this.#stale = true;
     this.render();
   }
@@ -112,7 +114,12 @@ export class EncounterBalancerApp extends HandlebarsApplicationMixin(Application
   settingChanged(key) {
     if (!this.rendered || QUIET_KEYS.has(key)) return;
     if (this.busy) { this.#dirty = true; return; }
-    this.#rescan(SCAN_KEYS.has(key)).then(() => { if (this.#result) this.#stale = true; this.render(); });
+    this.#rescan(SCAN_KEYS.has(key)).then(() => {
+      if (!this.rendered) return;
+      if (this.busy) return;   // a run started meanwhile: it already uses the new setting
+      if (this.#result) this.#stale = true;
+      return this.render();
+    }).catch((e) => console.error(`${MODULE_ID} | setting change`, e));
   }
 
   /* ---------------- scan ---------------- */
@@ -213,7 +220,7 @@ export class EncounterBalancerApp extends HandlebarsApplicationMixin(Application
       let fast = null, sim = null;
       runner = await Bridge.createRunner(this.#scan, items, S, { shouldStop: stop });
       if (id !== this.#runId) { runner.dispose(); return; }
-      this.#warnings.push(...(runner.warnings ?? []));
+      this.#addWarnings(runner.warnings);
       if (st.canFast) {
         this.#phase = "fast"; this.#stage("fast", "active"); this.#setProg(null, t("IB.Progress.fast")); this.#syncControls();
         let failed = false;
@@ -241,7 +248,7 @@ export class EncounterBalancerApp extends HandlebarsApplicationMixin(Application
               this.#patch(band, { done, total });
             }
           });
-          if (merged?.runs) { sim = normalize(merged, "sim"); this.#partial = merged.runs < this.#runsTarget; this.#result = sim; this.#resultScene = this.#scan.sceneId ?? null; fresh = true; this.#warnings.push(...(merged.warnings ?? [])); }
+          if (merged?.runs) { sim = normalize(merged, "sim"); this.#partial = merged.runs < this.#runsTarget; this.#result = sim; this.#resultScene = this.#scan.sceneId ?? null; fresh = true; this.#addWarnings(merged.warnings); }
         } catch (e) { failed = true; this.#noteBridgeError(e, "sim"); if (!fresh) this.#clearResult(); }
         if (id !== this.#runId) { runner.dispose(); return; }
         this.#stage("sim", stop() ? "stopped" : sim ? "done" : failed ? "failed" : "skipped");
@@ -260,6 +267,10 @@ export class EncounterBalancerApp extends HandlebarsApplicationMixin(Application
   }
 
   #clearResult() { this.#result = null; this.#partial = false; this.#resultScene = null; }
+  /* the runner and the sim result carry the SAME conversion warnings (one list per conversion): add each token once, not twice */
+  #addWarnings(list) {
+    for (const w of list ?? []) if (!this.#warnings.some((x) => x.name === w?.name && x.detail === w?.detail)) this.#warnings.push(w);
+  }
 
   /* the scale guard: called with the cost of ONE fight (the calibration) -> the number of runs to simulate, or null to cancel.
      Always applies the hard cap (no simulation may be estimated above SCALE.hardCapMs); a scene above SCALE.warnTokens tokens, or an estimate above SCALE.warnMs,
