@@ -303,6 +303,12 @@ const base3 = () => [tk("t1", heroes[0], 6, 1, 0), tk("t2", npc, 4, -1, 400), tk
   await app.constructor.DEFAULT_OPTIONS.actions.rescan.call(app);
   ctx = await app._prepareContext({});
   ok(ctx.ctl.advise.disabled === true && ctx.stale, "Advise is disabled once the result belongs to another scene");
+  {
+    // an Evaluate stopped before it produced a result of its own keeps the old result stale (it must not show as current or enable Advise)
+    const pe = app.evaluate(); app.stop(); await pe;
+    ctx = await app._prepareContext({});
+    ok(ctx.h.has && ctx.stale,`a stopped Evaluate keeps the old result marked stale (stale=${ctx.stale})`);
+  }
   sc2.id = idWas;
   workerMode = "full";
 }

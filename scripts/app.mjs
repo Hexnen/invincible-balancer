@@ -208,6 +208,11 @@ export class EncounterBalancerApp extends HandlebarsApplicationMixin(Application
     const wantAdvice = advice ?? Settings.get("autoAdvice");
     const id = ++this.#runId;
     this.#closeScaleDlg();   // a scale question still open belongs to the run this one replaces
+    /* the result on screen stays until this run replaces it; a run stopped before it produced a result of its own must not clear that result's stale flag
+       (an old, stale simulation would otherwise show as current and enable Advise on numbers that no longer match the scene) */
+    const prevStale = this.#stale;
+    let fresh = false;   // fresh: a result of THIS evaluation is on screen (an older one must not survive a failure)
+    const end = () => { if (!fresh && this.#result && prevStale) this.#stale = true; return this.#finish(id); };
     this.#cancelled = false; this.#dirty = false; this.#error = null; this.#advice = null; this.#adviceError = null; this.#stale = false; this.#warnings = []; this.#sizeNote = ""; this.#adviceFiltered = 0;
     this.#adviceState = "idle"; this.#advicePartial = false; this.#adviceLive = ""; this.#adviceFound = []; this.#announce = ""; this.#copyNote = ""; this.#lastAction = advice === true ? "advise" : "evaluate";
     this.#resetStages();
@@ -216,13 +221,13 @@ export class EncounterBalancerApp extends HandlebarsApplicationMixin(Application
     const stop = () => id !== this.#runId || this.#cancelled;
     if (id !== this.#runId) return;
     const S = Settings.all(), band = Settings.band(S.difficulty);
-    if (stop()) return this.#finish(id);
+    if (stop()) return end();
     this.#stage("scan", "done");
-    if (scanProblem(this.#scan)) { this.#result = null; return this.#finish(id); }
+    if (scanProblem(this.#scan)) { this.#result = null; return end(); }
     const st = this.#status;
-    if (!st.canFast && !st.canSim) { this.#result = null; return this.#finish(id); }
+    if (!st.canFast && !st.canSim) { this.#result = null; return end(); }
     const items = this.#scan.items;
-    let runner = null, fresh = false;   // fresh: a result of THIS evaluation is on screen (an older one must not survive a failure)
+    let runner = null;
     this.#runsTarget = S.runs;
     try {
       let fast = null, sim = null;
@@ -238,7 +243,7 @@ export class EncounterBalancerApp extends HandlebarsApplicationMixin(Application
         } catch (e) { failed = true; this.#noteBridgeError(e, "fast"); if (!fresh) this.#clearResult(); }
         if (id !== this.#runId) { runner.dispose(); return; }
         this.#stage("fast", stop() ? "stopped" : failed ? "failed" : "done");
-        if (stop()) { runner.dispose(); return this.#finish(id); }
+        if (stop()) { runner.dispose(); return end(); }
       } else this.#stage("fast", "skipped");
       if (st.canSim) {
         this.#phase = "sim"; this.#stage("sim", "active"); this.#setProg(0, t("IB.Progress.text", { done: 0, total: S.runs })); this.#syncControls();
@@ -271,7 +276,7 @@ export class EncounterBalancerApp extends HandlebarsApplicationMixin(Application
       if (!fresh) this.#clearResult();
       for (const k of ["fast", "sim"]) if (this.#stages[k] === "active" || this.#stages[k] === "pending") this.#stage(k, "failed");
     }
-    return this.#finish(id);
+    return end();
   }
 
   #clearResult() { this.#result = null; this.#partial = false; this.#resultScene = null; }
