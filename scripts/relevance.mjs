@@ -23,7 +23,7 @@ const touches = (changes, { only = null, ignore = [] } = {}) => {
 };
 
 export const FIELDS = {
-  token: ["x", "y", "elevation", "disposition", "hidden", "name", "width", "height", "actorId", "actorLink", "delta", "texture", "regions"],
+  token: ["x", "y", "elevation", "disposition", "hidden", "name", "width", "height", "actorId", "actorLink", "delta", "texture", "regions", "_regions"],   // _regions: the token entered / left a region (a zone:<name> region reshaped)
   scene: ["name", "grid", "width", "height"],
   combat: ["round", "turn", "started", "active", "scene", "turns"],
   combatant: ["initiative", "defeated", "tokenId", "actorId"],

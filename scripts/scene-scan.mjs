@@ -172,6 +172,15 @@ export function sceneHasZoneRegions(scene) {
   try { return toArray(scene?.regions).some((r) => /^\s*zone\s*:\s*\S/i.test(r?.name ?? "")); } catch { return false; }
 }
 
+/* the combat to read for a scene: game.combats.active only looks at the ACTIVE scene (game.scenes.current), so a GM viewing another scene with its own
+   fight would get the active scene's combat (rejected by readCombat) and never that fight. Prefer a started combat of the scanned scene. */
+function combatOfScene(g, sceneId) {
+  let list = [];
+  try { const c = g?.combats; list = Array.isArray(c?.contents) ? c.contents : typeof c?.[Symbol.iterator] === "function" ? [...c] : []; } catch { list = []; }
+  const here = (c) => !!c?.started && !!sceneId && (c.scene?.id ?? null) === sceneId;
+  return list.find((c) => c?.active && here(c)) ?? list.find(here) ?? g?.combats?.active ?? g?.combat ?? null;
+}
+
 /* settings: { neutral, includeHidden, readActions, zoneSource: "auto"|"grid"|"regions", zoneRadius, minions } */
 /* settings: also { combat (a Combat to read; default game.combats.active / game.combat), actionMode, skyAt, orbitAt, flyLifts (default true) }. out.combat = readCombat(...) or null. */
 export function scanScene(scene, settings = {}) {
@@ -180,7 +189,7 @@ export function scanScene(scene, settings = {}) {
   if (!scene) return out;
   if (S.readActions) {
     let cmb = S.combat;
-    if (cmb === undefined) { try { const g = globalThis.game; cmb = g?.combats?.active ?? g?.combat ?? null; } catch { cmb = null; } }
+    if (cmb === undefined) { try { cmb = combatOfScene(globalThis.game, scene.id ?? null); } catch { cmb = null; } }
     out.combat = readCombat(cmb, scene.id ?? null);
   }
   const size = num(scene.grid?.size) > 0 ? Number(scene.grid.size) : 100, gridDist = num(scene.grid?.distance) > 0 ? Number(scene.grid.distance) : 1;
