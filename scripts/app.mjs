@@ -64,10 +64,15 @@ export class EncounterBalancerApp extends HandlebarsApplicationMixin(Application
 
   /* Stop works in every phase: the flag is polled by the scan wait, the Monte Carlo slices and the advisor poll (150 ms); the fast model is one
      synchronous call of a few ms, so the run ends right after it. */
+  /* the scale question of a run that is over (stopped, superseded by a new run, window closed) must not stay on screen */
+  #closeScaleDlg() {
+    const dlg = this.#scaleDlg; this.#scaleDlg = null;
+    try { dlg?.close?.(); } catch { /* already closed */ }
+  }
   stop() {
     if (!this.busy) return;
     this.#cancelled = true;
-    try { this.#scaleDlg?.close?.(); } catch { /* already closed */ }
+    this.#closeScaleDlg();
     this.#setProg(this.#prog.pct, t("IB.Progress.stopping"));
   }
 
@@ -83,7 +88,7 @@ export class EncounterBalancerApp extends HandlebarsApplicationMixin(Application
     for (const name of this.#relevance.names) this.#hooks.push([name, Hooks.on(name, (...a) => { if (this.#relevance.test(name, ...a)) this.#onChange(); })]);
   }
   async _onClose(options) {
-    this.#runId++; this.#cancelled = true; clearTimeout(this.#timer);
+    this.#runId++; this.#cancelled = true; clearTimeout(this.#timer); this.#closeScaleDlg();
     for (const [name, id] of this.#hooks) Hooks.off(name, id);
     this.#hooks = [];
     if (EncounterBalancerApp.instance === this) EncounterBalancerApp.instance = null;
@@ -187,6 +192,7 @@ export class EncounterBalancerApp extends HandlebarsApplicationMixin(Application
   async evaluate({ advice } = {}) {
     const wantAdvice = advice ?? Settings.get("autoAdvice");
     const id = ++this.#runId;
+    this.#closeScaleDlg();   // a scale question still open belongs to the run this one replaces
     this.#cancelled = false; this.#dirty = false; this.#error = null; this.#advice = null; this.#adviceError = null; this.#stale = false; this.#warnings = []; this.#sizeNote = ""; this.#adviceFiltered = 0;
     this.#adviceState = "idle"; this.#advicePartial = false; this.#adviceLive = ""; this.#adviceFound = []; this.#announce = ""; this.#copyNote = ""; this.#lastAction = advice === true ? "advise" : "evaluate";
     this.#resetStages();
@@ -268,7 +274,8 @@ export class EncounterBalancerApp extends HandlebarsApplicationMixin(Application
       const info = { tokens, perFightMs: per, runs, estMs: est, hardRuns: hard, fewerRuns: fewer, fewerMs: fewer * per, allMs: hard * per };
       this.#setProg(null, t("IB.Scale.waiting"));
       const choice = await this.#askScale(info);
-      if (id !== this.#runId || this.#cancelled || !choice || choice === "cancel") { this.#cancelled = true; return null; }
+      if (id !== this.#runId) return null;   // a newer run took over while the question was open: never cancel THAT run
+      if (this.#cancelled || !choice || choice === "cancel") { this.#cancelled = true; return null; }
       target = choice === "fewer" ? fewer : hard;
     }
     if (target < runs) this.#sizeNote = t("IB.Scale.note", { tokens, per: sec(per), runs: target, asked: runs, est: sec(target * per), full: sec(est) });
@@ -279,17 +286,18 @@ export class EncounterBalancerApp extends HandlebarsApplicationMixin(Application
     const D = globalThis.foundry?.applications?.api?.DialogV2;
     if (!D?.wait) return "fewer";
     const content = `<p>${t("IB.Scale.body", { tokens: info.tokens, per: sec(info.perFightMs), runs: info.runs, est: sec(info.estMs) })}</p><p>${t("IB.Scale.hint", { fewer: info.fewerRuns, fewerS: sec(info.fewerMs) })}</p>`;
+    let mine = null;
     try {
       return await D.wait({
         window: { title: t("IB.Scale.title"), icon: "fa-solid fa-hourglass-half" }, content, rejectClose: false, modal: false,
-        render: (ev, dlg) => { this.#scaleDlg = dlg ?? ev?.target ?? null; },
+        render: (ev, dlg) => { mine = dlg ?? ev?.target ?? null; this.#scaleDlg = mine; },
         buttons: [
           { action: "fewer", label: t("IB.Scale.fewer", { n: info.fewerRuns, s: sec(info.fewerMs) }), icon: "fa-solid fa-dice", default: true },
           { action: "all", label: t("IB.Scale.all", { n: info.hardRuns, s: sec(info.allMs) }), icon: "fa-solid fa-play" },
           { action: "cancel", label: t("IB.Scale.cancel"), icon: "fa-solid fa-xmark" }
         ]
       });
-    } catch { return "cancel"; } finally { this.#scaleDlg = null; }
+    } catch { return "cancel"; } finally { if (mine && this.#scaleDlg === mine) this.#scaleDlg = null; }
   }
 
   /* advice on demand, for the result that is on screen (needs a simulation result; otherwise it evaluates first). opts.budgetMs overrides the setting ("Keep searching") */
