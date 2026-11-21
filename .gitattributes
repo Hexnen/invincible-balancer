@@ -1,0 +1,4 @@
+dev/ export-ignore
+tools_build_catalog.js export-ignore
+.gitignore export-ignore
+.gitattributes export-ignore
