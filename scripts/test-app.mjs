@@ -371,6 +371,20 @@ const base3 = () => [tk("t1", heroes[0], 6, 1, 0), tk("t2", npc, 4, -1, 400), tk
   ok(store.runs === 777 && num.value === 777, "an empty number field keeps the old value instead of snapping to the minimum");
   app.element = null; delete globalThis.document;
 }
+{
+  // a superseded run must not write its (partial) result, warnings or errors after a newer evaluate() took over
+  canvas.scene.tokens = base3(); store.runs = 20000;
+  const pOld = app.evaluate();
+  for (let i = 0; i < 200 && (await stageOf(2)) !== "active"; i++) await sleep(50);
+  await sleep(300);
+  const idWas = canvas.scene.id;
+  canvas.scene.id = "scene-b"; canvas.scene.tokens = [tk("t2", npc, 4, -1, 0)];   // scene B: no friendly tokens, the new run ends at once with no result
+  await app.evaluate();
+  await pOld; await sleep(300);
+  ctx = await app._prepareContext({});
+  ok(!ctx.h.has && !app.busy, `the old run's partial simulation does not land on scene B after it was superseded (has=${ctx.h.has})`);
+  canvas.scene.id = idWas; canvas.scene.tokens = base3(); store.runs = 200;
+}
 // no friendly
 canvas.scene.tokens = [tk("t2", npc, 4, -1, 0)];
 await app.evaluate();

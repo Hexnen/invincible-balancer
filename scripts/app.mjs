@@ -242,8 +242,9 @@ export class EncounterBalancerApp extends HandlebarsApplicationMixin(Application
         let failed = false;
         try {
           const f = await runner.fast();
+          if (id !== this.#runId) { runner.dispose(); return; }
           if (f) { fast = normalize(f.raw, "fast"); if (fast) { this.#result = fast; this.#resultScene = this.#scan.sceneId ?? null; fresh = true; this.#heldStale = false; this.#partial = false; this.#patch(band); } }
-        } catch (e) { failed = true; this.#noteBridgeError(e, "fast"); if (!fresh) this.#clearResult(); }
+        } catch (e) { if (id !== this.#runId) { runner.dispose(); return; } failed = true; this.#noteBridgeError(e, "fast"); if (!fresh) this.#clearResult(); }
         if (id !== this.#runId) { runner.dispose(); return; }
         this.#stage("fast", stop() ? "stopped" : failed ? "failed" : "done");
         if (stop()) { runner.dispose(); return end(); }
@@ -264,8 +265,9 @@ export class EncounterBalancerApp extends HandlebarsApplicationMixin(Application
               this.#patch(band, { done, total });
             }
           });
+          if (id !== this.#runId) { runner.dispose(); return; }
           if (merged?.runs) { sim = normalize(merged, "sim"); this.#partial = merged.runs < this.#runsTarget; this.#result = sim; this.#resultScene = this.#scan.sceneId ?? null; fresh = true; this.#heldStale = false; this.#addWarnings(merged.warnings); }
-        } catch (e) { failed = true; this.#noteBridgeError(e, "sim"); if (!fresh) this.#clearResult(); }
+        } catch (e) { if (id !== this.#runId) { runner.dispose(); return; } failed = true; this.#noteBridgeError(e, "sim"); if (!fresh) this.#clearResult(); }
         if (id !== this.#runId) { runner.dispose(); return; }
         this.#stage("sim", stop() ? "stopped" : sim ? "done" : failed ? "failed" : "skipped");
       } else this.#stage("sim", "skipped");
