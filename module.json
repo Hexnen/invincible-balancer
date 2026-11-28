@@ -1,6 +1,6 @@
 {
   "id": "invincible-balancer",
-  "title": "Invincible - Encounter Balancer",
+  "title": "Moinen's Invincible - Encounter Balancer",
   "description": "Rates an encounter from the friendly and enemy tokens on the scene (current Health, Resolve and actions), says who has the edge and by how much, and advises changes. Faithful Monte Carlo simulation of the Invincible rules.",
   "version": "0.0.11",
   "compatibility": {
