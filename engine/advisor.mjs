@@ -209,6 +209,8 @@ export class Acc {
   }
   get win() { return this.n ? this.wins / this.n : 0; }
   get draw() { return this.n ? this.draws / this.n : 0; }
+  /* the band measure: a draw counts as half a hero win, like the window's headline (win stays friendly wins only: after.sim / baseline.sim) */
+  get score() { return this.n ? (this.wins + this.draws / 2) / this.n : 0; }
   get rounds() { return this.n ? this.rsum / this.n : 0; }
   get ci() { const p = (this.wins + 1) / (this.n + 2); return 1.96 * Math.sqrt(p * (1 - p) / (this.n + 2)); }
   se() { const p = (this.wins + 1) / (this.n + 2); return Math.sqrt(p * (1 - p) / (this.n + 2)); }
@@ -216,7 +218,7 @@ export class Acc {
 
 /* "in" = the whole confidence interval lies inside the band, "out" = it lies clearly (margin) outside, null = undecided */
 function verdict(acc, [lo, hi], z, margin) {
-  const p = acc.win, d = z * acc.se();
+  const p = acc.score, q = (acc.wins + acc.draws / 2 + 1) / (acc.n + 2), d = z * Math.sqrt(q * (1 - q) / (acc.n + 2));
   if (p - d >= lo && p + d <= hi) return "in";
   if (p + d < lo - margin || p - d > hi + margin) return "out";
   return null;
@@ -340,17 +342,17 @@ export function advise(opts) {
   } else partial = true;
   nRuns += baseAcc.n;
   const m0 = rateEncounter(input);
-  const base = modelOnly ? { win: m0.pWin, ci: 1, draw: 0, rounds: m0.rounds } : { win: baseAcc.win, ci: baseAcc.ci, draw: baseAcc.draw, rounds: baseAcc.rounds };
-  const res = { baseline: { sim: round3(base.win), ci: round3(base.ci), draw: round3(base.draw), model: m0.pWin, rounds: round2(base.rounds), runs: baseAcc.n, inBand: base.win >= band[0] && base.win <= band[1], ...(modelOnly ? { source: "model" } : {}) }, band, mode, suggestions: [], partial: false, elapsedMs: 0, stats: {}, warnings, errors: {} };
+  const base = modelOnly ? { win: m0.pWin, score: m0.pWin, ci: 1, draw: 0, rounds: m0.rounds } : { win: baseAcc.win, score: baseAcc.score, ci: baseAcc.ci, draw: baseAcc.draw, rounds: baseAcc.rounds };
+  const res = { baseline: { sim: round3(base.win), ci: round3(base.ci), draw: round3(base.draw), model: m0.pWin, rounds: round2(base.rounds), runs: baseAcc.n, inBand: base.score >= band[0] && base.score <= band[1], ...(modelOnly ? { source: "model" } : {}) }, band, mode, suggestions: [], partial: false, elapsedMs: 0, stats: {}, warnings, errors: {} };
   shapeOf = (c) => ({
     key: c.key,
     edits: c.edits.map(({ type, id, attr, power, challenge, by }) => ({ type, id, attr, power, ...(challenge != null ? { challenge } : {}), by })),
     text: (() => { const t = c.edits.map((e) => describe(input, e)); return { pl: t.map((x) => x.pl).join(" oraz "), en: t.map((x) => x.en).join(" and ") }; })(),
     cost: round2(c.cost),
     before: { sim: round3(base.win), model: m0.pWin },
-    after: { sim: round3(c.win), ci: round3(c.acc.ci), model: c.model, draw: round3(c.acc.draw), rounds: round2(c.acc.rounds), runs: c.acc.n },
+    after: { sim: round3(c.acc.win), ci: round3(c.acc.ci), model: c.model, draw: round3(c.acc.draw), rounds: round2(c.acc.rounds), runs: c.acc.n },
     inBand: c.inBand,
-    reason: reasonOf(base, { win: c.win, rounds: c.acc.rounds }, c.edits, band, mode),
+    reason: reasonOf({ ...base, win: base.score }, { win: c.win, rounds: c.acc.rounds }, c.edits, band, mode),
   });
   const finish = () => {
     res.partial = partial; res.elapsedMs = elapsed();
@@ -366,10 +368,10 @@ export function advise(opts) {
   search: for (let step = 1; step <= maxSteps; step++) {
     steps = step;
     if (performance.now() > deadline && all.length) { partial = true; break; }
-    const bias = cur.sim.win - cur.model;                           // local model bias at this point, assumed to carry over to a small edit
+    const bias = cur.sim.score - cur.model;                           // local model bias at this point, assumed to carry over to a small edit
     const adj = (p) => Math.max(0, Math.min(1, p + bias * 0.85));
     // a saturated win rate (about 0% / 100%) hides the direction: the model's continuous "ease" (Health margin minus challenge pressure) breaks the tie
-    const sat = cur.sim.win > 0.97 || cur.sim.win < 0.03, dir = cur.sim.win > band[1] ? 1 : cur.sim.win < band[0] ? -1 : 0;
+    const sat = cur.sim.score > 0.97 || cur.sim.score < 0.03, dir = cur.sim.score > band[1] ? 1 : cur.sim.score < band[0] ? -1 : 0;
     const tie = (x) => (sat ? 0.08 * dir * x.ease : 0);
     const score = (c) => distToBand(adj(c.pm), band) + 0.15 * Math.abs(adj(c.pm) - center) + 0.004 * c.cost + tie(c);
     const cands = [];
@@ -406,10 +408,10 @@ export function advise(opts) {
       nSim++; nRuns += acc.n;
       if (cut) partial = true;
       if (acc.n < (have ? 30 : MIN_BATCH)) return null;   // nothing found yet: even a rough number beats an empty answer
-      const ent = { key, edit: c.edit, edits, input: c.input, acc, win: acc.win, model: c.pm, ease: c.ease, cost: costOf(edits), inBand: acc.win >= band[0] && acc.win <= band[1], verdict: v };
+      const ent = { key, edit: c.edit, edits, input: c.input, acc, win: acc.score, model: c.pm, ease: c.ease, cost: costOf(edits), inBand: acc.score >= band[0] && acc.score <= band[1], verdict: v };   // win: the band measure (draw = half a win)
       cache.set(key, ent); confirmed.push(ent);
       found = all.filter((x) => x.inBand).length + confirmed.filter((x) => x.inBand).length;
-      report("search", { win: acc.win, inBand: ent.inBand });
+      report("search", { win: acc.score, inBand: ent.inBand });
       return ent;
     };
     for (const c of chosen) {
@@ -426,8 +428,8 @@ export function advise(opts) {
       for (const list of knobs.values()) {
         if (performance.now() > deadline) { partial = true; break; }
         // the point we start this step from (by = 0 on this knob) is an anchor on its own side of the band: a knob that only overshoots can still be bisected against it
-        const tpl = list[0].edit, here = { edit: { ...tpl, by: 0 }, win: cur.sim.win };
-        const up = list.filter((x) => x.win > band[1]).sort((x, y) => x.win - y.win)[0] ?? (cur.sim.win > band[1] ? here : null), dn = list.filter((x) => x.win < band[0]).sort((x, y) => y.win - x.win)[0] ?? (cur.sim.win < band[0] ? here : null);
+        const tpl = list[0].edit, here = { edit: { ...tpl, by: 0 }, win: cur.sim.score };
+        const up = list.filter((x) => x.win > band[1]).sort((x, y) => x.win - y.win)[0] ?? (cur.sim.score > band[1] ? here : null), dn = list.filter((x) => x.win < band[0]).sort((x, y) => y.win - x.win)[0] ?? (cur.sim.score < band[0] ? here : null);
         if (!up || !dn) continue;
         const by = Math.round(up.edit.by + ((center - up.win) / (dn.win - up.win)) * (dn.edit.by - up.edit.by));
         if (!by || by === up.edit.by || by === dn.edit.by || (cur.edits.length === 0 && false)) continue;
@@ -447,7 +449,7 @@ export function advise(opts) {
     const md = (c) => distToBand(adj(c.model), band);
     confirmed.sort((a, b) => (distToBand(a.win, band) + 0.5 * md(a) + tie(a)) - (distToBand(b.win, band) + 0.5 * md(b) + tie(b)));
     const nxt = confirmed[0];
-    if (!nxt || (distToBand(nxt.win, band) >= distToBand(cur.sim.win, band) - 0.01 && md(nxt) >= md({ model: cur.model }) - 0.003 && !(sat && dir * (nxt.ease - cur.ease) < -0.01))) break;
+    if (!nxt || (distToBand(nxt.win, band) >= distToBand(cur.sim.score, band) - 0.01 && md(nxt) >= md({ model: cur.model }) - 0.003 && !(sat && dir * (nxt.ease - cur.ease) < -0.01))) break;
     cur = { input: nxt.input, edits: nxt.edits, sim: nxt.acc, model: nxt.model, ease: nxt.ease, cost: nxt.cost };
   }
 
@@ -462,7 +464,7 @@ export function advise(opts) {
     const { cut } = sample(c.acc, band, { maxRuns: target, deadline: hard, stopWhenDecided: false });   // the rest of the budget (never beyond it) makes the numbers honest
     nRuns += c.acc.n - r0;
     if (cut) partial = true;
-    c.win = c.acc.win; c.inBand = c.win >= band[0] && c.win <= band[1];
+    c.win = c.acc.score; c.inBand = c.win >= band[0] && c.win <= band[1];
     report("refine");
   }
   all.sort(rank);

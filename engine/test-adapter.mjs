@@ -251,6 +251,8 @@ eq(inferLevel("Flight", "", "").level, "basic", "no level and no text -> basic")
     /* spent actions */
     st = mkfight({ order: [{ id: "a", card: 1, status: "pending" }, { id: "b", card: 2, status: "pending" }, { id: "c", card: 3, status: "pending" }] }, { b: { startTurn: { full: 0, quick: 0 } } });
     runRound(st); eq(acts(st, "b"), 0, "startTurn full 0 quick 0: no attack this round"); ok(acts(st, "a") > 0, "others unaffected");
+    st = mkfight({ order: [{ id: "a", card: 1, status: "pending" }, { id: "b", card: 2, status: "current" }, { id: "c", card: 3, status: "pending" }] }, { b: { startTurn: { full: 0, quick: 0, spentQuick: 1, interruptsLeft: 0 } } });
+    runRound(st); { const tb = st.byId.get("b").turn; eq(js([tb.quick, tb.spentQuick, tb.interruptsLeft]), js([0, 1, 0]), "spent quick action and interrupt stay spent in the round in progress (not reset to fresh)"); }
     st = mkfight({ order: [{ id: "a", card: 1, status: "pending" }, { id: "b", card: 2, status: "pending" }, { id: "c", card: 3, status: "pending" }] }, { b: { startTurn: { full: 0 } } });
     runRound(st); eq(st.byId.get("b").turn.full, 0, "full action spent stays spent during the round"); runRound(st); ok(st.round === 2 && st.order.every((e) => !e.done || true), "round 2 is a normal round (actions reset, order drawn)");
     /* speed 2 token with entry 1 acted: the 2nd (extra) entry is the current turn and keeps its spent action */

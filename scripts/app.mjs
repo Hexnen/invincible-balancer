@@ -12,7 +12,8 @@ import { makeRelevance } from "./relevance.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 const SCAN_KEYS = new Set(["zoneSource", "zoneRadius", "neutral", "includeHidden", "readActions", "minions"]);
-const QUIET_KEYS = new Set(["adviceBudgetMs", "autoAdvice"]);   // these never change the scene reading (the next advice run picks them up)
+const QUIET_KEYS = new Set(["adviceBudgetMs", "autoAdvice", "autoReevaluate"]);   // these never change the scene reading (the next advice run picks them up)
+const BAND_KEYS = new Set(["difficulty"]);   // only the target band: the headline and the next advice run read it fresh, the simulated fight is unchanged (re-render, not stale)
 const STAGES = ["scan", "fast", "sim", "advice"];
 const MAX_BUDGET = 60000;
 /* scale guard: more tokens than this, or a simulation estimated above SCALE_WARN_MS, asks before running; no run may be estimated above HARD_CAP_MS;
@@ -123,6 +124,7 @@ export class EncounterBalancerApp extends HandlebarsApplicationMixin(Application
   settingChanged(key) {
     if (!this.rendered || QUIET_KEYS.has(key)) return;
     if (this.busy) { this.#dirty = true; return; }
+    if (BAND_KEYS.has(key)) return this.render();
     this.#rescan(SCAN_KEYS.has(key)).then(() => {
       if (!this.rendered) return;
       if (this.busy) return;   // a run started meanwhile: it already uses the new setting
@@ -216,6 +218,7 @@ export class EncounterBalancerApp extends HandlebarsApplicationMixin(Application
     this.#heldStale = prevStale;   // cleared below once this run puts a result of its own on screen
     let fresh = false;   // fresh: a result of THIS evaluation is on screen (an older one must not survive a failure)
     const end = () => { if (!fresh && this.#result && prevStale) this.#stale = true; this.#heldStale = false; return this.#finish(id); };
+    clearTimeout(this.#timer);   // a debounced scene change from before this run is covered by its own rescan below
     this.#cancelled = false; this.#dirty = false; this.#error = null; this.#advice = null; this.#adviceError = null; this.#stale = false; this.#warnings = []; this.#sizeNote = ""; this.#adviceFiltered = 0;
     this.#adviceState = "idle"; this.#advicePartial = false; this.#adviceLive = ""; this.#adviceFound = []; this.#announce = ""; this.#copyNote = ""; this.#lastAction = advice === true ? "advise" : "evaluate";
     this.#resetStages();

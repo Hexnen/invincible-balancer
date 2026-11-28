@@ -282,6 +282,15 @@ const base3 = () => [tk("t1", heroes[0], 6, 1, 0), tk("t2", npc, 4, -1, 400), tk
   fire("deleteCombat", { scene: { id: "s" } });
   await sleep(1000);
   ok((await app._prepareContext({})).fight === "", "deleting the combat removes the fight line");
+  // a scene change debounced just before Evaluate is covered by that run's own rescan: the fresh result is not stale
+  fire("createCombat", { scene: { id: "s" } });
+  await app.evaluate();
+  await sleep(1000);
+  ok(!(await app._prepareContext({})).stale, "a change made just before Evaluate does not mark the fresh result stale");
+  // settings that do not change the simulated fight keep the result current (Advise stays available)
+  app.settingChanged("autoReevaluate"); app.settingChanged("difficulty");
+  await sleep(50);
+  ok(!(await app._prepareContext({})).stale, "changing autoReevaluate / difficulty does not mark the result stale");
   store.autoReevaluate = false;
 }
 {

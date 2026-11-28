@@ -1739,8 +1739,7 @@ function challengeTurn(state, ch = state.challenge) {
 function resetTurns(state, mid = null) {
   for (const c of state.combatants) {
     if (mid && c.startTurn) { c.turn = { full: 1, quick: 1, spentQuick: 0, interruptsLeft: 1, ...c.startTurn }; delete c.startTurn; }   // [state] actions already spent in the round in progress (adapter: c.startTurn)
-    else
-    c.turn.full = 1; c.turn.quick = 1; c.turn.spentQuick = 0; c.turn.interruptsLeft = 1;             // ch.4 "Action Reset"
+    else { c.turn.full = 1; c.turn.quick = 1; c.turn.spentQuick = 0; c.turn.interruptsLeft = 1; }   // ch.4 "Action Reset"
     if (c.kind === "vehicle") { c.turn.full = 0; c.turn.quick = 0; }                                // [gaps] a vehicle has no actions: its pilot acts for it
     c.flags.turnsLeft = 0; c.flags.helped = 0; c.flags.movedThisRound = false; c.flags.noMoveThisRound = false;      // MOD-TALENTS: no-movement weapons only bind for the round they were fired
   }

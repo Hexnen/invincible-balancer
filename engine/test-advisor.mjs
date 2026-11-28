@@ -397,4 +397,12 @@ const bigEnc = (n) => { const c = []; for (let i = 0; i < n; i++) c.push(mk("H" 
   const edited = applyDescriptors({ ...hard(), policy: AGG }, []);
   ok(edited.policy && edited.policy.focusFire === 1.0, "edited what-if inputs keep the tactics preset");
 }
+{ // the band is judged on win + draw/2 (the window's headline measure); after.sim / baseline.sim stay friendly wins only
+  const acc = new Acc(prepare(easy()), 1); acc.n = 100; acc.wins = 80; acc.draws = 20;
+  near(acc.win, 0.8, 1e-9, "Acc.win counts friendly wins only");
+  near(acc.score, 0.9, 1e-9, "Acc.score counts a draw as half a win");
+  const r = advise({ input: easy(), band: [0.02, 0.98], budgetMs: 3000, seed: 5 });
+  const s = r.baseline.sim + r.baseline.draw / 2;
+  ok(r.baseline.inBand === (s >= r.band[0] && s <= r.band[1]), `baseline.inBand follows win + draw/2 (${s.toFixed(3)})`);
+}
 done("test-advisor");
