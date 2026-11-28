@@ -232,6 +232,11 @@ ok(fs.existsSync(new URL("templates/balancer.hbs", root)) && fs.existsSync(new U
 
 /* ---------------- bridge: degrades gracefully, and (when the engine is complete) runs a real chunked simulation ---------------- */
 const Bridge = await import("./engine-bridge.mjs");
+{ // winAfter is on the headline's scale (friendly + draw / 2), like the window's advice baseline
+  const u = Bridge.uiSuggestion({ text: "x", after: { sim: 0.5, draw: 0.2 } }, 0, "en");
+  ok(Math.abs(u.winAfter - 0.6) < 1e-9, `streamed suggestion: winAfter counts a draw as half a win (${u.winAfter})`);
+  ok(Bridge.uiSuggestion({ text: "x", after: { sim: 0.5 } }, 0, "en").winAfter === 0.5 && Bridge.uiSuggestion({ text: "x" }, 0, "en").winAfter === null, "winAfter without draws / without after");
+}
 const st = await Bridge.status();
 ok(typeof st.ok === "boolean" && Array.isArray(st.missing), "bridge.status() reports { ok, missing[] } instead of throwing");
 console.log("     engine status:", JSON.stringify({ canFast: st.canFast, canSim: st.canSim, canAdvise: st.canAdvise, missing: st.missing.map((x) => x.name + (x.fn ? `:${x.detail}` : "")) }));

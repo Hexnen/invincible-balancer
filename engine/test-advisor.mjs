@@ -1,6 +1,6 @@
 // run: node engine/test-advisor.mjs   (advisor lands in the band when confirmed by an independent simulation; report object is plain JSON)
 import { ok, eq, near, done } from "./testkit.mjs";
-import { advise, describe, BANDS, applyDescriptors, enumerateEdits, simWin, simWinBatched, prepare } from "./advisor.mjs";
+import { advise, describe, BANDS, applyDescriptors, enumerateEdits, simWin, simWinBatched, prepare, Acc } from "./advisor.mjs";
 import { buildReport, makeReport } from "./report.mjs";
 import { rateEncounter } from "./model.mjs";
 import { simulate } from "./sim.mjs";
@@ -386,5 +386,15 @@ const bigEnc = (n) => { const c = []; for (let i = 0; i < n; i++) c.push(mk("H" 
   ok(approx.risk.approximate === true && approx.notes.some((n) => /przybliż/.test(n.pl)) && approx.risk.anyHeroDying <= 1, "no joint data: flagged approximate, anyHeroDying is a probability (<= 1)");
   const noSim = makeReport({ model });
   ok(noSim.risk.approximate === true && noSim.risk.anyHeroDying >= 0 && noSim.risk.anyHeroDying <= 1, "model-only report: risk flagged approximate");
+}
+{ // the Tactics preset reaches the advisor's simulations: input.policy (a plain preset, as the advisor worker passes it) survives prepare / edits and plays like simulate({ policy })
+  const AGG = { focusFire: 1.0, threatWeight: 0.3, saveQuickWeight: 0.2, quickOpportunity: 0.2, minPushP: 0.1, pushForStunts: true };
+  const inp = prepare({ ...hard(), policy: AGG });
+  ok(inp.policy && inp.policy.focusFire === 1.0, "prepare keeps input.policy");
+  const acc = new Acc(inp, 21).run(200);
+  const ref = simulate({ build: () => structuredClone(prepare(hard())), runs: 200, seed: 21, policy: AGG });
+  ok(Math.abs(acc.win - ref.winRate.friendly) < 1e-9 && Math.abs(acc.draw - ref.winRate.draw) < 1e-9, `advisor sims play the input's tactics preset (${acc.win} vs ${ref.winRate.friendly})`);
+  const edited = applyDescriptors({ ...hard(), policy: AGG }, []);
+  ok(edited.policy && edited.policy.focusFire === 1.0, "edited what-if inputs keep the tactics preset");
 }
 done("test-advisor");

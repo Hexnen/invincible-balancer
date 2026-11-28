@@ -334,9 +334,11 @@ export async function createRunner(scan, items, settings, { shouldStop, useWorke
    Returns the array of suggestions; the array also carries .partial (budget ran out), .elapsedMs and .baseline (non-enumerable, so plain array use is unchanged). */
 const uiLang = () => (globalThis.game?.i18n?.lang === "pl" ? "pl" : "en");
 const locOf = (v, lang) => (v && typeof v === "object" ? v[lang] ?? v.en ?? v.pl ?? "" : v ?? "");
+/* the advisor's after.sim counts friendly wins only (draws are in after.draw); the window's headline and its advice baseline count a draw as half a win, so winAfter does too */
+const winAfterOf = (after) => (after && typeof after.sim === "number" ? after.sim + (typeof after.draw === "number" ? after.draw : 0) / 2 : null);
 /* a streamed advisor suggestion -> what the window shows: { key, rank, text, reason, winAfter, inBand, provisional, edits } in the client language */
 export function uiSuggestion(s, i = 0, lang = uiLang()) {
-  return { key: s.key ?? String(i), rank: s.rank ?? i + 1, text: locOf(s.text, lang), reason: locOf(s.reason, lang), winAfter: s.after?.sim ?? null, inBand: !!s.inBand, provisional: s.provisional !== false, edits: s.edits };
+  return { key: s.key ?? String(i), rank: s.rank ?? i + 1, text: locOf(s.text, lang), reason: locOf(s.reason, lang), winAfter: winAfterOf(s.after), inBand: !!s.inBand, provisional: s.provisional !== false, edits: s.edits };
 }
 export async function advise(scan, items, settings, { sim, fast, target, shouldStop, onProgress, budgetMs } = {}) {
   const ad = await load("advisor");
@@ -347,6 +349,7 @@ export async function advise(scan, items, settings, { sim, fast, target, shouldS
   const args = {
     zones: (scan.zones.length ? scan.zones : [{ id: "A" }]).map((z) => ({ id: z.id })), borders: scan.borders.map((b) => ({ a: b.a, b: b.b })),
     combatants: conv.combatants, options: conv.options ? structuredCloneSafe(conv.options) : null, challenge: lead ? structuredCloneSafe(lead) : null, challenges: more.map(structuredCloneSafe), band: [target[0], target[1]],
+    tactics: TACTICS_PRESETS[settings.tactics] ?? {},
     simRuns: Math.max(100, Math.min(300, Math.round(settings.runs / 6))), baselineRuns: Math.max(200, Math.min(500, Math.round(settings.runs / 4))),
     ...(budgetMs != null ? { budgetMs } : settings.adviceBudgetMs != null ? { budgetMs: settings.adviceBudgetMs } : {})
   };
@@ -365,7 +368,7 @@ export async function advise(scan, items, settings, { sim, fast, target, shouldS
   });
   const lang = uiLang(), loc = (v) => locOf(v, lang);
   const out = (res?.suggestions ?? []).map((s, i) => ({
-    sid: s.key ?? null, rank: s.rank ?? i + 1, text: loc(s.text), reason: loc(s.reason), kind: s.inBand ? "inBand" : s.kind ?? null, winAfter: s.after?.sim ?? s.winAfter ?? null, edits: s.edits
+    sid: s.key ?? null, rank: s.rank ?? i + 1, text: loc(s.text), reason: loc(s.reason), kind: s.inBand ? "inBand" : s.kind ?? null, winAfter: winAfterOf(s.after) ?? s.winAfter ?? null, edits: s.edits
   }));
   Object.defineProperties(out, { partial: { value: !!res?.partial }, elapsedMs: { value: res?.elapsedMs ?? null }, baseline: { value: res?.baseline ?? null } });
   return out;

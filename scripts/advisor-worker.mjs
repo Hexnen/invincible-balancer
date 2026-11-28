@@ -1,5 +1,5 @@
 /* Web worker: runs engine/advisor.mjs off the main thread (the advisor is synchronous and CPU bound, which would freeze Foundry).
-   In:  { id, args: { zones: [{ id }], borders: [{ a, b }], combatants, challenge (definition | null), options (live state: { startMidRound } | null), band, simRuns, baselineRuns, budgetMs } }
+   In:  { id, args: { zones: [{ id }], borders: [{ a, b }], combatants, challenge (definition | null), options (live state: { startMidRound } | null), band, simRuns, baselineRuns, budgetMs, tactics (policy preset, the same one the Evaluate sim plays) } }
    Out: { id, progress: { phase, step, steps, elapsedMs, budgetMs, simulated, found, win?, inBand?, partial?, final?, suggestions?: [{ key, rank, text: {pl,en}, reason: {pl,en}, after, inBand, edits, provisional }] } }   (any number, while the advisor works; forwarded as they are)
         { id, ok: true, result: { baseline, band, suggestions, partial, elapsedMs, stats } } | { id, ok: false, error } */
 self.onmessage = async (ev) => {
@@ -13,7 +13,7 @@ self.onmessage = async (ev) => {
     const list = Array.isArray(args.challenges) && args.challenges.length ? args.challenges.map((d) => makeChallenge(d)) : null;
     const challenge = args.challenge ? (list?.find((c) => c.name === args.challenge.name && c.cr === args.challenge.cr) ?? makeChallenge(args.challenge)) : null;
     const result = advise({
-      input: { map, combatants: args.combatants, challenge, ...(list ? { challenges: list } : {}) }, options: args.options ?? null, band: args.band, simRuns: args.simRuns, baselineRuns: args.baselineRuns,
+      input: { map, combatants: args.combatants, challenge, ...(list ? { challenges: list } : {}), ...(args.tactics ? { policy: args.tactics } : {}) }, options: args.options ?? null, band: args.band, simRuns: args.simRuns, baselineRuns: args.baselineRuns,
       ...(args.budgetMs != null ? { budgetMs: args.budgetMs } : {}),
       onProgress: (p) => { try { self.postMessage({ id, progress: p }); } catch { /* progress is best effort */ } },
     });
