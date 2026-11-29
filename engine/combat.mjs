@@ -718,6 +718,7 @@ function prepChallenge(ch, i) {
   ch.required = ch.required ?? !ch.hazardOnly;
   ch.penalty = ch.penalty ?? 0; ch.resets = ch.resets ?? 0;
   ch.id = ch.id ?? `__challenge${i ? i + 1 : ""}`;
+  if (!ch.hazardOnly && !ch.done && !ch.failed && (ch.solved || (Number.isFinite(ch.cr) && ch.cr <= 0))) ch.done = true;      // already overcome in Foundry (CR 0): no roll needed (model.mjs starts it done too)
 }
 const openChallenges = (state) => state.challenges.filter((ch) => !ch.done && !ch.failed);
 
@@ -1769,7 +1770,7 @@ function initChooser(state, c) {
 function midOrder(state, mid) {
   const entries = [], listed = new Map();
   let curCard = 0, maxCard = 0, chEntry = false;
-  const eligible = (c) => !(c.dead || c.flags.fled || c.flags.ko || (c.broken && !Crits.canRally(c)));
+  const eligible = (c) => !(c.dead || c.flags.fled || c.flags.ko || (c.broken && !Crits.canRally(c)) || c.kind === "vehicle");      // vehicles draw no initiative (as in buildOrder)
   const chMember = () => ({ id: "__challenge", kind: "challenge", name: "Challenge", flags: {} });
   const ownCard = tickMode(state) === "ownCard";
   const chLive = () => ownCard && state.challenge && !state.challenge.done && !state.challenge.failed;

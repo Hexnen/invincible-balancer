@@ -291,6 +291,9 @@ const base3 = () => [tk("t1", heroes[0], 6, 1, 0), tk("t2", npc, 4, -1, 400), tk
   app.settingChanged("autoReevaluate"); app.settingChanged("difficulty");
   await sleep(50);
   ok(!(await app._prepareContext({})).stale, "changing autoReevaluate / difficulty does not mark the result stale");
+  // ...also when difficulty changes during a run (the run's final render reads the new band; Advise stays available)
+  { const run = app.evaluate(); await sleep(0); const wasBusy = app.busy; app.settingChanged("difficulty"); await run; await sleep(50);
+    ok(wasBusy && !(await app._prepareContext({})).stale, "changing difficulty during a run does not mark the finished result stale"); }
   store.autoReevaluate = false;
 }
 {

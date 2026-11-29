@@ -266,6 +266,10 @@ eq(inferLevel("Flight", "", "").level, "basic", "no level and no text -> basic")
     const b2 = mkc("b", "enemy", "A", { hp: 40 }); b2.statuses = [{ id: "stunned", data: {} }];
     st = mkState([mkc("a", "friendly", "A"), b2], { options: { startMidRound: { order: [] }, maxRounds: 2 }, seed: 3 });
     runRound(st); eq(acts(st, "b"), 0, "a stunned token misses its turn"); ok(!st.byId.get("b").statuses.some((s) => s.id === "stunned"), "...and the stun is gone afterwards");
+    /* a vehicle draws no initiative in the round in progress either (as in buildOrder) */
+    { const v = mkc("v", "friendly", "A"); v.kind = "vehicle"; v.flags.vehicle = { type: "ground" };
+      st = mkState([mkc("a", "friendly", "A"), mkc("b", "enemy", "A", { hp: 40 }), v], { options: { startMidRound: { order: [{ id: "v", card: 2, status: "pending" }, { id: "a", card: 3, status: "current" }] }, maxRounds: 2 }, seed: 3 });
+      runRound(st); ok(st.order.length > 0 && !st.order.some((e) => e.members.some((m) => m.kind === "vehicle")), "mid-round order: no initiative turn for a vehicle (listed or not)"); }
   }
 }
 /* challenge matching + CR / time-limit mapping (mocked world actors) */
@@ -333,6 +337,13 @@ eq(inferLevel("Flight", "", "").level, "basic", "no level and no text -> basic")
   function mkc2(id, side, zone) { return actorToCombatant(by(heroes, "Invincible"), { index, side, zone, id }); }
   const st = createState({ map: map(), combatants: [mkh("h", "friendly", "A"), mkh("e", "enemy", "B")], challenges: defs.map((x) => makeChallenge(x)), seed: 3, options: { log: false } });
   ok(st.challenges.length === 2 && st.challenges[0].side === "friendly" && st.challenges[1].hazardOnly === true, "createState takes both definitions (side + hazardOnly kept)");
+  // a challenge already overcome in Foundry (CR 0 of 6) starts done: it neither blocks the heroes' win nor fails on the clock
+  { const solved = challengeFromActor(mkc("Runaway Train", { h: [0, 6], r: [1, 3] })); solved.id = "ks";
+    ok(solved.solved === true && solved.cr === 0, "adapter marks the CR 0 challenge solved");
+    const st2 = createState({ map: map(), combatants: [mkh("h", "friendly", "A")], challenges: [makeChallenge(solved)], seed: 3, options: { log: false } });
+    ok(st2.challenges[0].done === true && !st2.challenges[0].failed, "createState starts a solved challenge done");
+    const hz = createState({ map: map(), combatants: [mkh("h", "friendly", "A")], challenges: [makeChallenge({ name: "hz", cr: 0, timeLimit: 2, hazardOnly: true, side: null, objectives: [] })], seed: 3, options: { log: false } });
+    ok(!hz.challenges[0].done, "a hazard-only challenge at CR 0 keeps ticking (its hazards stay on)"); }
 }
 
 

@@ -123,8 +123,8 @@ export class EncounterBalancerApp extends HandlebarsApplicationMixin(Application
   /* a setting changed (world settings screen or the panel here) */
   settingChanged(key) {
     if (!this.rendered || QUIET_KEYS.has(key)) return;
+    if (BAND_KEYS.has(key)) return this.busy ? undefined : this.render();   // during a run: the run's own final render reads the new band
     if (this.busy) { this.#dirty = true; return; }
-    if (BAND_KEYS.has(key)) return this.render();
     this.#rescan(SCAN_KEYS.has(key)).then(() => {
       if (!this.rendered) return;
       if (this.busy) return;   // a run started meanwhile: it already uses the new setting
