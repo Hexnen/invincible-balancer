@@ -123,7 +123,7 @@ export async function toCombatants(items, settings = {}, scan = null) {
   let options = null;
   if (settings.readActions !== false) {
     const lead = leadChallenge(challenges);
-    const mid = typeof ad.mod.buildStartMidRound === "function" && scan?.combat?.usable ? ad.mod.buildStartMidRound(scan.combat, new Set(combatants.map((c) => c.id)), { challengeId: lead?.id ?? null }) : null;
+    const mid = typeof ad.mod.buildStartMidRound === "function" && scan?.combat?.usable ? ad.mod.buildStartMidRound(scan.combat, new Set(combatants.map((c) => c.id)), { challengeId: lead?.id ?? null, challengeIds: challenges.map((c) => c.id).filter((x) => x != null) }) : null;
     if (mid) options = { startMidRound: mid };
     else if (combatants.some((c) => c.startTurn)) options = { startMidRound: { order: [] } };
   }
@@ -306,11 +306,12 @@ export async function createRunner(scan, items, settings, { shouldStop, useWorke
         pending.set(id, {
           id,
           onCalib: async (c) => {
-            last = c.merged ?? null;
+            const calib = c.merged ?? null;      // kept out of `last` until the run goes on: a stop while the scale question is open returns null (as Cancel does), not a 1-fight result
             try {
               const decided = opts.onCalibrated ? await opts.onCalibrated(c.ms, runs) : runs;
               if (over) return;
               if (decided == null) { kill(); finish(resolve, null); return; }
+              last = calib;
               const target = Math.max(1, Math.min(runs, Math.round(decided)));
               try { opts.onProgress?.(c.done ?? 1, Math.max(c.done ?? 1, target), last); } catch { /* UI callback */ }
               w?.postMessage({ id, op: "go", runs: target });

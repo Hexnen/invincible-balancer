@@ -336,13 +336,17 @@ function applyLiveState(c, a, opts, rep) {
 
 /* The simulator's round-in-progress input from a scan's combat info (scripts/scene-scan.mjs `scan.combat`):
    combat = { entries: [{ key, initiative, status: "acted"|"current"|"pending", slot, slots, defeated }] }.
-   ids = Set of combatant ids in the fight, challengeId = id of the lead challenge (or null). -> options.startMidRound (or null: nothing usable). */
-export function buildStartMidRound(combat, ids, { challengeId = null } = {}) {
-  const raw = (Array.isArray(combat?.entries) ? combat.entries : []).filter((e) => isObj(e) && !e.defeated && (ids.has(e.key) || e.key === challengeId) && Number.isFinite(Number(e.initiative)) && e.initiative !== null);
+   ids = Set of combatant ids in the fight, challengeId = id of the lead challenge (or null), challengeIds = ids of every challenge in the fight (each one's card
+   ticks its own clock; an entry keeps its id so the engine finds the matching challenge). -> options.startMidRound (or null: nothing usable). */
+export function buildStartMidRound(combat, ids, { challengeId = null, challengeIds = null } = {}) {
+  const chIds = new Set(challengeIds ?? []);
+  if (challengeId != null) chIds.add(challengeId);
+  const isCh = (k) => chIds.has(k);
+  const raw = (Array.isArray(combat?.entries) ? combat.entries : []).filter((e) => isObj(e) && !e.defeated && (ids.has(e.key) || isCh(e.key)) && Number.isFinite(Number(e.initiative)) && e.initiative !== null);
   if (!raw.length) return null;
   const v = raw.map((e) => Number(e.initiative));
   const asc = v.every((x, i) => i === 0 || x >= v[i - 1]);   // an ascending live order keeps its card numbers (Combat Veteran reads them); anything else is ranked
-  const order = raw.map((e, i) => ({ id: e.key, card: asc ? Number(e.initiative) : i + 1, status: e.status, extra: (e.slot ?? 1) > 1, challenge: e.key === challengeId }));
+  const order = raw.map((e, i) => ({ id: e.key, card: asc ? Number(e.initiative) : i + 1, status: e.status, extra: (e.slot ?? 1) > 1, challenge: isCh(e.key) }));
   if (!order.some((o) => o.status !== "acted")) return { order, runRoundStartHooks: false, allActed: true };
   return { order };
 }

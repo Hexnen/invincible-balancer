@@ -16,11 +16,12 @@ const post = (m) => self.postMessage(m);
 let ctx = null, job = null;
 
 async function setup(args) {
-  const [sim, zones, ch, fx, tc, md] = await Promise.all([
+  const [sim, zones, ch, fx, tc, md, ad] = await Promise.all([
     import("../engine/sim.mjs"), import("../engine/zones.mjs"), import("../engine/challenge.mjs"), import("../engine/effects/index.mjs"),
-    import("../engine/tactics.mjs").catch(() => null), import("../engine/model.mjs")
+    import("../engine/tactics.mjs").catch(() => null), import("../engine/model.mjs"), import("../engine/adapter.mjs")
   ]);
   fx.registerAll();
+  ad.ensureAdapterModel();   // the "__adapter" gear model (current Health / Resolve, slugfest dice) lives in this realm's registry too, not only on the main thread
   const rate = ["rateEncounter", "evaluate", "rate", "fastRate"].map((n) => md[n]).find((f) => typeof f === "function");
   const list = Array.isArray(args.challenges) ? args.challenges : [];
   const mkChallenge = () => {

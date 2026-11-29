@@ -12,7 +12,7 @@ import { makeRelevance } from "./relevance.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 const SCAN_KEYS = new Set(["zoneSource", "zoneRadius", "neutral", "includeHidden", "readActions", "minions"]);
-const QUIET_KEYS = new Set(["adviceBudgetMs", "autoAdvice", "autoReevaluate"]);   // these never change the scene reading (the next advice run picks them up)
+const QUIET_KEYS = new Set(["adviceBudgetMs", "autoAdvice", "autoReevaluate", "runs"]);   // these never change the scene reading or the simulated fight (the next evaluation / advice run picks them up)
 const BAND_KEYS = new Set(["difficulty"]);   // only the target band: the headline and the next advice run read it fresh, the simulated fight is unchanged (re-render, not stale)
 const STAGES = ["scan", "fast", "sim", "advice"];
 const MAX_BUDGET = 60000;

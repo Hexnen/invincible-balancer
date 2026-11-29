@@ -53,7 +53,10 @@ export function normalize(raw, source = "sim") {
   if (wr && typeof wr === "object") {
     f = share(pick(wr, ["friendly", "heroes", "f"])) ?? 0; e = share(pick(wr, ["enemy", "enemies", "e"])); d = share(pick(wr, ["draw", "d"])) ?? 0;
     if (e === null) e = clamp(1 - f - d, 0, 1);
-  } else if (isNum(wr)) { f = share(wr); e = clamp(1 - f, 0, 1); }
+  } else if (isNum(wr)) {
+    // the fast model sends pWin / pEnemy / pDraw: its draws stay draws (the headline counts them as half a win, as for the sim), not enemy wins
+    f = share(wr); d = isNum(raw.pDraw) ? share(raw.pDraw) : 0; e = isNum(raw.pEnemy) ? share(raw.pEnemy) : clamp(1 - f - d, 0, 1);
+  }
   else if (isNum(raw.advantage)) { f = clamp((Number(raw.advantage) + 1) / 2, 0, 1); e = 1 - f; }
   else return null;
   const advantage = isNum(raw.advantage) && !(wr && typeof wr === "object") ? clamp(Number(raw.advantage), -1, 1) : clamp(f - e, -1, 1);

@@ -135,6 +135,7 @@ function enumerateEdits(input, { editSide = "enemy", maxEnemies = 10, maxChallen
   const chs = chList(input);
   chs.forEach((ch, i) => {
     if (!workable(ch) || ch.done || ch.failed) return;
+    if (ch.solved || (Number.isFinite(ch.cr) && ch.cr <= 0)) return;      // already overcome in Foundry: the fight starts it done (combat.mjs prepChallenge), so no edit of it changes the result
     const key = chKey(ch, i), tag = chName(input, ch), sd = chSide(ch), copy = /\+\d*$/.test(key);
     if (copy) return;                      // copies made by an earlier "add challenge" step are not edited again
     if (ch.timeLimit) for (const by of [-5, -4, -3, -2, -1, 1, 2, 3, 4]) {

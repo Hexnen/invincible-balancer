@@ -102,6 +102,9 @@ const snap = (x) => JSON.stringify(x, (k, v) => (v instanceof Map ? [...v] : v))
   ok(enumerateEdits(prepare(withPower)).some((e) => e.type === "power" && e.by === 1), "edit kind: power level step");
   const ck = new Set(enumerateEdits(prepare(challengeEnc())).map((e) => e.type));
   ok(ck.has("timeLimit") && ck.has("cr"), "edit kinds for a challenge: time limit and CR");
+  // a challenge already solved in Foundry (CR 0, solved; makeChallenge leaves done false) starts done in every fight: no edits are offered on it
+  const solved = challengeEnc(); Object.assign(solved.challenge, { cr: 0, maxCr: 0, solved: true, done: false });
+  ok(!enumerateEdits(prepare(solved)).some((e) => ["cr", "timeLimit", "addChallenge", "removeChallenge"].includes(e.type)), "no CR / time-limit / copy edits on a challenge already solved in Foundry");
 }
 
 // ---- challenge advice

@@ -8,6 +8,7 @@ self.onmessage = async (ev) => {
     const { advise } = await import("../engine/advisor.mjs");
     const { makeMap } = await import("../engine/zones.mjs");
     const { makeChallenge } = await import("../engine/challenge.mjs");
+    (await import("../engine/adapter.mjs")).ensureAdapterModel();   // the "__adapter" gear model (current Health / Resolve) must exist in this worker's registry too
     const map = makeMap(args.zones.map((z) => ({ id: z.id, terrain: "street" })), args.borders);
     // several challenges: the lead one (`challenge`, the only one the advisor edits) is the same object as the first entry of `challenges`
     const list = Array.isArray(args.challenges) && args.challenges.length ? args.challenges.map((d) => makeChallenge(d)) : null;

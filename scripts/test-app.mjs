@@ -183,6 +183,15 @@ const base3 = () => [tk("t1", heroes[0], 6, 1, 0), tk("t2", npc, 4, -1, 400), tk
   ctx = await app._prepareContext({});
   ok(ctx.stages[2].state === "stopped" && ctx.progress.text.includes("Stopped") && !app.busy, "cancelling the guard stops the run cleanly");
   ok(ctx.progress.has, "cancelling the scale question leaves a still progress bar, not an endless indeterminate one");
+  // the window's Stop while the scale question is open: the dialog closes slowly (DialogV2), the 100 ms poll fires first; the 1 calibration fight must not replace the fast result
+  { let asked = false;
+    foundry.applications.api.DialogV2 = { wait: (o) => new Promise((r) => { asked = true; o.render?.(null, { close: () => setTimeout(() => r(null), 400) }); }) };
+    const run = app.evaluate();
+    for (let k = 0; k < 400 && !asked; k++) await sleep(25);
+    app.stop(); await run;
+    ctx = await app._prepareContext({});
+    ok(asked && ctx.h.has && /fast model/.test(ctx.h.source) && !ctx.stale, `Stop during the scale question keeps the fast result, not a 1-fight simulation (${ctx.h.source})`);
+    foundry.applications.api.DialogV2 = { wait: async (o) => { dlg = o; return choice; } }; }
   choice = "all"; SCALE.hardCapMs = 1200;
   await app.evaluate();
   ctx = await app._prepareContext({});
@@ -288,9 +297,9 @@ const base3 = () => [tk("t1", heroes[0], 6, 1, 0), tk("t2", npc, 4, -1, 400), tk
   await sleep(1000);
   ok(!(await app._prepareContext({})).stale, "a change made just before Evaluate does not mark the fresh result stale");
   // settings that do not change the simulated fight keep the result current (Advise stays available)
-  app.settingChanged("autoReevaluate"); app.settingChanged("difficulty");
+  app.settingChanged("autoReevaluate"); app.settingChanged("difficulty"); app.settingChanged("runs");
   await sleep(50);
-  ok(!(await app._prepareContext({})).stale, "changing autoReevaluate / difficulty does not mark the result stale");
+  ok(!(await app._prepareContext({})).stale, "changing autoReevaluate / difficulty / runs does not mark the result stale");
   // ...also when difficulty changes during a run (the run's final render reads the new band; Advise stays available)
   { const run = app.evaluate(); await sleep(0); const wasBusy = app.busy; app.settingChanged("difficulty"); await run; await sleep(50);
     ok(wasBusy && !(await app._prepareContext({})).stale, "changing difficulty during a run does not mark the finished result stale"); }

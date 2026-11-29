@@ -1769,17 +1769,21 @@ function initChooser(state, c) {
    of the round start are NOT repeated (they already happened). */
 function midOrder(state, mid) {
   const entries = [], listed = new Map();
-  let curCard = 0, maxCard = 0, chEntry = false;
+  let curCard = 0, maxCard = 0;
+  const chEntry = new Set();                                                                                                       // challenges that already have their card this round
   const eligible = (c) => !(c.dead || c.flags.fled || c.flags.ko || (c.broken && !Crits.canRally(c)) || c.kind === "vehicle");      // vehicles draw no initiative (as in buildOrder)
-  const chMember = () => ({ id: "__challenge", kind: "challenge", name: "Challenge", flags: {} });
+  const chMember = (ch) => ({ id: ch.id ?? "__challenge", kind: "challenge", name: ch.name ?? "Challenge", flags: {}, challenge: ch });
   const ownCard = tickMode(state) === "ownCard";
-  const chLive = () => ownCard && state.challenge && !state.challenge.done && !state.challenge.failed;
+  const chLive = (ch) => ownCard && ch && !ch.done && !ch.failed;
+  // a tracker entry stands for the challenge with its id; an entry without a matching id stands for the lead one (older callers sent only the lead)
+  const chOf = (o) => (o.id != null ? state.challenges.find((ch) => ch.id === o.id) : null) ?? state.challenge;
   for (const o of mid.order ?? []) {
     const card = Number(o.card);
     if (!Number.isFinite(card)) continue;
     if (o.challenge) {
-      if (!ownCard) { if (o.status !== "pending" && state.challenge) state.challenge.tickedRound = state.round; continue; }      // the live challenge card already ticked this round: the end-of-round tick must not count it twice
-      if (chLive() && !chEntry) { chEntry = true; maxCard = Math.max(maxCard, card); entries.push({ card, members: [chMember()], held: false, done: o.status === "acted", extra: false, challenge: true, group: null, seq: 0 }); if (o.status === "current") curCard = card; }
+      const ch = chOf(o);
+      if (!ownCard) { if (o.status !== "pending" && ch) ch.tickedRound = state.round; continue; }      // the live challenge card already ticked this round: the end-of-round tick must not count it twice
+      if (chLive(ch) && !chEntry.has(ch)) { chEntry.add(ch); maxCard = Math.max(maxCard, card); entries.push({ card, members: [chMember(ch)], held: false, done: o.status === "acted", extra: false, challenge: true, group: null, seq: 0 }); if (o.status === "current") curCard = card; }
       continue;
     }
     const c = state.byId.get(o.id);
@@ -1797,7 +1801,8 @@ function midOrder(state, mid) {
     const have = listed.get(c.id) ?? 0, need = drawsOf(state, c) - have;
     for (let k = 0; k < need; k++) entries.push({ card: Math.max(draw(), curCard) + 0.001 * entries.length, members: [c], held: false, done: false, extra: have + k > 0, challenge: false, group: null, seq: 0 });
   }
-  if (chLive() && !chEntry) entries.push({ card: Math.max(11, maxCard + 1), members: [chMember()], held: false, done: false, extra: false, challenge: true, group: null, seq: 0 });
+  let late = 0;
+  for (const ch of state.challenges) if (chLive(ch) && !chEntry.has(ch)) entries.push({ card: Math.max(11, maxCard + 1) + 0.001 * late++, members: [chMember(ch)], held: false, done: false, extra: false, challenge: true, group: null, seq: 0 });      // [gaps] one card per open challenge
   state.order = Init.sortOrder(entries);
   for (const e of state.order) if (!e.done) for (const m of e.members) { m.flags.turnsLeft = (m.flags.turnsLeft || 0) + 1; if (!e.extra && !e.challenge) m.flags.lastInitCard = e.card; }
   return state.order;

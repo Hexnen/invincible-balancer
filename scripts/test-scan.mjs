@@ -160,6 +160,9 @@ near(ns.tokens.a.risk, 0.2, 1e-9, "normalize sim: risk = pBroken");
 const fast = normalize({ advantage: -0.4, pWin: 0.3, rounds: 4.2, sides: { friendly: { expHealthLost: 9 }, enemy: { expHealthLost: 5 } }, combatants: [{ id: "h", name: "H", side: "friendly", contribution: 0.7, pOut: 0.5, expHealthLost: 6 }, { id: "g", name: "G", side: "enemy", contribution: 1, pOut: 0.2, expHealthLost: 5 }], challenge: { pDone: 0.4 }, challengeNames: [{ id: "c1", name: "Bomb" }] }, "fast");
 near(fast.advantage, -0.4, 1e-9, "normalize fast: advantage as given");
 near(fast.win.friendly, 0.3, 1e-9, "normalize fast: pWin");
+{ const fd = normalize({ advantage: 0.3, pWin: 0.55, pEnemy: 0.25, pDraw: 0.2, rounds: 3 }, "fast");
+  ok(Math.abs(fd.win.draw - 0.2) < 1e-9 && Math.abs(fd.win.enemy - 0.25) < 1e-9, "normalize fast: pDraw stays a draw, pEnemy is the enemy share");
+  eq(headline(fd, [0.65, 0.85]).verdictKey, headline(normalize({ winRate: { friendly: 0.55, enemy: 0.25, draw: 0.2 }, runs: 100 }, "sim"), [0.65, 0.85]).verdictKey, "normalize fast: same band verdict as a sim with the same shares (draw = half a win)"); }
 eq([fast.healthLost.friendly, fast.rounds, fast.tokens.h.risk, fast.tokens.h.healthLost, fast.challenges[0].id, fast.challenges[0].p], [9, 4.2, 0.5, 6, "c1", 0.4], "normalize fast: sides, rounds, tokens, challenge");
 eq(normalize(null), null, "normalize: null");
 eq(normalize({ nothing: 1 }), null, "normalize: unknown shape is null, not a crash");

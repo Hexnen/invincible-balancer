@@ -344,6 +344,23 @@ eq(inferLevel("Flight", "", "").level, "basic", "no level and no text -> basic")
     ok(st2.challenges[0].done === true && !st2.challenges[0].failed, "createState starts a solved challenge done");
     const hz = createState({ map: map(), combatants: [mkh("h", "friendly", "A")], challenges: [makeChallenge({ name: "hz", cr: 0, timeLimit: 2, hazardOnly: true, side: null, objectives: [] })], seed: 3, options: { log: false } });
     ok(!hz.challenges[0].done, "a hazard-only challenge at CR 0 keeps ticking (its hazards stay on)"); }
+  // mid-round with two challenges: every challenge whose live card already came up has ticked in Foundry, so round 1 must not tick it again;
+  // in ownCard mode a challenge whose card is still pending gets its own card (and ticks once)
+  { const two = () => [makeChallenge({ ...challengeFromActor(mkc("Runaway Train", { h: [30, 30], r: [5, 5] })), id: "c1" }), makeChallenge({ ...challengeFromActor(mkc("Toxic Accident", { h: [30, 30], r: [5, 5] })), id: "c2" })];
+    const ids = new Set(["h", "e"]);
+    const acted = { entries: [{ key: "h", initiative: 1, status: "acted" }, { key: "c1", initiative: 2, status: "acted" }, { key: "c2", initiative: 3, status: "acted" }, { key: "e", initiative: 4, status: "current" }] };
+    const mid = buildStartMidRound(acted, ids, { challengeId: "c1", challengeIds: ["c1", "c2"] });
+    ok(mid.order.filter((o) => o.challenge).map((o) => o.id).join() === "c1,c2", "buildStartMidRound keeps every challenge's entry, tagged with its id");
+    let s = createState({ map: map(), combatants: [mkh("h", "friendly", "A"), mkh("e", "enemy", "B")], challenges: two(), seed: 3, options: { log: false, startMidRound: mid, maxRounds: 3 } });
+    runRound(s);
+    ok(s.challenges.every((ch) => ch.timeLeft === 5), `endOfRound: no challenge whose card already came up ticks again in round 1 (${s.challenges.map((ch) => ch.timeLeft)})`);
+    const pend = { entries: [{ key: "h", initiative: 1, status: "acted" }, { key: "c1", initiative: 2, status: "acted" }, { key: "e", initiative: 4, status: "current" }, { key: "c2", initiative: 5, status: "pending" }] };
+    s = createState({ map: map(), combatants: [mkh("h", "friendly", "A"), mkh("e", "enemy", "B")], challenges: two(), seed: 3, options: { log: false, challengeTick: "ownCard", startMidRound: buildStartMidRound(pend, ids, { challengeId: "c1", challengeIds: ["c1", "c2"] }), maxRounds: 3 } });
+    runRound(s);
+    ok(s.challenges[0].timeLeft === 5 && s.challenges[1].timeLeft === 4, `ownCard: the acted lead does not tick, the pending second challenge ticks on its own card (${s.challenges.map((ch) => ch.timeLeft)})`);
+    s = createState({ map: map(), combatants: [mkh("h", "friendly", "A"), mkh("e", "enemy", "B")], challenges: two(), seed: 3, options: { log: false, challengeTick: "ownCard", startMidRound: { order: [{ id: "h", card: 1, status: "acted" }, { id: "e", card: 4, status: "current" }] }, maxRounds: 3 } });
+    runRound(s);
+    ok(s.challenges.every((ch) => ch.timeLeft === 4), `ownCard: challenges without a tracker entry each get a late card in round 1 (${s.challenges.map((ch) => ch.timeLeft)})`); }
 }
 
 
