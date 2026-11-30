@@ -1,0 +1,9 @@
+{
+  "name": "invincible-balancer",
+  "private": true,
+  "description": "Dev scripts only; Foundry does not read this file. Tests: engine/test/, tools: engine/tools/.",
+  "scripts": {
+    "test": "node engine/test/run.mjs",
+    "test:long": "node engine/test/run.mjs --long"
+  }
+}

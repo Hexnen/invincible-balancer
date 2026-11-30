@@ -15,11 +15,11 @@
    "power:Camouflage: spotting rolls -3 (flag); after a still turn attackers roll INTUITION at -3 or forfeit",
    "power:Camouflage: no passive roll after a turn spent moving or attacking"
   ],
-  "scenarios": "engine/test-scenarios-mod-talents.mjs",
+  "scenarios": "engine/test/test-scenarios-mod-talents.mjs",
   "fixes": [
    "F21"
   ],
-  "regression": "engine/effects/test-fixes.mjs"
+  "regression": "engine/test/effects/test-fixes.mjs"
  },
  "power:Extra Limb(s)": {
   "modelled": "full",
@@ -35,7 +35,7 @@
    "power:Extra Limb(s): monstrous: +5 dice to grapple and to resist breaking free",
    "power:Extra Limb(s) + boost:Multiple Limbs: Multiple Limbs: three grapple targets"
   ],
-  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+  "scenarios": "engine/test/test-scenarios-mod-talents.mjs"
  },
  "power:Size Alteration": {
   "modelled": "full",
@@ -60,13 +60,13 @@
    "power:Size Alteration: grow: 2 zones per quick action; a Slugfest Damage override follows STRENGTH",
    "power:Size Alteration: growth damage is not combined with a Strike bonus: the better one stays"
   ],
-  "scenarios": "engine/test-scenarios-mod-talents.mjs",
+  "scenarios": "engine/test/test-scenarios-mod-talents.mjs",
   "fixes": [
    "F4",
    "F5",
    "F19"
   ],
-  "regression": "engine/effects/test-fixes.mjs"
+  "regression": "engine/test/effects/test-fixes.mjs"
  },
  "power:Duplication": {
   "modelled": "full",
@@ -91,11 +91,11 @@
    "power:Duplication + limit:Traumatic Duplication: 1 stress each time the copy bonus is reduced",
    "power:Duplication: 1 stress: extra full action instead of the copy bonus for the round; slugfest reach 1 while copies exist"
   ],
-  "scenarios": "engine/test-scenarios-mod-talents.mjs",
+  "scenarios": "engine/test/test-scenarios-mod-talents.mjs",
   "fixes": [
    "F7"
   ],
-  "regression": "engine/effects/test-fixes.mjs"
+  "regression": "engine/test/effects/test-fixes.mjs"
  },
  "power:Signature Item": {
   "modelled": "full",
@@ -114,7 +114,7 @@
    "power:Signature Item: monstrous: +5 dice to the chosen attribute only",
    "power:Signature Item: item lost: no bonus, powers of the same source flagged"
   ],
-  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+  "scenarios": "engine/test/test-scenarios-mod-talents.mjs"
  },
  "power:Transformation": {
   "modelled": "partial",
@@ -136,7 +136,7 @@
    "power:Transformation: monstrous: Damage 6 against non-living targets ignoring Armor, weight rating 10",
    "power:Transformation: living targets are not valid; barriers up to rating-2 armor, +1 stress per extra point (max 2)"
   ],
-  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+  "scenarios": "engine/test/test-scenarios-mod-talents.mjs"
  },
  "power:Life Support": {
   "modelled": "partial",
@@ -152,7 +152,7 @@
   "tests": [
    "power:Life Support + boost:Effective Support + limit:Breathing Only: 1 stress: hazard immunity flags; Breathing Only drops radiation and hunger; Effective Support marks weeks"
   ],
-  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+  "scenarios": "engine/test/test-scenarios-mod-talents.mjs"
  },
  "power:Intangibility": {
   "modelled": "full",
@@ -171,7 +171,7 @@
    "power:Intangibility: 1 stress quick interrupt makes a slugfest or shooting attack miss",
    "power:Intangibility: walks through a wall as part of a one-zone move"
   ],
-  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+  "scenarios": "engine/test/test-scenarios-mod-talents.mjs"
  },
  "power:Adhesion": {
   "modelled": "full",
@@ -186,7 +186,7 @@
   "tests": [
    "power:Adhesion: climbing to an elevated position next to a building"
   ],
-  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+  "scenarios": "engine/test/test-scenarios-mod-talents.mjs"
  },
  "power:Shapeshifting": {
   "modelled": "partial",
@@ -204,11 +204,11 @@
   "tests": [
    "power:Shapeshifting + boost:Potent Form: full action shapeshift; wings fly 2 zones (no stress boost); Potent Form STRENGTH +2; undone when broken"
   ],
-  "scenarios": "engine/test-scenarios-mod-talents.mjs",
+  "scenarios": "engine/test/test-scenarios-mod-talents.mjs",
   "fixes": [
    "F12"
   ],
-  "regression": "engine/effects/test-fixes.mjs"
+  "regression": "engine/test/effects/test-fixes.mjs"
  },
  "power:Elongation": {
   "modelled": "full",
@@ -224,7 +224,7 @@
   "tests": [
    "power:Elongation: slugfest across a border (range 1) with slugfest damage; reach flag"
   ],
-  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+  "scenarios": "engine/test/test-scenarios-mod-talents.mjs"
  },
  "power:Healing": {
   "modelled": "full",
@@ -240,7 +240,7 @@
    "power:Healing + boost:Distant Healing: touch needs the same zone; Distant Healing reaches an adjacent zone",
    "power:Healing + boost:Mass Healing: one more target per stress, one roll for all"
   ],
-  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+  "scenarios": "engine/test/test-scenarios-mod-talents.mjs"
  },
  "power:Quickness": {
   "modelled": "full",
@@ -256,7 +256,7 @@
    "power:Quickness: 1 stress, once per round: extra quick or full action on the turn",
    "power:Quickness: as an interrupt: extra quick action when attacked with none left"
   ],
-  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+  "scenarios": "engine/test/test-scenarios-mod-talents.mjs"
  },
  "power:Swinging": {
   "modelled": "full",
@@ -273,7 +273,7 @@
    "power:Swinging + boost:Fast Swinging + limit:Brachiation: 2/4 zones, Fast 4/8, anchors only; Brachiation needs an anchor zone itself and cannot pull",
    "power:Swinging: pull: full action, shooting-style opposed roll, no damage, moves the target into the swinger's zone"
   ],
-  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+  "scenarios": "engine/test/test-scenarios-mod-talents.mjs"
  },
  "power:Swimming": {
   "modelled": "full",
@@ -289,7 +289,7 @@
   "tests": [
    "power:Swimming + boost:Fast Swimmer: 2/4 zones, Fast Swimmer 4/8, only through water"
   ],
-  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+  "scenarios": "engine/test/test-scenarios-mod-talents.mjs"
  },
  "power:Burrowing": {
   "modelled": "full",
@@ -306,7 +306,7 @@
   "tests": [
    "power:Burrowing + boost:Tunneling: 2/4 zones through walls; Tunneling leaves the crossed borders open"
   ],
-  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+  "scenarios": "engine/test/test-scenarios-mod-talents.mjs"
  },
  "power:Flight": {
   "modelled": "full",
@@ -334,7 +334,7 @@
    "power:Flight: from sky high a full action brings the flyer down to the enemy's altitude",
    "power:Flight + limit:Gliding: Gliding: never ends higher than it started, no sky offers, lands at the end of a turn without a flight move"
   ],
-  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+  "scenarios": "engine/test/test-scenarios-mod-talents.mjs"
  },
  "power:Teleportation": {
   "modelled": "full",
@@ -358,11 +358,11 @@
    "power:Teleportation + boost:Teleport Allies: one ally comes along free, each further ally costs 1 stress (max 4 with the boost's three extra)",
    "power:Teleportation + boost:Quick Teleport: shooting attack at range 0/1: Major teleport (4 zones) ends beyond the range, the shot misses"
   ],
-  "scenarios": "engine/test-scenarios-mod-talents.mjs",
+  "scenarios": "engine/test/test-scenarios-mod-talents.mjs",
   "fixes": [
    "F10"
   ],
-  "regression": "engine/effects/test-fixes.mjs"
+  "regression": "engine/test/effects/test-fixes.mjs"
  },
  "power:Super-Speed": {
   "modelled": "full",
@@ -383,7 +383,7 @@
    "power:Super-Speed: monstrous: 16 zones per action, 32 with 1 stress",
    "power:Super-Speed + boost:Untouchable Speed: 1 stress quick interrupt: moves out of a slugfest attacker's zone, the attack misses"
   ],
-  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+  "scenarios": "engine/test/test-scenarios-mod-talents.mjs"
  },
  "power:Leaping": {
   "modelled": "full",
@@ -404,7 +404,7 @@
    "power:Leaping: monstrous: 16 zones per action, 32 with 1 stress",
    "power:Leaping: +2 dice on a charge, none on other attacks"
   ],
-  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+  "scenarios": "engine/test/test-scenarios-mod-talents.mjs"
  },
  "power:Precognition": {
   "modelled": "partial",
@@ -417,7 +417,7 @@
   "tests": [
    "power:Precognition + power:Postcognition + power:Clairvoyance: narrative powers add no offers, interrupts or dice (0 bonus)"
   ],
-  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+  "scenarios": "engine/test/test-scenarios-mod-talents.mjs"
  },
  "power:Empathy": {
   "modelled": "partial",
@@ -432,7 +432,7 @@
   "tests": [
    "power:Empathy: PRESENCE roll: each 6 takes 1 Resolve from an enemy or restores 3 Resolve to an ally; +3 dice to lie detection"
   ],
-  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+  "scenarios": "engine/test/test-scenarios-mod-talents.mjs"
  },
  "power:Enhanced Senses": {
   "modelled": "partial",
@@ -446,7 +446,7 @@
   "tests": [
    "power:Enhanced Senses + boost:Penetrating Sense: sees through disguises and darkness; Penetrating Sense also barriers"
   ],
-  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+  "scenarios": "engine/test/test-scenarios-mod-talents.mjs"
  },
  "power:Postcognition": {
   "modelled": "partial",
@@ -458,7 +458,7 @@
   "tests": [
    "power:Precognition + power:Postcognition + power:Clairvoyance: narrative powers add no offers, interrupts or dice (0 bonus)"
   ],
-  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+  "scenarios": "engine/test/test-scenarios-mod-talents.mjs"
  },
  "power:Detection": {
   "modelled": "partial",
@@ -471,7 +471,7 @@
   "tests": [
    "power:Detection + power:Telepathy: informational powers: flags only, no offers"
   ],
-  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+  "scenarios": "engine/test/test-scenarios-mod-talents.mjs"
  },
  "power:Invisibility": {
   "modelled": "full",
@@ -488,12 +488,12 @@
    "power:Invisibility: quick action; attackers roll INTUITION at -3 or forfeit; first attack +2 dice then visible",
    "power:Invisibility: ends when broken; no passive roll when visible"
   ],
-  "scenarios": "engine/test-scenarios-mod-talents.mjs",
+  "scenarios": "engine/test/test-scenarios-mod-talents.mjs",
   "fixes": [
    "F16",
    "F21"
   ],
-  "regression": "engine/effects/test-fixes.mjs"
+  "regression": "engine/test/effects/test-fixes.mjs"
  },
  "power:Telepathy": {
   "modelled": "partial",
@@ -514,7 +514,7 @@
    "power:Telepathy + boost:Telepathic Link: full action, 1 stress, up to five allies linked",
    "power:Detection + power:Telepathy: informational powers: flags only, no offers"
   ],
-  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+  "scenarios": "engine/test/test-scenarios-mod-talents.mjs"
  },
  "power:Clairvoyance": {
   "modelled": "partial",
@@ -527,7 +527,7 @@
   "tests": [
    "power:Precognition + power:Postcognition + power:Clairvoyance: narrative powers add no offers, interrupts or dice (0 bonus)"
   ],
-  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+  "scenarios": "engine/test/test-scenarios-mod-talents.mjs"
  },
  "power:Danger Sense": {
   "modelled": "partial",
@@ -541,7 +541,7 @@
   "tests": [
    "power:Danger Sense: never surprised: flag and +60 dice on the surprise INTUITION roll"
   ],
-  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+  "scenarios": "engine/test/test-scenarios-mod-talents.mjs"
  },
  "boost:Shared Camouflage": {
   "modelled": "full",
@@ -557,7 +557,7 @@
    "boost:Shared Camouflage: quick action, 1 stress per ally (up to 3) in the zone gets the same protection"
   ],
   "parent": "power:Camouflage",
-  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+  "scenarios": "engine/test/test-scenarios-mod-talents.mjs"
  },
  "boost:Restorative Duplication": {
   "modelled": "full",
@@ -574,7 +574,7 @@
    "boost:Restorative Duplication: full action, 1 stress: heal Health equal to the copy bonus"
   ],
   "parent": "power:Duplication",
-  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+  "scenarios": "engine/test/test-scenarios-mod-talents.mjs"
  },
  "boost:Sequestered Original": {
   "modelled": "partial",
@@ -594,7 +594,7 @@
    "boost:Sequestered Original: broken: cannot be rallied, no critical injury (flags)"
   ],
   "parent": "power:Duplication",
-  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+  "scenarios": "engine/test/test-scenarios-mod-talents.mjs"
  },
  "boost:Plasticity": {
   "modelled": "full",
@@ -611,7 +611,7 @@
    "boost:Plasticity: Armor 3 against kinetic damage only"
   ],
   "parent": "power:Elongation",
-  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+  "scenarios": "engine/test/test-scenarios-mod-talents.mjs"
  },
  "boost:Stretch Grapple": {
   "modelled": "full",
@@ -628,7 +628,7 @@
    "boost:Stretch Grapple: +3 dice to grapple and to resist breaking free"
   ],
   "parent": "power:Elongation",
-  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+  "scenarios": "engine/test/test-scenarios-mod-talents.mjs"
  },
  "boost:Elongated Stride": {
   "modelled": "full",
@@ -645,7 +645,7 @@
    "boost:Elongated Stride: 2 zones per quick or full action, 4 with 1 stress"
   ],
   "parent": "power:Elongation",
-  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+  "scenarios": "engine/test/test-scenarios-mod-talents.mjs"
  },
  "boost:Multiple Limbs": {
   "modelled": "partial",
@@ -660,7 +660,7 @@
    "power:Extra Limb(s) + boost:Multiple Limbs: Multiple Limbs: three grapple targets"
   ],
   "parent": "power:Extra Limb(s)",
-  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+  "scenarios": "engine/test/test-scenarios-mod-talents.mjs"
  },
  "boost:Distant Healing": {
   "modelled": "full",
@@ -673,7 +673,7 @@
    "power:Healing + boost:Distant Healing: touch needs the same zone; Distant Healing reaches an adjacent zone"
   ],
   "parent": "power:Healing",
-  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+  "scenarios": "engine/test/test-scenarios-mod-talents.mjs"
  },
  "boost:Mass Healing": {
   "modelled": "full",
@@ -686,7 +686,7 @@
    "power:Healing + boost:Mass Healing: one more target per stress, one roll for all"
   ],
   "parent": "power:Healing",
-  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+  "scenarios": "engine/test/test-scenarios-mod-talents.mjs"
  },
  "boost:Cleansing Healing": {
   "modelled": "partial",
@@ -701,7 +701,7 @@
    "boost:Cleansing Healing: removes poison / disease statuses instead of healing"
   ],
   "parent": "power:Healing",
-  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+  "scenarios": "engine/test/test-scenarios-mod-talents.mjs"
  },
  "boost:Miraculous Recovery": {
   "modelled": "full",
@@ -714,7 +714,7 @@
    "boost:Miraculous Recovery: a 6 removes a critical injury instead of healing Health"
   ],
   "parent": "power:Healing",
-  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+  "scenarios": "engine/test/test-scenarios-mod-talents.mjs"
  },
  "boost:Prolonged Phasing": {
   "modelled": "full",
@@ -730,7 +730,7 @@
    "boost:Prolonged Phasing + boost:Controlled Phasing: intangible: immune to physical damage but not stress; Controlled Phasing solidifies for one action for 1 stress"
   ],
   "parent": "power:Intangibility",
-  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+  "scenarios": "engine/test/test-scenarios-mod-talents.mjs"
  },
  "boost:Controlled Phasing": {
   "modelled": "full",
@@ -746,7 +746,7 @@
    "boost:Prolonged Phasing + boost:Controlled Phasing: intangible: immune to physical damage but not stress; Controlled Phasing solidifies for one action for 1 stress"
   ],
   "parent": "power:Intangibility",
-  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+  "scenarios": "engine/test/test-scenarios-mod-talents.mjs"
  },
  "boost:Shared Intangibility": {
   "modelled": "none",
@@ -757,7 +757,7 @@
   "needs": [],
   "tests": [],
   "parent": "power:Intangibility",
-  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+  "scenarios": "engine/test/test-scenarios-mod-talents.mjs"
  },
  "boost:Environment Phasing": {
   "modelled": "partial",
@@ -775,7 +775,7 @@
    "boost:Environment Phasing: full action traps an enemy in the zone (break free: STRENGTH roll at -2 dice, quick action)"
   ],
   "parent": "power:Intangibility",
-  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+  "scenarios": "engine/test/test-scenarios-mod-talents.mjs"
  },
  "boost:Effective Support": {
   "modelled": "partial",
@@ -791,7 +791,7 @@
    "power:Life Support + boost:Effective Support + limit:Breathing Only: 1 stress: hazard immunity flags; Breathing Only drops radiation and hunger; Effective Support marks weeks"
   ],
   "parent": "power:Life Support",
-  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+  "scenarios": "engine/test/test-scenarios-mod-talents.mjs"
  },
  "boost:Potent Form": {
   "modelled": "full",
@@ -806,7 +806,7 @@
    "power:Shapeshifting + boost:Potent Form: full action shapeshift; wings fly 2 zones (no stress boost); Potent Form STRENGTH +2; undone when broken"
   ],
   "parent": "power:Shapeshifting",
-  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+  "scenarios": "engine/test/test-scenarios-mod-talents.mjs"
  },
  "boost:Blocking Item": {
   "modelled": "full",
@@ -822,7 +822,7 @@
    "boost:Blocking Item: quick interrupt block with FIGHTING against shooting only"
   ],
   "parent": "power:Signature Item",
-  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+  "scenarios": "engine/test/test-scenarios-mod-talents.mjs"
  },
  "boost:Throwable Item": {
   "modelled": "full",
@@ -838,7 +838,7 @@
    "boost:Throwable Item: shooting attack with Damage and max Range = half STRENGTH rounded up, min range 0"
   ],
   "parent": "power:Signature Item",
-  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+  "scenarios": "engine/test/test-scenarios-mod-talents.mjs"
  },
  "boost:Tunneling": {
   "modelled": "full",
@@ -853,7 +853,7 @@
    "power:Burrowing + boost:Tunneling: 2/4 zones through walls; Tunneling leaves the crossed borders open"
   ],
   "parent": "power:Burrowing",
-  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+  "scenarios": "engine/test/test-scenarios-mod-talents.mjs"
  },
  "boost:Interstellar Flight": {
   "modelled": "none",
@@ -864,7 +864,7 @@
   "needs": [],
   "tests": [],
   "parent": "power:Flight",
-  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+  "scenarios": "engine/test/test-scenarios-mod-talents.mjs"
  },
  "boost:Fast Tasks": {
   "modelled": "none",
@@ -875,7 +875,7 @@
   "needs": [],
   "tests": [],
   "parent": "power:Super-Speed",
-  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+  "scenarios": "engine/test/test-scenarios-mod-talents.mjs"
  },
  "boost:Untouchable Speed": {
   "modelled": "full",
@@ -891,11 +891,11 @@
    "power:Super-Speed + boost:Untouchable Speed: 1 stress quick interrupt: moves out of a slugfest attacker's zone, the attack misses"
   ],
   "parent": "power:Super-Speed",
-  "scenarios": "engine/test-scenarios-mod-talents.mjs",
+  "scenarios": "engine/test/test-scenarios-mod-talents.mjs",
   "fixes": [
    "S1"
   ],
-  "regression": "engine/effects/test-fixes.mjs"
+  "regression": "engine/test/effects/test-fixes.mjs"
  },
  "boost:Fast Swimmer": {
   "modelled": "full",
@@ -910,7 +910,7 @@
    "power:Swimming + boost:Fast Swimmer: 2/4 zones, Fast Swimmer 4/8, only through water"
   ],
   "parent": "power:Swimming",
-  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+  "scenarios": "engine/test/test-scenarios-mod-talents.mjs"
  },
  "boost:Fast Swinging": {
   "modelled": "full",
@@ -925,7 +925,7 @@
    "power:Swinging + boost:Fast Swinging + limit:Brachiation: 2/4 zones, Fast 4/8, anchors only; Brachiation needs an anchor zone itself and cannot pull"
   ],
   "parent": "power:Swinging",
-  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+  "scenarios": "engine/test/test-scenarios-mod-talents.mjs"
  },
  "boost:Teleport Allies": {
   "modelled": "full",
@@ -941,7 +941,7 @@
    "power:Teleportation + boost:Teleport Allies: one ally comes along free, each further ally costs 1 stress (max 4 with the boost's three extra)"
   ],
   "parent": "power:Teleportation",
-  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+  "scenarios": "engine/test/test-scenarios-mod-talents.mjs"
  },
  "boost:Quick Teleport": {
   "modelled": "full",
@@ -957,11 +957,11 @@
    "power:Teleportation + boost:Quick Teleport: shooting attack at range 0/1: Major teleport (4 zones) ends beyond the range, the shot misses"
   ],
   "parent": "power:Teleportation",
-  "scenarios": "engine/test-scenarios-mod-talents.mjs",
+  "scenarios": "engine/test/test-scenarios-mod-talents.mjs",
   "fixes": [
    "S1"
   ],
-  "regression": "engine/effects/test-fixes.mjs"
+  "regression": "engine/test/effects/test-fixes.mjs"
  },
  "boost:Portal": {
   "modelled": "none",
@@ -972,7 +972,7 @@
   "needs": [],
   "tests": [],
   "parent": "power:Teleportation",
-  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+  "scenarios": "engine/test/test-scenarios-mod-talents.mjs"
  },
  "boost:Distant Travel": {
   "modelled": "none",
@@ -983,7 +983,7 @@
   "needs": [],
   "tests": [],
   "parent": "power:Teleportation",
-  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+  "scenarios": "engine/test/test-scenarios-mod-talents.mjs"
  },
  "boost:Mass Empathy": {
   "modelled": "full",
@@ -996,7 +996,7 @@
    "boost:Mass Empathy: 1 stress, one roll applied to everyone in the zone (enemies lose Resolve / allies regain 3 per 6)"
   ],
   "parent": "power:Empathy",
-  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+  "scenarios": "engine/test/test-scenarios-mod-talents.mjs"
  },
  "boost:Detect Lies": {
   "modelled": "none",
@@ -1007,7 +1007,7 @@
   "needs": [],
   "tests": [],
   "parent": "power:Enhanced Senses",
-  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+  "scenarios": "engine/test/test-scenarios-mod-talents.mjs"
  },
  "boost:Penetrating Sense": {
   "modelled": "partial",
@@ -1020,7 +1020,7 @@
    "power:Enhanced Senses + boost:Penetrating Sense: sees through disguises and darkness; Penetrating Sense also barriers"
   ],
   "parent": "power:Enhanced Senses",
-  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+  "scenarios": "engine/test/test-scenarios-mod-talents.mjs"
  },
  "boost:Distant Telepathy": {
   "modelled": "none",
@@ -1031,7 +1031,7 @@
   "needs": [],
   "tests": [],
   "parent": "power:Telepathy",
-  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+  "scenarios": "engine/test/test-scenarios-mod-talents.mjs"
  },
  "boost:Telepathic Link": {
   "modelled": "partial",
@@ -1047,7 +1047,7 @@
    "power:Telepathy + boost:Telepathic Link: full action, 1 stress, up to five allies linked"
   ],
   "parent": "power:Telepathy",
-  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+  "scenarios": "engine/test/test-scenarios-mod-talents.mjs"
  },
  "boost:Memory Alteration": {
   "modelled": "none",
@@ -1058,7 +1058,7 @@
   "needs": [],
   "tests": [],
   "parent": "power:Telepathy",
-  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+  "scenarios": "engine/test/test-scenarios-mod-talents.mjs"
  },
  "limit:Traumatic Duplication": {
   "modelled": "full",
@@ -1075,7 +1075,7 @@
    "power:Duplication + limit:Traumatic Duplication: 1 stress each time the copy bonus is reduced"
   ],
   "parent": "power:Duplication",
-  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+  "scenarios": "engine/test/test-scenarios-mod-talents.mjs"
  },
  "limit:Life Leech": {
   "modelled": "full",
@@ -1088,7 +1088,7 @@
    "limit:Life Leech: self only; the touched target loses the same Health, armor ignored"
   ],
   "parent": "power:Healing",
-  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+  "scenarios": "engine/test/test-scenarios-mod-talents.mjs"
  },
  "limit:Breathing Only": {
   "modelled": "partial",
@@ -1104,7 +1104,7 @@
    "power:Life Support + boost:Effective Support + limit:Breathing Only: 1 stress: hazard immunity flags; Breathing Only drops radiation and hunger; Effective Support marks weeks"
   ],
   "parent": "power:Life Support",
-  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+  "scenarios": "engine/test/test-scenarios-mod-talents.mjs"
  },
  "limit:Specific Form": {
   "modelled": "none",
@@ -1115,7 +1115,7 @@
   "needs": [],
   "tests": [],
   "parent": "power:Shapeshifting",
-  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+  "scenarios": "engine/test/test-scenarios-mod-talents.mjs"
  },
  "limit:Item Dependent": {
   "modelled": "full",
@@ -1131,7 +1131,7 @@
    "limit:Item Dependent: highest three attributes halved (rounded up); max Health / Resolve recomputed"
   ],
   "parent": "power:Signature Item",
-  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+  "scenarios": "engine/test/test-scenarios-mod-talents.mjs"
  },
  "limit:Grow Only": {
   "modelled": "partial",
@@ -1149,7 +1149,7 @@
    "limit:Grow Only + limit:Shrink Only: only the allowed direction is offered"
   ],
   "parent": "power:Size Alteration",
-  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+  "scenarios": "engine/test/test-scenarios-mod-talents.mjs"
  },
  "limit:Shrink Only": {
   "modelled": "partial",
@@ -1167,7 +1167,7 @@
    "limit:Grow Only + limit:Shrink Only: only the allowed direction is offered"
   ],
   "parent": "power:Size Alteration",
-  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+  "scenarios": "engine/test/test-scenarios-mod-talents.mjs"
  },
  "limit:Temporary Transformation": {
   "modelled": "none",
@@ -1178,7 +1178,7 @@
   "needs": [],
   "tests": [],
   "parent": "power:Transformation",
-  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+  "scenarios": "engine/test/test-scenarios-mod-talents.mjs"
  },
  "limit:Gliding": {
   "modelled": "full",
@@ -1194,7 +1194,7 @@
    "power:Flight + limit:Gliding: Gliding: never ends higher than it started, no sky offers, lands at the end of a turn without a flight move"
   ],
   "parent": "power:Flight",
-  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+  "scenarios": "engine/test/test-scenarios-mod-talents.mjs"
  },
  "limit:Surface Breather": {
   "modelled": "none",
@@ -1205,7 +1205,7 @@
   "needs": [],
   "tests": [],
   "parent": "power:Swimming",
-  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+  "scenarios": "engine/test/test-scenarios-mod-talents.mjs"
  },
  "limit:Brachiation": {
   "modelled": "full",
@@ -1220,7 +1220,7 @@
    "power:Swinging + boost:Fast Swinging + limit:Brachiation: 2/4 zones, Fast 4/8, anchors only; Brachiation needs an anchor zone itself and cannot pull"
   ],
   "parent": "power:Swinging",
-  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+  "scenarios": "engine/test/test-scenarios-mod-talents.mjs"
  },
  "limit:Specific Location (Teleport)": {
   "modelled": "full",
@@ -1236,11 +1236,11 @@
    "power:Teleportation + limit:Specific Location (Teleport): Specific Location: no teleport without a stored destination, only that zone with one"
   ],
   "parent": "power:Teleportation",
-  "scenarios": "engine/test-scenarios-mod-talents.mjs",
+  "scenarios": "engine/test/test-scenarios-mod-talents.mjs",
   "fixes": [
    "F10"
   ],
-  "regression": "engine/effects/test-fixes.mjs"
+  "regression": "engine/test/effects/test-fixes.mjs"
  },
  "limit:Specific Location (CLAIRVOYANCE)": {
   "modelled": "none",
@@ -1251,7 +1251,7 @@
   "needs": [],
   "tests": [],
   "parent": "power:Clairvoyance",
-  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+  "scenarios": "engine/test/test-scenarios-mod-talents.mjs"
  },
  "limit:Specific Sense": {
   "modelled": "none",
@@ -1262,7 +1262,7 @@
   "needs": [],
   "tests": [],
   "parent": "power:Enhanced Senses",
-  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+  "scenarios": "engine/test/test-scenarios-mod-talents.mjs"
  },
  "limit:Reduced Sense": {
   "modelled": "none",
@@ -1273,7 +1273,7 @@
   "needs": [],
   "tests": [],
   "parent": "power:Enhanced Senses",
-  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+  "scenarios": "engine/test/test-scenarios-mod-talents.mjs"
  },
  "limit:Read Only": {
   "modelled": "none",
@@ -1284,6 +1284,6 @@
   "needs": [],
   "tests": [],
   "parent": "power:Telepathy",
-  "scenarios": "engine/test-scenarios-mod-talents.mjs"
+  "scenarios": "engine/test/test-scenarios-mod-talents.mjs"
  }
 }

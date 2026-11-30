@@ -16,7 +16,7 @@
    "Action Plan: Defend covers blocking and dodging, Misdirect all other rolls",
    "Action Plan: failed roll does nothing; full action; utility challenge offer present"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Action Plan"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Action Plan"
  },
  "power:Animal Control": {
   "modelled": "partial",
@@ -33,7 +33,7 @@
    "Animal Control: takes over animals in my zone (full action), not huge ones",
    "Specific Animal Only: only animals of the chosen type"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Animal Control"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Animal Control"
  },
  "power:Cold Control": {
   "modelled": "full",
@@ -55,13 +55,13 @@
    "Cold Control: ice barrier Armor 3, breached once by damage, up to three barriers",
    "Cold Control: barrier on an ally is an ice-barrier status with armor 3"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Cold Control",
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Cold Control",
   "fixes": [
    "F1",
    "F9",
    "F17"
   ],
-  "regression": "engine/effects/test-fixes.mjs"
+  "regression": "engine/test/effects/test-fixes.mjs"
  },
  "power:Darkness Control": {
   "modelled": "full",
@@ -78,7 +78,7 @@
    "Darkness Control: basic covers one zone; Monstrous four",
    "Darkness Control: ends when the caster is broken"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Darkness Control"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Darkness Control"
  },
  "power:Dimensional Travel": {
   "modelled": "partial",
@@ -96,7 +96,7 @@
   "tests": [
    "Dimensional Travel: single quick action to leave (retreat)"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Dimensional Travel"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Dimensional Travel"
  },
  "power:Earthquake": {
   "modelled": "full",
@@ -114,7 +114,7 @@
    "Earthquake: Major Damage 3 over two zones, Massive 4, Monstrous 5 over four",
    "Earthquake: allies in the zone are hit too (area), enemies avoided if allies dominate"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Earthquake"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Earthquake"
  },
  "power:Electricity Control": {
   "modelled": "full",
@@ -133,7 +133,7 @@
    "Electricity Control: stun if it penetrates Armor: PRESENCE roll or lose next turn",
    "Electricity Control: no electricity when the zones say so"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Electricity Control"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Electricity Control"
  },
  "power:Fire Control": {
   "modelled": "full",
@@ -153,7 +153,7 @@
    "Fire Control: a damaged target burns with Intensity = base Damage; tick does 2 per six; ends on a no-damage tick",
    "Fire Control: immune to fire damage; 1 stress sets the target zone ablaze at Intensity 6"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Fire Control"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Fire Control"
  },
  "power:Gravity Control": {
   "modelled": "partial",
@@ -170,11 +170,11 @@
    "Gravity Control: increasing gravity crashes elevated characters (D6 minus AGILITY sixes) and makes ground movement a full STRENGTH action",
    "Precise Control: only chosen (enemy) targets are affected"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Gravity Control",
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Gravity Control",
   "fixes": [
    "S6"
   ],
-  "regression": "engine/effects/test-fixes.mjs"
+  "regression": "engine/test/effects/test-fixes.mjs"
  },
  "power:Guidance": {
   "modelled": "full",
@@ -187,11 +187,11 @@
   "tests": [
    "Guidance: each PRESENCE six lets one other hero take a bonus full action"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Guidance",
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Guidance",
   "fixes": [
    "F11"
   ],
-  "regression": "engine/effects/test-fixes.mjs"
+  "regression": "engine/test/effects/test-fixes.mjs"
  },
  "power:Illusion": {
   "modelled": "full",
@@ -206,11 +206,11 @@
    "Illusion: INTUITION penalty 0/-1/-2/-3 by level; a failed roll makes the target forfeit its next full action",
    "Illusion: no effect on huge creatures"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Illusion",
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Illusion",
   "fixes": [
    "F2"
   ],
-  "regression": "engine/effects/test-fixes.mjs"
+  "regression": "engine/test/effects/test-fixes.mjs"
  },
  "power:Light Control": {
   "modelled": "full",
@@ -225,7 +225,7 @@
    "Light Control: shooting Range 0/1, no damage; hit then PRESENCE roll or miss next turn",
    "Light Control: huge creatures and targets without vision are immune; armor has no effect"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Light Control"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Light Control"
  },
  "power:Luck Control": {
   "modelled": "partial",
@@ -240,11 +240,11 @@
    "Luck Control: +-1/2/3/4 dice by level for 1 stress, quick interrupt",
    "Luck Control: boon for an ally on his roll; critical-injury re-roll choice"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Luck Control",
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Luck Control",
   "fixes": [
    "S2"
   ],
-  "regression": "engine/effects/test-fixes.mjs"
+  "regression": "engine/test/effects/test-fixes.mjs"
  },
  "power:Magnetism Control": {
   "modelled": "full",
@@ -261,11 +261,11 @@
    "Magnetism Control: immobilise instead of damage; no metal means no attack unless the opponent is metal",
    "Magnetism Control: blocks metal attacks (even shots) with a quick interrupt, counterattack Damage 3"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Magnetism Control",
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Magnetism Control",
   "fixes": [
    "F17"
   ],
-  "regression": "engine/effects/test-fixes.mjs"
+  "regression": "engine/test/effects/test-fixes.mjs"
  },
  "power:Matter Control": {
   "modelled": "full",
@@ -281,7 +281,7 @@
    "Matter Control: wrecking a street needs weight rating 6: basic pays 2 stress for +3 dice; Major pays none",
    "Matter Control: 1 extra stress for area effect; a wrecked zone cannot be used again"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Matter Control"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Matter Control"
  },
  "power:Mimicry": {
   "modelled": "partial",
@@ -297,11 +297,11 @@
    "Mimicry: attribute copy capped at 6 (basic), 8 (Major), 10, 12",
    "Mimicry: copies a power at basic level, running through the borrowed model"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Mimicry",
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Mimicry",
   "fixes": [
    "S9"
   ],
-  "regression": "engine/effects/test-fixes.mjs"
+  "regression": "engine/test/effects/test-fixes.mjs"
  },
  "power:Mind Control": {
   "modelled": "partial",
@@ -320,11 +320,11 @@
    "Hypnosis: no combat offer (outside combat only)",
    "Requires Touch: needs a successful slugfest touch first, range 0/0"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Mind Control",
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Mind Control",
   "fixes": [
    "F2"
   ],
-  "regression": "engine/effects/test-fixes.mjs"
+  "regression": "engine/test/effects/test-fixes.mjs"
  },
  "power:Nullification": {
   "modelled": "partial",
@@ -342,11 +342,11 @@
    "Nullification: quick action ends an enemy zone effect (darkness) when the level fits",
    "Nullification: passive powers are suppressed until my next turn (nullified status)"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Nullification",
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Nullification",
   "fixes": [
    "F2"
   ],
-  "regression": "engine/effects/test-fixes.mjs"
+  "regression": "engine/test/effects/test-fixes.mjs"
  },
  "power:Plant Control": {
   "modelled": "full",
@@ -362,7 +362,7 @@
    "Plant Control: grapple immobilises without damage",
    "Plant Control: needs plants in the target zone"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Plant Control"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Plant Control"
  },
  "power:Sorcery": {
   "modelled": "partial",
@@ -381,7 +381,7 @@
    "Signature Spell: the chosen power is cast at Major (Massive after another pick)",
    "Ritual Casting: no in-combat preparation"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Sorcery"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Sorcery"
  },
  "power:Sound Control": {
   "modelled": "full",
@@ -395,7 +395,7 @@
   "tests": [
    "Sound Control: shooting Range 0/1, no damage, PRESENCE roll or lose next turn; huge/deaf immune"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Sound Control"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Sound Control"
  },
  "power:Summoning": {
   "modelled": "partial",
@@ -417,7 +417,7 @@
    "Summoning: allies vanish when I am broken",
    "Delayed Summoning: allies arrive at the start of my next turn"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Summoning"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Summoning"
  },
  "power:Technology Control": {
   "modelled": "partial",
@@ -430,7 +430,7 @@
   "tests": [
    "Technology Control: seizes an enemy weapon and fires it with AGILITY at its Damage"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Technology Control"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Technology Control"
  },
  "power:Telekinesis": {
   "modelled": "full",
@@ -450,11 +450,11 @@
    "Telekinesis: weight limit can be raised 2 steps for an equal amount of stress, no more",
    "Multiple Targets: not simulated"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Telekinesis",
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Telekinesis",
   "fixes": [
    "F8"
   ],
-  "regression": "engine/effects/test-fixes.mjs"
+  "regression": "engine/test/effects/test-fixes.mjs"
  },
  "power:Water Control": {
   "modelled": "full",
@@ -470,7 +470,7 @@
    "Wellspring: own water for 1 stress when no water is around",
    "Submersion: only while fully submerged"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Water Control"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Water Control"
  },
  "power:Weather Control": {
   "modelled": "full",
@@ -489,11 +489,11 @@
    "Cyclone: the storm zone is wrecked and everyone inside rolls STRENGTH or is thrown out",
    "Air Control Only: no general weather change (Tame the Weather excluded)"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Weather Control",
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Weather Control",
   "fixes": [
    "F20"
   ],
-  "regression": "engine/effects/test-fixes.mjs"
+  "regression": "engine/test/effects/test-fixes.mjs"
  },
  "boost:Animal Mindlink": {
   "modelled": "none",
@@ -503,7 +503,7 @@
   "notes": "Communication only.",
   "needs": [],
   "tests": [],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Animal Control (boost Animal Mindlink)"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Animal Control (boost Animal Mindlink)"
  },
  "boost:Ice Armor": {
   "modelled": "full",
@@ -513,7 +513,7 @@
   "tests": [
    "Ice Armor: Armor 2 for the scene as a quick action"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Cold Control (boost Ice Armor)"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Cold Control (boost Ice Armor)"
  },
  "boost:Ice Slide": {
   "modelled": "full",
@@ -523,7 +523,7 @@
   "tests": [
    "Ice Slide: 2 zones in a quick or full action, 4 zones for 1 stress"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Cold Control (boost Ice Slide)"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Cold Control (boost Ice Slide)"
  },
  "boost:Dreadful Darkness": {
   "modelled": "full",
@@ -533,7 +533,7 @@
   "tests": [
    "Dreadful Darkness: 2 stress per turn minus INTUITION sixes"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Darkness Control (boost Dreadful Darkness)"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Darkness Control (boost Dreadful Darkness)"
  },
  "boost:Additional Travelers": {
   "modelled": "none",
@@ -543,7 +543,7 @@
   "notes": "Not simulated.",
   "needs": [],
   "tests": [],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Dimensional Travel (boost Additional Travelers)"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Dimensional Travel (boost Additional Travelers)"
  },
  "boost:Quick Travel": {
   "modelled": "full",
@@ -553,7 +553,7 @@
   "tests": [
    "Quick Travel: 1 stress quick interrupt, the attack misses automatically; back on next turn costing a quick action"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Dimensional Travel (boost Quick Travel)"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Dimensional Travel (boost Quick Travel)"
  },
  "boost:Create Portals": {
   "modelled": "none",
@@ -563,7 +563,7 @@
   "notes": "Not simulated.",
   "needs": [],
   "tests": [],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Dimensional Travel (boost Create Portals)"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Dimensional Travel (boost Create Portals)"
  },
  "boost:Shockwave": {
   "modelled": "full",
@@ -573,7 +573,7 @@
   "tests": [
    "Shockwave: one target, base Damage +1 (basic 3), zone not wrecked, needs wreckable zones between"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Earthquake (boost Shockwave)"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Earthquake (boost Shockwave)"
  },
  "boost:Earth Drift": {
   "modelled": "full",
@@ -583,7 +583,7 @@
   "tests": [
    "Earth Drift: move 2 zones as quick or full, 4 zones for 1 stress"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Earthquake (boost Earth Drift)"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Earthquake (boost Earth Drift)"
  },
  "boost:Discharge": {
   "modelled": "full",
@@ -593,7 +593,7 @@
   "tests": [
    "Discharge: stress on a hit adds that much damage after Double Damage"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Electricity Control (boost Discharge)"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Electricity Control (boost Discharge)"
  },
  "boost:Body Battery": {
   "modelled": "full",
@@ -603,7 +603,7 @@
   "tests": [
    "Body Battery: 3 Resolve per six, can exceed max"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Electricity Control (boost Body Battery)"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Electricity Control (boost Body Battery)"
  },
  "boost:Conflagration": {
   "modelled": "full",
@@ -613,7 +613,7 @@
   "tests": [
    "Conflagration: fire shot with area effect for 1 stress"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Fire Control (boost Conflagration)"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Fire Control (boost Conflagration)"
  },
  "boost:Firestarter": {
   "modelled": "full",
@@ -623,7 +623,7 @@
   "tests": [
    "Firestarter: Intensity 6 blaze in my zone without any existing fire"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Fire Control (boost Firestarter)"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Fire Control (boost Firestarter)"
  },
  "boost:Precise Control": {
   "modelled": "full",
@@ -633,7 +633,7 @@
   "tests": [
    "Precise Control: only chosen (enemy) targets are affected"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Gravity Control (boost Precise Control)"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Gravity Control (boost Precise Control)"
  },
  "boost:Area Projection": {
   "modelled": "full",
@@ -643,7 +643,7 @@
   "tests": [
    "Area Projection: 1 stress, every target in my zone or an adjacent zone"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Illusion (boost Area Projection)"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Illusion (boost Area Projection)"
  },
  "boost:Terrifying Illusions": {
   "modelled": "full",
@@ -653,7 +653,7 @@
   "tests": [
    "Terrifying Illusions: 3 stress minus INTUITION sixes; no sixes also loses the next turn"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Illusion (boost Terrifying Illusions)"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Illusion (boost Terrifying Illusions)"
  },
  "boost:Remote Projection": {
   "modelled": "full",
@@ -663,7 +663,7 @@
   "tests": [
    "Remote Projection: 1 stress, any distance"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Illusion (boost Remote Projection)"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Illusion (boost Remote Projection)"
  },
  "boost:Dream Projection": {
   "modelled": "none",
@@ -673,7 +673,7 @@
   "notes": "No fight effect.",
   "needs": [],
   "tests": [],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Illusion (boost Dream Projection)"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Illusion (boost Dream Projection)"
  },
  "boost:Burst Effect (Light Control)": {
   "modelled": "full",
@@ -683,7 +683,7 @@
   "tests": [
    "Burst Effect (Light Control): 1 stress area effect blinding everyone in the zone"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Light Control (boost Burst Effect (Light Control))"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Light Control (boost Burst Effect (Light Control))"
  },
  "boost:Multiple Mimicry": {
   "modelled": "full",
@@ -693,7 +693,7 @@
   "tests": [
    "Multiple Mimicry: three copies at once instead of one"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Mimicry (boost Multiple Mimicry)"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Mimicry (boost Multiple Mimicry)"
  },
  "boost:Power Leech": {
   "modelled": "full",
@@ -703,7 +703,7 @@
   "tests": [
    "Power Leech: touch roll first; target attribute is halved rounding up"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Mimicry (boost Power Leech)"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Mimicry (boost Power Leech)"
  },
  "boost:Area Control": {
   "modelled": "full",
@@ -713,7 +713,7 @@
   "tests": [
    "Area Control: 1 stress per target beyond the first, one roll for me and one per target"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Mind Control (boost Area Control)"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Mind Control (boost Area Control)"
  },
  "boost:Massive Growth": {
   "modelled": "full",
@@ -723,7 +723,7 @@
   "tests": [
    "Massive Growth: area effect for 1 stress"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Plant Control (boost Massive Growth)"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Plant Control (boost Massive Growth)"
  },
  "boost:Lifeseed": {
   "modelled": "full",
@@ -733,7 +733,7 @@
   "tests": [
    "Lifeseed: 1 stress quick action creates plants in my zone"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Plant Control (boost Lifeseed)"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Plant Control (boost Lifeseed)"
  },
  "boost:Signature Spell": {
   "modelled": "partial",
@@ -743,7 +743,7 @@
   "tests": [
    "Signature Spell: the chosen power is cast at Major (Massive after another pick)"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Sorcery (boost Signature Spell)"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Sorcery (boost Signature Spell)"
  },
  "boost:Sonic Boom": {
   "modelled": "full",
@@ -753,7 +753,7 @@
   "tests": [
    "Sonic Boom: 1 stress area effect"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Sound Control (boost Sonic Boom)"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Sound Control (boost Sonic Boom)"
  },
  "boost:Sonar": {
   "modelled": "full",
@@ -763,7 +763,7 @@
   "tests": [
    "Sonar: perceives in darkness, immune to Darkness Control"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Sound Control (boost Sonar)"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Sound Control (boost Sonar)"
  },
  "boost:Multiple Targets": {
   "modelled": "none",
@@ -773,7 +773,7 @@
   "notes": "Not simulated.",
   "needs": [],
   "tests": [],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Telekinesis (boost Multiple Targets)"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Telekinesis (boost Multiple Targets)"
  },
  "boost:Wellspring": {
   "modelled": "full",
@@ -783,7 +783,7 @@
   "tests": [
    "Wellspring: own water for 1 stress when no water is around"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Water Control (boost Wellspring)"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Water Control (boost Wellspring)"
  },
  "boost:Hurricane": {
   "modelled": "full",
@@ -793,7 +793,7 @@
   "tests": [
    "Hurricane: weather shot with area effect for 1 stress"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Weather Control (boost Hurricane)"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Weather Control (boost Hurricane)"
  },
  "boost:Cyclone": {
   "modelled": "full",
@@ -803,11 +803,11 @@
   "tests": [
    "Cyclone: the storm zone is wrecked and everyone inside rolls STRENGTH or is thrown out"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Weather Control (boost Cyclone)",
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Weather Control (boost Cyclone)",
   "fixes": [
    "F20"
   ],
-  "regression": "engine/effects/test-fixes.mjs"
+  "regression": "engine/test/effects/test-fixes.mjs"
  },
  "limit:Specific Animal Only": {
   "modelled": "partial",
@@ -817,7 +817,7 @@
   "tests": [
    "Specific Animal Only: only animals of the chosen type"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Animal Control (limit Specific Animal Only)"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Animal Control (limit Specific Animal Only)"
  },
  "limit:Parallel Dimensions Only": {
   "modelled": "none",
@@ -827,7 +827,7 @@
   "notes": "Destination restriction only.",
   "needs": [],
   "tests": [],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Dimensional Travel (limit Parallel Dimensions Only)"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Dimensional Travel (limit Parallel Dimensions Only)"
  },
  "limit:Specific Dimension": {
   "modelled": "none",
@@ -837,7 +837,7 @@
   "notes": "Destination restriction only.",
   "needs": [],
   "tests": [],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Dimensional Travel (limit Specific Dimension)"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Dimensional Travel (limit Specific Dimension)"
  },
  "limit:Destructive Flames": {
   "modelled": "full",
@@ -847,7 +847,7 @@
   "tests": [
    "Destructive Flames: cannot extinguish fire"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Fire Control (limit Destructive Flames)"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Fire Control (limit Destructive Flames)"
  },
  "limit:Good Luck Only": {
   "modelled": "full",
@@ -857,7 +857,7 @@
   "tests": [
    "Good Luck Only: only adds dice; crit re-roll takes the lower roll"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Luck Control (limit Good Luck Only)"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Luck Control (limit Good Luck Only)"
  },
  "limit:Bad Luck Only": {
   "modelled": "full",
@@ -867,7 +867,7 @@
   "tests": [
    "Bad Luck Only: only removes dice; crit re-roll takes the higher roll"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Luck Control (limit Bad Luck Only)"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Luck Control (limit Bad Luck Only)"
  },
  "limit:Specific Matter": {
   "modelled": "partial",
@@ -877,7 +877,7 @@
   "tests": [
    "Specific Matter: partial, no fight effect"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Matter Control (limit Specific Matter)"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Matter Control (limit Specific Matter)"
  },
  "limit:Hypnosis": {
   "modelled": "full",
@@ -887,7 +887,7 @@
   "tests": [
    "Hypnosis: no combat offer (outside combat only)"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Mind Control (limit Hypnosis)"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Mind Control (limit Hypnosis)"
  },
  "limit:Requires Touch": {
   "modelled": "full",
@@ -897,7 +897,7 @@
   "tests": [
    "Requires Touch: needs a successful slugfest touch first, range 0/0"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Mind Control (limit Requires Touch)"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Mind Control (limit Requires Touch)"
  },
  "limit:Ritual Casting": {
   "modelled": "full",
@@ -907,7 +907,7 @@
   "tests": [
    "Ritual Casting: no in-combat preparation"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Sorcery (limit Ritual Casting)"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Sorcery (limit Ritual Casting)"
  },
  "limit:Delayed Summoning": {
   "modelled": "full",
@@ -917,7 +917,7 @@
   "tests": [
    "Delayed Summoning: allies arrive at the start of my next turn"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Summoning (limit Delayed Summoning)"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Summoning (limit Delayed Summoning)"
  },
  "limit:Submersion": {
   "modelled": "full",
@@ -927,7 +927,7 @@
   "tests": [
    "Submersion: only while fully submerged"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Water Control (limit Submersion)"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Water Control (limit Submersion)"
  },
  "limit:Air Control Only": {
   "modelled": "full",
@@ -937,6 +937,6 @@
   "tests": [
    "Air Control Only: no general weather change (Tame the Weather excluded)"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Weather Control (limit Air Control Only)"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Weather Control (limit Air Control Only)"
  }
 }

@@ -32,7 +32,7 @@
   Failed challenge = winner "enemy"; with enemies present the fight goes on after they are down until the challenge is done/failed. Hostage challenge: friendly attack before the end fails it.
 - Hold off: partner is any later non-held, non-challenge entry; the initiator cannot hold off twice; NPC group entries swap whole.
 
-## [gaps] additions (details and reading choices: dev/gaps-notes.md, tests: engine/test-gaps.mjs)
+## [gaps] additions (details and reading choices: dev/gaps-notes.md, tests: engine/test/test-gaps.mjs)
 The "Not done / best effort" list above is partly obsolete: DONE now = falling damage and elevated knock-off, full-auto weapons (and single use / no movement / area / target classes from the weapon table), vehicles (kind `vehicle`, pilot + crew, ram, component damage, crashes),
 chases (`engine/chase.mjs`, separate engine), stabilising dying characters (+ death clock), helping on non-attack rolls, Fastball Special, carrying, sky / orbit shots at the same altitude, vacuum / drowning / poison / disease / D6 fire spread (`engine/hazards.mjs`), several challenges with sides.
 - API additions: `api.kill(c, reason)`, `api.dropToZero(c)`, `api.wreck(vehicle, reason, opts)`, `api.fire(c, intensity)`, `api.fall(c, fromAlt, opts)`, `api.stabilize(healer, target)`, `api.addHazard(def)`, `api.vehicleOf(c)`. `api.hit` accepts `noCrit` (broken without a critical injury) and `ram` (wrecking a vehicle passes the damage to its occupants).
@@ -41,7 +41,7 @@ chases (`engine/chase.mjs`, separate engine), stabilising dying characters (+ de
 - Combatant flags: `insideVehicle`, `vehicleId`, `vehicleRole` ("pilot" | "passenger"), `thrownMoveZones`, `carryMe`, `canStabilize`, `canFly`/`flying`/`flight`/`noFall` (no falling damage); statuses `carrying` / `carried`; crit entries get `stabilised` / `tried`.
 - Rule: `moveZones(pilot)` = the vehicle's Speed; a vehicle never acts or draws initiative; `sideLive` ignores vehicles; vehicles are excluded from `state.initial` Health sums.
 
-## [fixes-core] additions (details, tests and rationale: dev/fixes-core.md, tests: engine/test-core-fixes.mjs)
+## [fixes-core] additions (details, tests and rationale: dev/fixes-core.md, tests: engine/test/test-core-fixes.mjs)
 - Extra turns (speed N): every turn after a combatant's first one in the round, in card order and after hold-offs, restores a full + quick action (not the `extra` flag of the draw). Hold off is once per PERSON per round (a speed-N character, or their other card, cannot be the partner either).
 - Challenge clock: option `challengeTick` = "endOfRound" (default, the book: a limit of N rounds = N full rounds, no initiative card for a challenge) | "ownCard" (old / Foundry system reading: ticks on the challenge's own card) | "roundStart" (also `challengeTickAtRoundStart: true`).
 - Walls: a locked door is an edge `{ open: false, door: true, locked: true, armor }`. `move` crashes through when no open route exists (STRENGTH roll, half STRENGTH rounded up must exceed Armor, success breaks the barrier for good, failure = stop + damage = Armor, not reduced by armor); an AI-visible `breach` offer (score 1.5) exists when walls are all that separate a hero from its goal. Option `breachWalls: false` switches it off.

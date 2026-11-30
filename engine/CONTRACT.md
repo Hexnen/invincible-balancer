@@ -1,6 +1,6 @@
 # Engine contract (binding for every agent)
 
-Pure ES modules, Node 22, no Foundry globals, no dependencies. Tests are plain `node engine/test-*.mjs` scripts in the style of `engine/test-dice.mjs` (print ok/FAIL, exit 1 on fail).
+Pure ES modules, Node 22, no Foundry globals, no dependencies. Tests are plain `node engine/test/test-*.mjs` scripts in the style of `engine/test/test-dice.mjs` (print ok/FAIL, exit 1 on fail).
 Existing, finished and tested: `dice.mjs` (rng, roll, push, opposed, pHit), `zones.mjs` (map, route, distance, canSlugfest, canShoot, moveToward, knockback, wreck, altitudeCost),
 `challenge.mjs` (makeChallenge, applyRoll, tick, wardReset, BOOK_CHALLENGES). Do not change their exported behaviour; extend only by adding exports.
 Rules source: `data/book/ch3.md` (powers, talents, drawbacks), `data/book/ch4.md` (combat), `data/catalog.json` (every item: name, level, description, automations, effect changes, category,
@@ -52,7 +52,7 @@ Anything an effect agent needs that is missing: implement a best-effort local ve
 
 ## Coverage file (every effect agent, one per area): `engine/effects/<area>.coverage.json`
 `{ "<kind>:<name>": { "modelled": "full"|"partial"|"none", "ignored": [...], "notes": "...", "needs": [...], "tests": ["test name", ...] } }` for EVERY catalog item of your area (none may be missing).
-Every modelled item needs at least one test in `engine/effects/test-<area>.mjs` asserting a concrete number from the book text (e.g. Blast Major = Damage 4, Range 0/4).
+Every modelled item needs at least one test in `engine/test/effects/test-<area>.mjs` asserting a concrete number from the book text (e.g. Blast Major = Damage 4, Range 0/4).
 
 ## Advise (engine/advisor.mjs, owner: model / advisor agent)
 ```

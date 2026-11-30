@@ -22,7 +22,7 @@
    "Blast: score is an expected damage and drops with armor",
    "Blast: Trick Shot hits another enemy in the zone for base damage"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Blast"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Blast"
  },
  "power:Distress": {
   "modelled": "full",
@@ -39,7 +39,7 @@
    "Distress: armor reduces the stress, hit is flagged stress",
    "Distress: Double Damage is the only stunt (extra stress)"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Distress"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Distress"
  },
  "power:Stun": {
   "modelled": "full",
@@ -56,7 +56,7 @@
    "Stun: huge creatures are immune",
    "stunned status: skips the whole turn and clears after it"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Stun"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Stun"
  },
  "power:Affliction": {
   "modelled": "full",
@@ -71,7 +71,7 @@
    "Affliction: armor 3 blocks it, no stunts besides Double Damage",
    "afflicted status: -3 dice on attribute rolls (not on the shake-off roll) and PRESENCE shake-off removes it"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Affliction"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Affliction"
  },
  "power:Snare": {
   "modelled": "full",
@@ -89,11 +89,11 @@
    "Snare: break free is a full STRENGTH roll with the penalty; success removes the status",
    "Snare/Stun: an immobilised or stunned attacker gets no attack offers"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Snare",
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Snare",
   "fixes": [
    "F1"
   ],
-  "regression": "engine/effects/test-fixes.mjs"
+  "regression": "engine/test/effects/test-fixes.mjs"
  },
  "power:Strike": {
   "modelled": "full",
@@ -116,13 +116,13 @@
    "Strike: 1 stress halves armor (armor 4 -> 2) for one attack",
    "Piercing Strike: 1 stress, armor completely ignored"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Strike",
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Strike",
   "fixes": [
    "F4",
    "F6",
    "F15"
   ],
-  "regression": "engine/effects/test-fixes.mjs"
+  "regression": "engine/test/effects/test-fixes.mjs"
  },
  "power:Emanation": {
   "modelled": "full",
@@ -138,11 +138,11 @@
    "Continual Emanation: always active from the start, no activation offer",
    "Strike: Emanation/Strike/Size Alteration do not stack, the best counts"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Emanation",
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Emanation",
   "fixes": [
    "F4"
   ],
-  "regression": "engine/effects/test-fixes.mjs"
+  "regression": "engine/test/effects/test-fixes.mjs"
  },
  "power:Protection": {
   "modelled": "full",
@@ -158,7 +158,7 @@
    "Protection monstrous: Armor 5",
    "Protection: best single armor, not additive with gear armor"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Protection"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Protection"
  },
  "power:Barrier": {
   "modelled": "full",
@@ -179,7 +179,7 @@
    "Barrier: can be raised on an ally in the zone (quick), counted against the cap; barrier statusModel gives the ally the armor",
    "Barrier: interrupt offer when an ally in the zone is attacked"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Barrier"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Barrier"
  },
  "power:Defiance": {
   "modelled": "full",
@@ -195,11 +195,11 @@
    "Defiance monstrous: Armor 6 vs stress attacks, +6 dice to resist mind powers",
    "Defiance: a Distress hit is reduced by Defiance armor; PRESENCE vs Stun gets the dice bonus"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Defiance",
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Defiance",
   "fixes": [
    "F2"
   ],
-  "regression": "engine/effects/test-fixes.mjs"
+  "regression": "engine/test/effects/test-fixes.mjs"
  },
  "power:Regeneration": {
   "modelled": "full",
@@ -212,7 +212,7 @@
   "tests": [
    "Regeneration: heals 1 Health at the start of each own turn"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Regeneration"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Regeneration"
  },
  "power:Immunity": {
   "modelled": "partial",
@@ -228,7 +228,7 @@
    "Immunity: zeroes damage from the named non-kinetic source only",
    "Full Immunity: every non-kinetic source, still not fists or bullets"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Immunity"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Immunity"
  },
  "power:Adaptation": {
   "modelled": "partial",
@@ -243,7 +243,7 @@
   "tests": [
    "Adaptation: full action, 1 stress, makes the hero immune to the declared hazard"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Adaptation"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Adaptation"
  },
  "power:Immortality": {
   "modelled": "partial",
@@ -259,7 +259,7 @@
   "tests": [
    "Immortality: dies and returns (monstrous after a few minutes = 30 rounds, lower levels not within a scene)"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Immortality"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Immortality"
  },
  "boost:Multiple Snares": {
   "modelled": "full",
@@ -269,7 +269,7 @@
   "tests": [
    "Multiple Snares: one roll, up to 3 opponents"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Snare (boost Multiple Snares)"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Snare (boost Multiple Snares)"
  },
  "boost:Toxic Strike": {
   "modelled": "partial",
@@ -283,7 +283,7 @@
   "tests": [
    "Toxic Strike: damaging slugfest hit leaves toxic; STRENGTH fail = 1 damage ignoring armor; success ends it"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Strike (boost Toxic Strike)"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Strike (boost Toxic Strike)"
  },
  "boost:Deadly Strike": {
   "modelled": "full",
@@ -295,7 +295,7 @@
   "tests": [
    "Deadly Strike: slugfest damage sharp, spare six causes a critical injury"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Strike (boost Deadly Strike)"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Strike (boost Deadly Strike)"
  },
  "boost:Piercing Strike": {
   "modelled": "full",
@@ -305,11 +305,11 @@
   "tests": [
    "Piercing Strike: 1 stress, armor completely ignored"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Strike (boost Piercing Strike)",
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Strike (boost Piercing Strike)",
   "fixes": [
    "F15"
   ],
-  "regression": "engine/effects/test-fixes.mjs"
+  "regression": "engine/test/effects/test-fixes.mjs"
  },
  "boost:Sudden Strike": {
   "modelled": "full",
@@ -319,7 +319,7 @@
   "tests": [
    "Sudden Strike: quick interrupt slugfest attack for 1 stress when attacked in slugfest"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Strike (boost Sudden Strike)"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Strike (boost Sudden Strike)"
  },
  "boost:Potent Affliction": {
   "modelled": "full",
@@ -329,7 +329,7 @@
   "tests": [
    "Potent Affliction: -4 dice"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Affliction (boost Potent Affliction)"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Affliction (boost Potent Affliction)"
  },
  "boost:Mental Affliction": {
   "modelled": "full",
@@ -339,7 +339,7 @@
   "tests": [
    "Mental Affliction: mental attribute, ignores armor"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Affliction (boost Mental Affliction)"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Affliction (boost Mental Affliction)"
  },
  "boost:Potent Emanation": {
   "modelled": "full",
@@ -349,7 +349,7 @@
   "tests": [
    "Potent Emanation: +3 slugfest damage and attackers touching you take 4 damage"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Emanation (boost Potent Emanation)"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Emanation (boost Potent Emanation)"
  },
  "boost:Mental Stun": {
   "modelled": "full",
@@ -359,7 +359,7 @@
   "tests": [
    "Mental Stun: mental attribute allowed and armor ignored"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Stun (boost Mental Stun)"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Stun (boost Mental Stun)"
  },
  "boost:Potent Stun": {
   "modelled": "full",
@@ -369,7 +369,7 @@
   "tests": [
    "Potent Stun: -2 dice to the PRESENCE roll"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Stun (boost Potent Stun)"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Stun (boost Potent Stun)"
  },
  "boost:Burst Effect (Blast)": {
   "modelled": "full",
@@ -381,7 +381,7 @@
   "tests": [
    "Burst Effect (Blast): costs 1 stress and hits everyone in the target zone"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Blast (boost Burst Effect (Blast))"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Blast (boost Burst Effect (Blast))"
  },
  "boost:Burst Effect (Distress)": {
   "modelled": "full",
@@ -391,7 +391,7 @@
   "tests": [
    "Burst Effect (Distress): 1 stress, whole zone takes stress"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Distress (boost Burst Effect (Distress))"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Distress (boost Burst Effect (Distress))"
  },
  "boost:Deadly Blast": {
   "modelled": "full",
@@ -403,7 +403,7 @@
   "tests": [
    "Deadly Blast: damage is sharp and a spare six triggers Deadly Hit (critical injury)"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Blast (boost Deadly Blast)"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Blast (boost Deadly Blast)"
  },
  "boost:Mental Distress": {
   "modelled": "full",
@@ -413,7 +413,7 @@
   "tests": [
    "Mental Distress: any mental attribute, armor has no effect"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Distress (boost Mental Distress)"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Distress (boost Mental Distress)"
  },
  "boost:Quick Blast": {
   "modelled": "full",
@@ -425,7 +425,7 @@
   "tests": [
    "Quick Blast: quick interrupt shooting attack for 1 stress, only when shot at"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Blast (boost Quick Blast)"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Blast (boost Quick Blast)"
  },
  "boost:Energy Absorption": {
   "modelled": "partial",
@@ -439,7 +439,7 @@
   "tests": [
    "Energy Absorption: absorbed damage becomes bonus dice for FIGHTING/STRENGTH/AGILITY, lost after the next turn"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Protection (boost Energy Absorption)"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Protection (boost Energy Absorption)"
  },
  "boost:Redirecting Blast": {
   "modelled": "partial",
@@ -452,7 +452,7 @@
   "tests": [
    "Redirecting Blast: absorbing >=1 damage triggers a quick-interrupt shot (Damage = absorbed, Range 0/3)"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Protection (boost Redirecting Blast)"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Protection (boost Redirecting Blast)"
  },
  "boost:Impervious": {
   "modelled": "partial",
@@ -466,7 +466,7 @@
   "tests": [
    "Impervious: sets the impervious flag (no critical effects below 12, immune to Deadly Hit)"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Protection (boost Impervious)"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Protection (boost Impervious)"
  },
  "boost:Full Immunity": {
   "modelled": "full",
@@ -478,7 +478,7 @@
   "tests": [
    "Full Immunity: every non-kinetic source, still not fists or bullets"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Immunity (boost Full Immunity)"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Immunity (boost Full Immunity)"
  },
  "limit:Immobilize Only": {
   "modelled": "full",
@@ -490,7 +490,7 @@
   "tests": [
    "Immobilize Only: status marked move-only"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Snare (limit Immobilize Only)"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Snare (limit Immobilize Only)"
  },
  "limit:Exhausting Blast": {
   "modelled": "full",
@@ -500,7 +500,7 @@
   "tests": [
    "Exhausting Blast: +1 stress on every use"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Blast (limit Exhausting Blast)"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Blast (limit Exhausting Blast)"
  },
  "limit:Exhausting Distress": {
   "modelled": "full",
@@ -510,7 +510,7 @@
   "tests": [
    "Exhausting Distress: +1 stress"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Distress (limit Exhausting Distress)"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Distress (limit Exhausting Distress)"
  },
  "limit:Windup Strike": {
   "modelled": "full",
@@ -520,7 +520,7 @@
   "tests": [
    "Windup Strike: bonus only after a quick windup, lost at turn end"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Strike (limit Windup Strike)"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Strike (limit Windup Strike)"
  },
  "limit:Requires Touch (Affliction)": {
   "modelled": "full",
@@ -530,7 +530,7 @@
   "tests": [
    "Requires Touch (Affliction): slugfest, range 0/0"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Affliction (limit Requires Touch (Affliction))"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Affliction (limit Requires Touch (Affliction))"
  },
  "limit:Requires Touch (Stun)": {
   "modelled": "full",
@@ -540,7 +540,7 @@
   "tests": [
    "Requires Touch (Stun): slugfest attack, range 0/0, Fighting"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Stun (limit Requires Touch (Stun))"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Stun (limit Requires Touch (Stun))"
  },
  "limit:Reduced Range (Blast)": {
   "modelled": "full",
@@ -550,7 +550,7 @@
   "tests": [
    "Reduced Range (Blast): range 0/1 regardless of level"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Blast (limit Reduced Range (Blast))"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Blast (limit Reduced Range (Blast))"
  },
  "limit:Reduced Range (Distress)": {
   "modelled": "full",
@@ -560,7 +560,7 @@
   "tests": [
    "Reduced Range (Distress): 0/1"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Distress (limit Reduced Range (Distress))"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Distress (limit Reduced Range (Distress))"
  },
  "limit:Requires Activation (Defiance)": {
   "modelled": "full",
@@ -570,7 +570,7 @@
   "tests": [
    "Requires Activation (Defiance): inactive gives nothing; quick activation (interrupt allowed)"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Defiance (limit Requires Activation (Defiance))"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Defiance (limit Requires Activation (Defiance))"
  },
  "limit:Requires Activation (Protection)": {
   "modelled": "full",
@@ -580,7 +580,7 @@
   "tests": [
    "Requires Activation (Protection): no armor until activated (quick, interrupt allowed)"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Protection (limit Requires Activation (Protection))"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Protection (limit Requires Activation (Protection))"
  },
  "limit:Continual Emanation": {
   "modelled": "full",
@@ -592,6 +592,6 @@
   "tests": [
    "Continual Emanation: always active from the start, no activation offer"
   ],
-  "scenario": "engine/test-scenarios-ad-control.mjs section power:Emanation (limit Continual Emanation)"
+  "scenario": "engine/test/test-scenarios-ad-control.mjs section power:Emanation (limit Continual Emanation)"
  }
 }
