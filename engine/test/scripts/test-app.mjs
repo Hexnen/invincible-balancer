@@ -149,7 +149,7 @@ ok(!app.busy && ctx.stages.some((x) => x.state === "stopped") && ctx.progress.te
   const plural = (k) => /.(one|few|many)$/.test(k);   // Polish has more CLDR plural forms than English
   const diff = [...Object.keys(en).filter((k) => !(k in pl)), ...Object.keys(pl).filter((k) => !(k in en) && !plural(k))];
   ok(diff.length === 0, `en / pl key parity (${Object.keys(en).length} keys) ${diff.join(",")}`);
-  const src = fs.readFileSync(new URL("../../../scripts/app.mjs", import.meta.url), "utf8") + fs.readFileSync(new URL("../../../templates/balancer.hbs", import.meta.url), "utf8");
+  const src = fs.readFileSync(new URL("../../../scripts/app.mjs", import.meta.url), "utf8") + fs.readFileSync(new URL("../../../scripts/app-report.mjs", import.meta.url), "utf8") + fs.readFileSync(new URL("../../../templates/balancer.hbs", import.meta.url), "utf8");
   const used = [...src.matchAll(/["'`](IB\.[A-Za-z0-9.]+)["'`]/g)].map((m) => m[1]).filter((k) => !k.endsWith("."));
   const missing = used.filter((k) => !(k in en) && !(`${k}.other` in en));   // tn() keys are "<key>.<plural form>"
   ok(missing.length === 0, `every literal IB.* key used by the app exists ${missing.join(",")}`);
