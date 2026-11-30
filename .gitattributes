@@ -1,4 +1,9 @@
 dev/ export-ignore
-tools_build_catalog.js export-ignore
+tools/ export-ignore
 .gitignore export-ignore
 .gitattributes export-ignore
+engine/test/ export-ignore
+engine/tools/ export-ignore
+engine/CONTRACT.md export-ignore
+engine/combat-notes.md export-ignore
+package.json export-ignore

@@ -52,7 +52,7 @@ Measured (3000 duels, two equal 4/4/4 fighters, default policy, street map, frie
 So: legitimate consequence of the rules, no code change. The ~6 point swing exists only at distance 2 (tempo); in the same zone the first strike is worth ~3 points (fights are long). Test "(4)" documents it (fresh draw each round = 1/2; unsurprised duel symmetric; surprised enemy at distance 2 is not worse off). Possible AI refinement (not done, would create standoffs and more draws): do not step to distance 1 of an enemy that has not yet acted this round.
 
 ## 2. Corpus before / after (`node engine/test-corpus.mjs`, 200 mirror fights per actor, seed 1)
-Before = `dev/corpus-report.before-tactics.md`, after = `dev/corpus-report.md`.
+Before = `dev/archive/corpus-report.before-tactics.md`, after = `dev/corpus-report.md`.
 
 | metric | before | after |
 |---|---|---|

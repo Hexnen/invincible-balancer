@@ -4,7 +4,7 @@
 
    Expected engine surface (see engine/CONTRACT.md):
      adapter.mjs   actorToCombatant(actorData, { side, zone, alt, state: "current", index, minionRule, id }), makeCatalogIndex(catalog), challengeFromActor(actorData)
-     model.mjs     rateEncounter({ map, combatants, challenge }) -> { advantage, pWin, rounds, combatants: [...], sides, challenge } (aliases evaluate | rate | fastRate)
+     model.mjs     rateEncounter({ map, combatants, challenge }) -> { advantage, pWin, rounds, combatants: [...], sides, challenge }
      advisor.mjs   advise({ input, band, mode, simRuns, budgetMs, options, onProgress }) -> { suggestions, partial, elapsedMs, ... } (run in advisor-worker.mjs)
      report.mjs    optional, only reported by status()
      sim.mjs       simulate({ build, runs, seed, policy, options })     zones.mjs makeMap      challenge.mjs makeChallenge     tactics.mjs makePolicy
@@ -13,8 +13,8 @@ import { mergeSims } from "./results.mjs";
 
 const PIECES = {
   adapter: { file: "adapter.mjs", need: "actorToCombatant", what: "actor -> combatant conversion" },
-  model: { file: "model.mjs", need: ["rateEncounter", "evaluate", "rate", "fastRate"], what: "fast analytic model" },
-  advisor: { file: "advisor.mjs", need: ["advise", "suggest", "recommend"], what: "advisor" },
+  model: { file: "model.mjs", need: ["rateEncounter"], what: "fast analytic model" },
+  advisor: { file: "advisor.mjs", need: ["advise"], what: "advisor" },
   report: { file: "report.mjs", need: null, what: "report writer" },
   sim: { file: "sim.mjs", need: "simulate", what: "Monte Carlo simulation" },
   combat: { file: "combat.mjs", need: "createState", what: "combat core" },

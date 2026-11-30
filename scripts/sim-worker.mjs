@@ -22,7 +22,7 @@ async function setup(args) {
   ]);
   fx.registerAll();
   ad.ensureAdapterModel();   // the "__adapter" gear model (current Health / Resolve, slugfest dice) lives in this realm's registry too, not only on the main thread
-  const rate = ["rateEncounter", "evaluate", "rate", "fastRate"].map((n) => md[n]).find((f) => typeof f === "function");
+  const rate = typeof md.rateEncounter === "function" ? md.rateEncounter : undefined;
   const list = Array.isArray(args.challenges) ? args.challenges : [];
   const mkChallenge = () => {
     if (!list.length) return { challenge: null, challenges: [] };

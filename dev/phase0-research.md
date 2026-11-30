@@ -58,7 +58,7 @@ Book rules are paraphrased (numbers and structure only); read prose at runtime v
 - AI policy dominates results: need a documented, tunable tactics model.
 
 ## 5. Extraction done (2026-10-27)
-- `tools_build_catalog.js` reads `data/raw/*.json` (LevelDB dump of invincible-core packs via Foundry's classic-level; copy the pack dir without LOCK first) and writes
+- `tools/build-catalog.js` (formerly `tools_build_catalog.js`) reads `data/raw/*.json` (LevelDB dump of invincible-core packs via Foundry's classic-level; copy the pack dir without LOCK first) and writes
   `data/catalog.json` (powers 81, talents 57, drawbacks 15, boosts 85, limits 40, power sources 36: plain-text description, automations, effect changes, category, coverage class),
   `data/book/ch{2,3,4,6,7}.md` + `appx-crisis.md` (book text for reading; PRIVATE, do not ship or paste into code) and `data/coverage.md`.
 - Coverage: numeric (rollAttack or effect changes) powers 39/81, talents 19/57, drawbacks 6/15, boosts 8/85, limits 0/40. "automation-only" items (usePower etc.) still need a hand model;

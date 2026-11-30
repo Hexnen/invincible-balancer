@@ -1,6 +1,6 @@
-// Builds data/catalog.json, data/book/*.md and data/coverage.md from data/raw/*.json (raw dump of invincible-core packs).
+// run from the module root: node tools/build-catalog.js   Builds data/catalog.json, data/book/*.md and data/coverage.md from data/raw/*.json (raw dump of invincible-core packs).
 const fs=require('fs');
-const R=n=>require('./data/raw/'+n+'.json');
+const R=n=>require('../data/raw/'+n+'.json');
 const txt=h=>String(h||'').replace(/<\/(p|li|h\d|tr|div)>/gi,'\n').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/@UUID\[[^\]]*\]\{([^}]*)\}/g,'$1').replace(/[ \t]+/g,' ').replace(/ ?\n ?/g,'\n').replace(/\n{2,}/g,'\n').trim();
 fs.mkdirSync('data/book',{recursive:true});
 // book pages

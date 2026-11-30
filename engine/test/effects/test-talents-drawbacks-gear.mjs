@@ -77,7 +77,7 @@ const db = (c, name, spec) => { const m = talent(name) ?? drawback(name) ?? gear
 /* ---------------------------------------------------------------- catalog / pack data */
 const catalog = JSON.parse(readFileSync(join(root, "data", "catalog.json"), "utf8"));
 const rawGears = JSON.parse(readFileSync(join(root, "data", "raw", "gears.json"), "utf8"));
-/* own parsing of the gear pack (tools_build_catalog.js only does the other packs) */
+/* own parsing of the gear pack (tools/build-catalog.js only does the other packs) */
 const gearItems = rawGears.filter(([k]) => k.startsWith("!items!")).map(([, v]) => {
   const a = Object.values(v.system.automations ?? {})[0] ?? null;
   return { name: v.name, type: v.type, cost: v.system.cost, singleUse: v.system.singleUse, auto: a };
