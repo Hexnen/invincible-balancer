@@ -9,6 +9,7 @@ import * as Bridge from "./engine-bridge.mjs";
 import { scanScene, scanProblem, fighters, challengesOf } from "./scene-scan.mjs";
 import { normalize, normalizeAdvice, headline, dec } from "./results.mjs";
 import { makeRelevance } from "./relevance.mjs";
+import { latestOnly, scope } from "./scope.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 const SCAN_KEYS = new Set(["zoneSource", "zoneRadius", "neutral", "includeHidden", "readActions", "minions"]);
@@ -49,10 +50,10 @@ export class EncounterBalancerApp extends HandlebarsApplicationMixin(Application
   static instance = null;
 
   #scan = null; #status = null; #result = null; #partial = false; #advice = null; #adviceError = null; #stale = false; #heldStale = false;
-  #phase = "idle"; #runId = 0; #cancelled = false; #error = null; #warnings = []; #chDefs = new Map();
+  #phase = "idle"; #latest = latestOnly(); #cancelled = false; #error = null; #warnings = []; #chDefs = new Map();
   #prog = { pct: 0, text: "" }; #stages = {}; #stageT = {};
   #advT0 = 0; #advLast = null; #adviceState = "idle"; #advicePartial = false; #adviceBudget = 0; #adviceElapsed = 0; #adviceLive = ""; #adviceFound = [];
-  #hooks = []; #relevance = null; #focusSetting = null; #runsTarget = 0; #sizeNote = ""; #adviceFiltered = 0; #scaleDlg = null; #adviceBase = null; #resultScene = null; #dirty = false; #timer = 0; #settingsOpen = false; #announce = ""; #copyNote = ""; #lastAction = "evaluate"; #focusKey = null; #draft = null;
+  #hooks = scope(); #relevance = null; #focusSetting = null; #runsTarget = 0; #sizeNote = ""; #adviceFiltered = 0; #scaleDlg = null; #adviceBase = null; #resultScene = null; #dirty = false; #timer = 0; #settingsOpen = false; #announce = ""; #copyNote = ""; #lastAction = "evaluate"; #focusKey = null; #draft = null;
 
   static async #onEvaluate() { return this.evaluate(); }
   static async #onAdvise() { return this.advise(); }
@@ -86,10 +87,10 @@ export class EncounterBalancerApp extends HandlebarsApplicationMixin(Application
   _onFirstRender(context, options) {
     super._onFirstRender?.(context, options);
     this.#relevance = makeRelevance(viewedScene);
-    for (const name of this.#relevance.names) this.#hooks.push([name, Hooks.on(name, (...a) => { if (this.#relevance.test(name, ...a)) this.#onChange(); })]);
+    for (const name of this.#relevance.names) this.#hooks.on(name, (...a) => { if (this.#relevance.test(name, ...a)) this.#onChange(); });
   }
   async _onClose(options) {
-    this.#runId++; this.#cancelled = true; clearTimeout(this.#timer); this.#closeScaleDlg();
+    this.#latest.begin(); this.#cancelled = true; clearTimeout(this.#timer); this.#closeScaleDlg();
     /* the run in progress is abandoned (its id is stale, so it never reaches #finish): leave the instance idle, because ApplicationV2 can render this same
        instance again (api.open() during the close animation queues a render behind the close), and a phase stuck on "sim" would keep Stop shown and Evaluate hidden forever */
     if (this.busy) {
@@ -98,8 +99,7 @@ export class EncounterBalancerApp extends HandlebarsApplicationMixin(Application
       if (this.#adviceState === "running") { this.#adviceState = "stopped"; this.#adviceLive = ""; }
       this.#prog = { pct: this.#prog.pct ?? 0, text: t("IB.Progress.stopped") };
     }
-    for (const [name, id] of this.#hooks) Hooks.off(name, id);
-    this.#hooks = [];
+    this.#hooks.dispose();
     if (EncounterBalancerApp.instance === this) EncounterBalancerApp.instance = null;
     return super._onClose?.(options);
   }
@@ -209,7 +209,7 @@ export class EncounterBalancerApp extends HandlebarsApplicationMixin(Application
   /* opts.advice: true / false overrides the setting autoAdvice (default: the quick path, fast model + simulation only; the Advise button asks for advice on demand) */
   async evaluate({ advice } = {}) {
     const wantAdvice = advice ?? Settings.get("autoAdvice");
-    const id = ++this.#runId;
+    const id = this.#latest.begin();
     this.#closeScaleDlg();   // a scale question still open belongs to the run this one replaces
     /* the result on screen stays until this run replaces it; a run stopped before it produced a result of its own must not clear that result's stale flag
        (an old, stale simulation would otherwise show as current and enable Advise on numbers that no longer match the scene) */
@@ -224,8 +224,8 @@ export class EncounterBalancerApp extends HandlebarsApplicationMixin(Application
     this.#resetStages();
     this.#phase = "scan"; this.#stage("scan", "active"); this.#setProg(null, t("IB.Progress.scan")); this.#syncControls(); this.#focusStop();
     await this.#rescan();
-    const stop = () => id !== this.#runId || this.#cancelled;
-    if (id !== this.#runId) return;
+    const stop = () => !this.#latest.is(id) || this.#cancelled;
+    if (!this.#latest.is(id)) return;
     const S = Settings.all(), band = Settings.band(S.difficulty);
     if (stop()) return end();
     this.#stage("scan", "done");
@@ -238,17 +238,17 @@ export class EncounterBalancerApp extends HandlebarsApplicationMixin(Application
     try {
       let fast = null, sim = null;
       runner = await Bridge.createRunner(this.#scan, items, S, { shouldStop: stop });
-      if (id !== this.#runId) { runner.dispose(); return; }
+      if (!this.#latest.is(id)) { runner.dispose(); return; }
       this.#addWarnings(runner.warnings);
       if (st.canFast) {
         this.#phase = "fast"; this.#stage("fast", "active"); this.#setProg(null, t("IB.Progress.fast")); this.#syncControls();
         let failed = false;
         try {
           const f = await runner.fast();
-          if (id !== this.#runId) { runner.dispose(); return; }
+          if (!this.#latest.is(id)) { runner.dispose(); return; }
           if (f) { fast = normalize(f.raw, "fast"); if (fast) { this.#result = fast; this.#resultScene = this.#scan.sceneId ?? null; fresh = true; this.#heldStale = false; this.#partial = false; this.#patch(band); } }
-        } catch (e) { if (id !== this.#runId) { runner.dispose(); return; } failed = true; this.#noteBridgeError(e, "fast"); if (!fresh) this.#clearResult(); }
-        if (id !== this.#runId) { runner.dispose(); return; }
+        } catch (e) { if (!this.#latest.is(id)) { runner.dispose(); return; } failed = true; this.#noteBridgeError(e, "fast"); if (!fresh) this.#clearResult(); }
+        if (!this.#latest.is(id)) { runner.dispose(); return; }
         this.#stage("fast", stop() ? "stopped" : failed ? "failed" : "done");
         if (stop()) { runner.dispose(); return end(); }
       } else this.#stage("fast", "skipped");
@@ -260,7 +260,7 @@ export class EncounterBalancerApp extends HandlebarsApplicationMixin(Application
             runs: S.runs,
             onCalibrated: (ms, runs) => this.#scaleGuard(id, ms, runs, items.length),
             onProgress: (done, total, m) => {
-              if (id !== this.#runId) return;
+              if (!this.#latest.is(id)) return;
               this.#runsTarget = total;
               const live = normalize(m, "sim");
               if (live) { this.#result = live; this.#resultScene = this.#scan.sceneId ?? null; fresh = true; this.#heldStale = false; this.#partial = done < total; }
@@ -268,10 +268,10 @@ export class EncounterBalancerApp extends HandlebarsApplicationMixin(Application
               this.#patch(band, { done, total });
             }
           });
-          if (id !== this.#runId) { runner.dispose(); return; }
+          if (!this.#latest.is(id)) { runner.dispose(); return; }
           if (merged?.runs) { sim = normalize(merged, "sim"); this.#partial = merged.runs < this.#runsTarget; this.#result = sim; this.#resultScene = this.#scan.sceneId ?? null; fresh = true; this.#heldStale = false; this.#addWarnings(merged.warnings); }
-        } catch (e) { if (id !== this.#runId) { runner.dispose(); return; } failed = true; this.#noteBridgeError(e, "sim"); if (!fresh) this.#clearResult(); }
-        if (id !== this.#runId) { runner.dispose(); return; }
+        } catch (e) { if (!this.#latest.is(id)) { runner.dispose(); return; } failed = true; this.#noteBridgeError(e, "sim"); if (!fresh) this.#clearResult(); }
+        if (!this.#latest.is(id)) { runner.dispose(); return; }
         this.#stage("sim", stop() ? "stopped" : sim ? "done" : failed ? "failed" : "skipped");
       } else this.#stage("sim", "skipped");
       runner.dispose(); runner = null;
@@ -279,7 +279,7 @@ export class EncounterBalancerApp extends HandlebarsApplicationMixin(Application
       else if (!stop()) this.#stage("advice", "skipped");
     } catch (e) {
       runner?.dispose();
-      if (id !== this.#runId) return;
+      if (!this.#latest.is(id)) return;
       this.#noteBridgeError(e, "evaluate");
       if (!fresh) this.#clearResult();
       for (const k of ["fast", "sim"]) if (this.#stages[k] === "active" || this.#stages[k] === "pending") this.#stage(k, "failed");
@@ -311,7 +311,7 @@ export class EncounterBalancerApp extends HandlebarsApplicationMixin(Application
       const info = { tokens, perFightMs: per, runs, estMs: est, hardRuns: hard, fewerRuns: fewer, fewerMs: fewer * per, allMs: hard * per };
       this.#setProg(null, t("IB.Scale.waiting"));
       const choice = await this.#askScale(info);
-      if (id !== this.#runId) return null;   // a newer run took over while the question was open: never cancel THAT run
+      if (!this.#latest.is(id)) return null;   // a newer run took over while the question was open: never cancel THAT run
       if (this.#cancelled || !choice || choice === "cancel") { this.#cancelled = true; return null; }
       target = choice === "fewer" ? fewer : hard;
     }
@@ -341,7 +341,7 @@ export class EncounterBalancerApp extends HandlebarsApplicationMixin(Application
   async advise({ budgetMs } = {}) {
     if (this.busy) return;
     if (!this.#scan || this.#result?.source !== "sim" || this.#stale || this.#resultScene !== (this.#scan.sceneId ?? null) || !this.#status?.canAdvise) return this.evaluate({ advice: true });
-    const id = ++this.#runId;
+    const id = this.#latest.begin();
     this.#cancelled = false; this.#error = null; this.#adviceError = null; this.#announce = ""; this.#lastAction = "advise"; this.#dirty = false;
     const S = Settings.all(), band = Settings.band(S.difficulty);
     await this.#runAdvice(id, { sim: this.#result, fast: null, band, S, items: this.#scan.items, budgetMs });
@@ -349,7 +349,7 @@ export class EncounterBalancerApp extends HandlebarsApplicationMixin(Application
   }
 
   async #runAdvice(id, { sim, fast, band, S, items, budgetMs }) {
-    const stop = () => id !== this.#runId || this.#cancelled;
+    const stop = () => !this.#latest.is(id) || this.#cancelled;
     this.#phase = "advice"; this.#adviceState = "running"; this.#advice = null; this.#advicePartial = false; this.#adviceLive = ""; this.#adviceFound = [];
     const budget = budgetMs ?? S.adviceBudgetMs;
     this.#adviceBudget = budget; this.#adviceFiltered = 0;
@@ -359,17 +359,17 @@ export class EncounterBalancerApp extends HandlebarsApplicationMixin(Application
     this.#syncAdviceView();
     /* the advisor reports sparsely (a baseline can take seconds), so a local clock keeps the bar moving between its messages */
     this.#advT0 = nowMs(); this.#advLast = null;
-    const tick = setInterval(() => { if (!this.#cancelled && id === this.#runId) this.#onAdviceProgress(this.#advLast ?? { phase: "baseline" }, budget); }, 250);
+    const tick = setInterval(() => { if (!this.#cancelled && this.#latest.is(id)) this.#onAdviceProgress(this.#advLast ?? { phase: "baseline" }, budget); }, 250);
     try {
-      const arr = await Bridge.advise(this.#scan, items, S, { sim, fast, target: band, shouldStop: stop, budgetMs: budget, onProgress: (p) => { if (id === this.#runId && !this.#cancelled) this.#onAdviceProgress(p, budget); } });
-      if (id !== this.#runId) return;
+      const arr = await Bridge.advise(this.#scan, items, S, { sim, fast, target: band, shouldStop: stop, budgetMs: budget, onProgress: (p) => { if (this.#latest.is(id) && !this.#cancelled) this.#onAdviceProgress(p, budget); } });
+      if (!this.#latest.is(id)) return;
       if (this.#cancelled) { this.#adviceState = "stopped"; this.#stage("advice", "stopped"); return; }
       const all = normalizeAdvice(arr);
       this.#advice = all.filter((a) => this.#moves(a.winAfter)); this.#adviceFiltered = all.length - this.#advice.length;
       this.#advicePartial = !!arr.partial; this.#adviceElapsed = arr.elapsedMs ?? 0;
       this.#adviceState = "done"; this.#stage("advice", "done");
     } catch (e) {
-      if (id !== this.#runId) return;
+      if (!this.#latest.is(id)) return;
       this.#adviceError = e instanceof Bridge.BridgeError ? null : String(e?.message ?? e); this.#noteBridgeError(e, "advice");
       this.#adviceState = "idle"; this.#stage("advice", "failed");
     } finally { clearInterval(tick); this.#adviceLive = ""; this.#patchAdviceLive(); }
@@ -444,7 +444,7 @@ export class EncounterBalancerApp extends HandlebarsApplicationMixin(Application
   }
 
   async #finish(id) {
-    if (id !== this.#runId) return;
+    if (!this.#latest.is(id)) return;
     for (const k of STAGES) { if (this.#stages[k] === "active") this.#stage(k, "stopped"); else if (this.#stages[k] === "pending") this.#stage(k, "skipped"); }
     this.#phase = "done";
     if (this.#dirty) { this.#dirty = false; await this.#rescan(); this.#stale = !!this.#result; }
