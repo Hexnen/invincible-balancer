@@ -1,4 +1,6 @@
 // run from the module root: node tools/build-catalog.js   Builds data/catalog.json, data/book/*.md and data/coverage.md from data/raw/*.json (raw dump of invincible-core packs).
+// data/catalog.json is committed: ids, names, levels, automations, effect changes, category, coverage only - never descriptions or other book prose.
+// data/raw/ and data/book/ are local, gitignored, and must stay out of git (book text).
 const fs=require('fs');
 const R=n=>require('../data/raw/'+n+'.json');
 const txt=h=>String(h||'').replace(/<\/(p|li|h\d|tr|div)>/gi,'\n').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/@UUID\[[^\]]*\]\{([^}]*)\}/g,'$1').replace(/[ \t]+/g,' ').replace(/ ?\n ?/g,'\n').replace(/\n{2,}/g,'\n').trim();
@@ -14,9 +16,9 @@ const catPages=Object.fromEntries((pagesBy.ch3||[]).filter(p=>/Powers$/.test(p.n
 // items
 const out={powers:[],talents:[],drawbacks:[],boosts:[],limits:[],powerSources:[]};
 const load=(pack,key)=>{const d=R(pack); const eff={}; d.forEach(([k,v])=>{if(k.startsWith('!items.effects!')){const id=k.split('!')[2].split('.')[0];(eff[id]??=[]).push(v)}});
- return d.filter(([k])=>k.startsWith('!items!')).map(([k,v])=>{const s=v.system||{}; const autos=Object.values(s.automations||{}).map(a=>{const o={...a}; delete o._id; delete o.open; return o});
+ return d.filter(([k])=>k.startsWith('!items!')).map(([k,v])=>{const s=v.system||{}; const autos=Object.values(s.automations||{}).map(a=>{const o={...a}; delete o._id; delete o.open; delete o.description; return o});
   const changes=(eff[v._id]||[]).flatMap(e=>(e.system?.changes||[]).map(c=>({key:c.key,type:c.type,value:c.value,disabled:!!e.disabled,transfer:e.transfer!==false,effect:e.name})));
-  return {id:v._id,name:v.name,level:s.level||null,description:txt(s.description),automations:autos,changes};});};
+  return {id:v._id,name:v.name,level:s.level||null,automations:autos,changes}; /* NO description: book text must never enter the repo (copyright); it stays in the installed invincible-core packs */});};
 out.powers=load('powers'); out.talents=load('talents'); out.drawbacks=load('drawbacks'); out.boosts=load('boosts'); out.limits=load('limits'); out.powerSources=load('power-sources');
 // power category
 const norm=x=>x.toLowerCase().replace(/\(s\)/,'').trim();

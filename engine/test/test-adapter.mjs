@@ -302,7 +302,7 @@ eq(inferLevel("Flight", "", "").level, "basic", "no level and no text -> basic")
   d = challengeFromActor(mkc("Disarm the bomb", { h: [5, 5], r: [3, 3], flags: { "invincible-plus-ultra": { timeUnit: "minutes" } } }));
   ok(d.timeLimit === null && d.timeIn?.n === 3 && d.timeIn.unit === "minutes" && d.special, "minutes: the combat never ticks it (timeLimit null, timeIn 3 minutes)");
   // Complex Investigation: Resolve 0 in the pack, 2 days in the text and the book
-  d = challengeFromActor(mkc("Complex Investigation", { h: [4, 4], r: [0, 0], bio: "<p>If the challenge is not overcome in two days, the heroes don't discover the information.</p>" }));
+  d = challengeFromActor(mkc("Complex Investigation", { h: [4, 4], r: [0, 0], bio: "<p>The trail goes cold after two days of searching.</p>" }));
   ok(d.cr === 4 && d.timeLimit === null && d.timeIn?.n === 2 && d.timeIn.unit === "days" && d.source.time === "biography", "Resolve 0: time read from the biography (2 days), not ticked per round");
   d = challengeFromActor(mkc("Complex Investigation", { h: [4, 4], r: [0, 0], flags: { "invincible-plus-ultra": { timeUnit: "rounds" } } }));
   ok(d.source.time === "book" && d.timeIn?.unit === "days", "no text: the book's 2 days (unit days wins over a default 'rounds' flag)");
@@ -429,7 +429,7 @@ const ms = (f) => { const t = performance.now(); f(); return performance.now() -
   eq(inferLevel("Strike", "", "", [{ key: "system.derived.slugfest.damage", value: 2 }]).level, "major", "inferLevel takes the changes as 4th argument");
   // every catalog item with an explicit level that is rebuilt only from its own effect changes: Strike / Extra Limb(s) / Size Alteration
   let right = 0, total = 0;
-  for (const it of catalog.powers) if (["Strike", "Extra Limb(s)", "Size Alteration"].includes(it.name) && it.level) { total++; if (inferLevel(it.name, it.description, "", it.changes).level === it.level) right++; }
+  for (const it of catalog.powers) if (["Strike", "Extra Limb(s)", "Size Alteration"].includes(it.name) && it.level) { total++; if (inferLevel(it.name, "", "", it.changes).level === it.level) right++; }
   eq(right, total, `all ${total} leveled Strike / Extra Limb(s) / Size Alteration catalog items infer their level from the changes`);
 }
 

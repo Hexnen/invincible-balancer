@@ -2,7 +2,7 @@
   "id": "invincible-balancer",
   "title": "Moinen's Invincible - Encounter Balancer",
   "description": "Rates an encounter from the friendly and enemy tokens on the scene (current Health, Resolve and actions), says who has the edge and by how much, and advises changes. Faithful Monte Carlo simulation of the Invincible rules.",
-  "version": "0.0.12",
+  "version": "0.0.13",
   "compatibility": {
     "minimum": "13",
     "verified": "14"
@@ -43,6 +43,6 @@
   ],
   "url": "https://github.com/Hexnen/invincible-balancer",
   "manifest": "https://github.com/Hexnen/invincible-balancer/releases/latest/download/module.json",
-  "download": "https://github.com/Hexnen/invincible-balancer/releases/download/v0.0.12/module.zip",
+  "download": "https://github.com/Hexnen/invincible-balancer/releases/download/v0.0.13/module.zip",
   "bugs": "https://github.com/Hexnen/invincible-balancer/issues"
 }

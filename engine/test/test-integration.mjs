@@ -14,5 +14,10 @@ for (const [k, key] of Object.entries(kinds)) {
   if (missing.length) { fail++; console.log("  missing:", missing.join(", ")); }
   if (unknown.length) console.log("  not in catalog:", unknown.join(", "));
 }
+/* the committed catalog holds no book prose: no description fields, no string longer than a short label (copyright; the text lives in the installed invincible-core packs) */
+const prose = [];
+const walk = (x, p) => { if (typeof x === "string") { if (x.split(/\s+/).length > 8) prose.push(p); } else if (x && typeof x === "object") for (const [k, v] of Object.entries(x)) { if (k === "description") prose.push(`${p}.${k}`); walk(v, `${p}.${k}`); } };
+walk(cat, "catalog");
+if (prose.length) { fail++; console.log("FAIL catalog carries prose:", prose.slice(0, 10).join(", ")); }
 console.log(`gear registered: ${cov.gear.length}`);
 process.exit(fail ? 1 : 0);
