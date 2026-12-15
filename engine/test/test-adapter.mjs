@@ -147,6 +147,9 @@ eq(inferLevel("Flight", "", "").level, "basic", "no level and no text -> basic")
   ok(dd.cr === 6 && dd.timeLimit === 3 && dd.onFail?.kind === "blast", "Doomsday Device CR 6 / 3 rounds");
   const v = actorToCombatant(by(npcs, "Battle tank"), { index, id: "v" });
   ok(v.kind === "vehicle" && v.armor === 1 && v.flags.vehicle.type === "ground", "vehicle armour + type");
+  const dmg = { _id: "van", name: "Van", type: "vehicle", system: { derived: { health: { value: 2, max: 8 } } }, items: [], effects: [] };
+  eq(JSON.stringify(actorToCombatant(dmg, { index, id: "van" }).health), JSON.stringify({ value: 2, max: 8 }), "damaged vehicle keeps its full Durability as max");
+  eq(actorToCombatant(dmg, { index, id: "van", state: "full" }).health.value, 8, "damaged vehicle, full state = full Durability");
   const c = actorToCombatant(by(npcs, "Runaway Train"), { index, id: "c" });
   eq(c.kind, "challenge", "challenge kind");
 }

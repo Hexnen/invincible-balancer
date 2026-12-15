@@ -416,7 +416,9 @@ export function actorToCombatant(actorData, opts = {}) {
     for (const k of ATTRS) attrs[k] = Math.max(0, Math.min(12, Math.round(attrs[k])));
     if (chs.length) rep.notes.push(`enabled attribute effects applied: ${chs.map((c) => `${c.attr} ${c.type} ${c.value}`).join(", ")}`);
   }
-  const baseHealth = special ? num(sys.derived?.health?.value, 0) : Math.ceil((attrs.fighting + attrs.agility + attrs.strength) / 2);
+  // a vehicle stores its Durability in derived.health.max and the damage in value (sheet edits both); a challenge actor is converted by challengeFromActor
+  const baseHealth = kind === "vehicle" ? Math.max(num(sys.derived?.health?.max, 0), num(sys.derived?.health?.value, 0))
+    : special ? num(sys.derived?.health?.value, 0) : Math.ceil((attrs.fighting + attrs.agility + attrs.strength) / 2);
   const baseResolve = special ? 0 : Math.ceil((attrs.reason + attrs.intuition + attrs.presence) / 2);
 
   /* actor-level (non-item) effects: the models know nothing about them */
