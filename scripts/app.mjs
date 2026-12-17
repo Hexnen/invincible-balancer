@@ -7,7 +7,7 @@ import { MODULE_ID, t, tn } from "./lang.mjs";
 import * as Settings from "./settings.mjs";
 import * as Bridge from "./engine-bridge.mjs";
 import { scanScene, scanProblem, fighters, challengesOf } from "./scene-scan.mjs";
-import { normalize, normalizeAdvice, headline, dec } from "./results.mjs";
+import { normalize, normalizeAdvice, headline, dec, effectNote } from "./results.mjs";
 import { makeRelevance } from "./relevance.mjs";
 import { latestOnly, scope } from "./scope.mjs";
 import { reportText } from "./app-report.mjs";
@@ -51,7 +51,7 @@ export class EncounterBalancerApp extends HandlebarsApplicationMixin(Application
   static instance = null;
 
   #scan = null; #status = null; #result = null; #partial = false; #advice = null; #adviceError = null; #stale = false; #heldStale = false;
-  #phase = "idle"; #latest = latestOnly(); #cancelled = false; #error = null; #warnings = []; #chDefs = new Map();
+  #phase = "idle"; #latest = latestOnly(); #cancelled = false; #error = null; #warnings = []; #effectNote = ""; #chDefs = new Map();
   #prog = { pct: 0, text: "" }; #stages = {}; #stageT = {};
   #advT0 = 0; #advLast = null; #adviceState = "idle"; #advicePartial = false; #adviceBudget = 0; #adviceElapsed = 0; #adviceLive = ""; #adviceFound = [];
   #hooks = scope(); #relevance = null; #focusSetting = null; #runsTarget = 0; #sizeNote = ""; #adviceFiltered = 0; #scaleDlg = null; #adviceBase = null; #resultScene = null; #dirty = false; #timer = 0; #settingsOpen = false; #announce = ""; #copyNote = ""; #lastAction = "evaluate"; #focusKey = null; #draft = null;
@@ -220,7 +220,7 @@ export class EncounterBalancerApp extends HandlebarsApplicationMixin(Application
     let fresh = false;   // fresh: a result of THIS evaluation is on screen (an older one must not survive a failure)
     const end = () => { if (!fresh && this.#result && prevStale) this.#stale = true; this.#heldStale = false; return this.#finish(id); };
     clearTimeout(this.#timer);   // a debounced scene change from before this run is covered by its own rescan below
-    this.#cancelled = false; this.#dirty = false; this.#error = null; this.#advice = null; this.#adviceError = null; this.#stale = false; this.#warnings = []; this.#sizeNote = ""; this.#adviceFiltered = 0;
+    this.#cancelled = false; this.#dirty = false; this.#error = null; this.#advice = null; this.#adviceError = null; this.#stale = false; this.#warnings = []; this.#effectNote = ""; this.#sizeNote = ""; this.#adviceFiltered = 0;
     this.#adviceState = "idle"; this.#advicePartial = false; this.#adviceLive = ""; this.#adviceFound = []; this.#announce = ""; this.#copyNote = ""; this.#lastAction = advice === true ? "advise" : "evaluate";
     this.#resetStages();
     this.#phase = "scan"; this.#stage("scan", "active"); this.#setProg(null, t("IB.Progress.scan")); this.#syncControls(); this.#focusStop();
@@ -270,7 +270,7 @@ export class EncounterBalancerApp extends HandlebarsApplicationMixin(Application
             }
           });
           if (!this.#latest.is(id)) { runner.dispose(); return; }
-          if (merged?.runs) { sim = normalize(merged, "sim"); this.#partial = merged.runs < this.#runsTarget; this.#result = sim; this.#resultScene = this.#scan.sceneId ?? null; fresh = true; this.#heldStale = false; this.#addWarnings(merged.warnings); }
+          if (merged?.runs) { sim = normalize(merged, "sim"); this.#partial = merged.runs < this.#runsTarget; this.#result = sim; this.#resultScene = this.#scan.sceneId ?? null; fresh = true; this.#heldStale = false; this.#addWarnings(merged.warnings); this.#effectNote = effectNote(merged); }
         } catch (e) { if (!this.#latest.is(id)) { runner.dispose(); return; } failed = true; this.#noteBridgeError(e, "sim"); if (!fresh) this.#clearResult(); }
         if (!this.#latest.is(id)) { runner.dispose(); return; }
         this.#stage("sim", stop() ? "stopped" : sim ? "done" : failed ? "failed" : "skipped");
@@ -593,7 +593,7 @@ export class EncounterBalancerApp extends HandlebarsApplicationMixin(Application
       adviceLive: this.#adviceLive, partialText: t("IB.Advice.partial"), partialNote: advicePartial ? t("IB.Advice.partialNote", { s: sec(this.#adviceElapsed || this.#adviceBudget), b: sec(this.#adviceBudget) }) : "",
       fight: this.#fightLine(scan), ctl: this.#controls(), copyNote: this.#copyNote,
       stages: STAGES.map((k) => ({ key: k, label: t(`IB.Stage.${k}`), state: this.#stages[k] ?? "pending", active: this.#stages[k] === "active", stateText: this.#stageStateText(k) })),
-      missing: st.missing ?? [], problem: [problem, warn, this.#sizeNote].filter(Boolean).join(" "), error: this.#error, announce: this.#announce, counts,
+      missing: st.missing ?? [], effectNote: this.#effectNote, problem: [problem, warn, this.#effectNote, this.#sizeNote].filter(Boolean).join(" "), error: this.#error, announce: this.#announce, counts,
       progress: { has: this.#prog.pct != null, pct: this.#prog.pct ?? 0, text: this.#prog.text || t("IB.Progress.idle") },
       scene: {
         name: scan.sceneName,

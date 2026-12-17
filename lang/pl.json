@@ -68,6 +68,7 @@
   "IB.Missing.Title": "Brakuje elementów silnika",
   "IB.Missing.Lead": "Balanser potrzebuje tych plików lub funkcji silnika, które nie są jeszcze dostępne. Reszta działa dalej.",
   "IB.Warn.tokens": "Nie udało się przekonwertować żetonów ({n}), pominięto: {list}.",
+  "IB.Warn.effects": "Efekt nie zadziałał w {n} z {runs} symulacji i te liczby są policzone bez niego: {list}.",
   "IB.Error.scan": "Odczyt sceny się nie powiódł: {msg}",
   "IB.Error.evaluate": "Ocena się nie powiodła: {msg}",
   "IB.Error.noCombatants": "Żadnego żetonu nie udało się przekonwertować na uczestnika walki, więc nic nie oceniono.",

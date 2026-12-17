@@ -68,6 +68,7 @@
   "IB.Missing.Title": "Engine pieces are missing",
   "IB.Missing.Lead": "The balancer needs these engine files or functions, which are not available yet. Everything else keeps working.",
   "IB.Warn.tokens": "{n} token(s) could not be converted and were left out: {list}.",
+  "IB.Warn.effects": "An effect failed in {n} of {runs} simulated fights and was left out of those numbers: {list}.",
   "IB.Error.scan": "Reading the scene failed: {msg}",
   "IB.Error.evaluate": "Evaluation failed: {msg}",
   "IB.Error.noCombatants": "No token could be converted into a combatant, so nothing was rated.",

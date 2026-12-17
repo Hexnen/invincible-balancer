@@ -24,6 +24,7 @@ export async function reportText(app) {
     for (const ch of c.challenges) L.push(`- ${ch.name}: ${t("IB.Challenges.cr")} ${ch.cr}, ${t("IB.Challenges.time")} ${ch.time}${ch.badges.length ? ` | ${ch.badges.map((b) => b.text).join(", ")}` : ""}${ch.odds ? ` | ${t("IB.Challenges.odds")} ${ch.odds}` : ""}`);
   }
   if (c.outcomes.length) L.push(c.outcomes.map((o) => `${o.label} ${o.pct}%`).join(", "));
+  if (c.effectNote) L.push(c.effectNote);
   L.push("", t("IB.Advice.Title"));
   if (c.advice.length) {
     c.advice.forEach((a, i) => L.push(`${i + 1}. ${a.text}${a.reason ? ` (${a.reason})` : ""}${a.winAfterText ? ` - ${a.winAfterText}` : ""}`));

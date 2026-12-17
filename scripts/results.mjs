@@ -13,6 +13,7 @@ const mergeObj = (a, wa, b, wb) => {
   for (const k of new Set([...Object.keys(a ?? {}), ...Object.keys(b ?? {})])) out[k] = wavg(n0(a?.[k]), wa, n0(b?.[k]), wb);
   return out;
 };
+const sumObj = (a, b) => { const out = { ...(a ?? {}) }; for (const [k, v] of Object.entries(b ?? {})) out[k] = n0(out[k]) + n0(v); return out; };
 export function mergeSims(a, b) {
   if (!a) return b;
   if (!b) return a;
@@ -33,7 +34,8 @@ export function mergeSims(a, b) {
     rounds: { mean, sd: Math.sqrt(Math.max(0, wavg(m2(a), wa, m2(b), wb) - mean * mean)), hist },
     healthLost: mergeObj(a.healthLost, wa, b.healthLost, wb), healthLeft: mergeObj(a.healthLeft, wa, b.healthLeft, wb),
     deaths: mergeObj(a.deaths, wa, b.deaths, wb), survivors: mergeObj(a.survivors, wa, b.survivors, wb),
-    byId, outcomes: mergeObj(a.outcomes, wa, b.outcomes, wb), missing: [...new Set([...(a.missing ?? []), ...(b.missing ?? [])])]
+    byId, outcomes: mergeObj(a.outcomes, wa, b.outcomes, wb), missing: [...new Set([...(a.missing ?? []), ...(b.missing ?? [])])],
+    errors: sumObj(a.errors, b.errors), errorRuns: n0(a.errorRuns) + n0(b.errorRuns)
   };
 }
 
@@ -101,6 +103,13 @@ export function normalize(raw, source = "sim") {
     healthLost: { friendly: n0(pick(hl, ["friendly", "f"])), enemy: n0(pick(hl, ["enemy", "e"])) },
     tokens, outcomes: raw.outcomes && typeof raw.outcomes === "object" ? raw.outcomes : {}, challenges, missing: Array.isArray(raw.missing) ? raw.missing : []
   };
+}
+
+/* the line for effect models that threw during the Monte Carlo (the engine goes on without the effect, so the numbers must not look complete); "" without errors */
+export function effectNote(raw) {
+  const names = Object.keys(raw?.errors ?? {});
+  if (!names.length) return "";
+  return t("IB.Warn.effects", { n: n0(raw.errorRuns), runs: n0(raw.runs), list: names.slice(0, 3).join("; ") });
 }
 
 /* ---------- labels ---------- */

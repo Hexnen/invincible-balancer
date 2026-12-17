@@ -10,7 +10,7 @@ import { join } from "node:path";
 
 const here = fileURLToPath(new URL(".", import.meta.url)), root = join(here, "..", "..");
 const SHORT = [
-  "test-adapter", "test-advisor", "test-combat", "test-core-fixes", "test-crits", "test-dice", "test-gaps", "test-initiative", "test-integration",
+  "test-adapter", "test-advisor", "test-combat", "test-core-fixes", "test-crits", "test-dice", "test-effect-errors", "test-gaps", "test-initiative", "test-integration",
   "test-model", "test-sim", "test-tactics", "test-tactics-tuning", "test-targeting", "test-zones",
   "effects/test-attack-defense", "effects/test-control", "effects/test-fixes", "effects/test-modification-movement-sensory", "effects/test-talents-drawbacks-gear",
   "scripts/test-app", "scripts/test-scan", "scripts/test-worker-adapter",
