@@ -429,6 +429,12 @@ t("Mimicry: copies a power at basic level, running through the borrowed model", 
   eq(h.flags.mimic[0].level, "basic"); const b = w.offers(h, "Mimicry").find((x) => x.id === "mimic:blast"); eq(b.damage, 3);
   const w2 = world([h, e]); h.flags.mimic = []; const o2 = w2.find(h, "Mimicry", "mimicry:copy", "major"); w2.run(o2, h, e); eq(h.flags.mimic[0].level, "major");
 });
+t("Mimicry without Multiple Mimicry holds one copy: a new attribute replaces the old one, and is not traded back and forth", () => {
+  const h = hero(), e = foe("A", { attrs: { fighting: 6, agility: 6, strength: 6 } }), w = world([h, e]);
+  for (let k = 0; k < 4; k++) { const o = w.offers(h, "Mimicry").find((x) => x.id === "mimicry:copy"); if (o) w.run(o, h, e); }
+  eq([h.attrs.fighting, h.attrs.agility, h.attrs.strength].filter((v) => v === 6).length, 1);
+  yes(!w.offers(h, "Mimicry").some((x) => x.id === "mimicry:copy"), "no equal swap is offered");
+});
 t("Multiple Mimicry: three copies at once instead of one", () => {
   const h = hero(), e = foe("A", { attrs: { fighting: 9, agility: 9, strength: 9 } }), w = world([h, e]); let k = 0;
   for (let i = 0; i < 3; i++) { const o = w.find(h, "Mimicry", "mimicry:copy", "basic", ["Multiple Mimicry"]); if (o) { w.run(o, h, e); k++; } }

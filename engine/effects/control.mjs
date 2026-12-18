@@ -959,12 +959,17 @@ function register(reg0) {
       const api = apiOf(ctx, state), cap = T(TBL.mimicAttr, ctx), pcap = lvIdx(ctx.level), slots = hasB(ctx, "Multiple Mimicry") ? 3 : 1, leech = hasB(ctx, "Power Leech");
       const out = [challengeOffer(c, ctx, "Mimicry", "copy a target's ability to match a challenge")];
       const list = c.flags?.mimic ?? [];
+      const W = { fighting: 0.8, agility: 0.8, strength: 0.8, presence: 0.35, intuition: 0.2, reason: 0.15 };
+      /* copies held, oldest first; with all slots taken a new one replaces the oldest, so its worth is the gain minus what is lost */
+      const held = c.flags?.mimicOrder ?? [];
+      const oldest = held.length >= slots ? held[0] : null;
+      const lost = !oldest ? 0 : oldest.attr ? ((c.attrs[oldest.attr] ?? 0) - (c.flags.mimicAttr?.[oldest.attr] ?? 0)) * W[oldest.attr] : spellValue(getModel("power", oldest.power), c, state, list.find((r) => r.name === oldest.power), api);
       const mkRec = (p) => ({ name: p.name, level: LV[Math.min(lvIdx(p.level), pcap)], boosts: [...(p.boosts ?? [])], limits: [...(p.limits ?? [])] });
       const cands = [];
       for (const t of api.enemiesOf(c).filter((e) => live(e) && e.zone === c.zone)) {
-        for (const p of t.powers ?? []) { if (["Mimicry", "Sorcery"].includes(p.name)) continue; const m = getModel("power", p.name); if (!m?.offers) continue; const rec = mkRec(p); cands.push({ t, rec, kind: "power", value: spellValue(m, c, state, rec, api) }); }
+        for (const p of t.powers ?? []) { if (["Mimicry", "Sorcery"].includes(p.name)) continue; const m = getModel("power", p.name); if (!m?.offers) continue; const rec = mkRec(p); if (list.some((r) => r.name === rec.name && lvIdx(r.level) >= lvIdx(rec.level))) continue; cands.push({ t, rec, kind: "power", value: spellValue(m, c, state, rec, api) - lost }); }
         /* [suspicion 9] any of the six attributes can be copied; the AI values the three physical ones most (a mental score only helps resist rolls and banter) */
-        for (const [a, w] of [["fighting", 0.8], ["agility", 0.8], ["strength", 0.8], ["presence", 0.35], ["intuition", 0.2], ["reason", 0.15]]) { const to = Math.min(t.attrs[a] ?? 0, cap), gain = to - (c.attrs[a] ?? 0); if (gain > 0) cands.push({ t, attr: a, to, kind: "attr", value: gain * w }); }
+        for (const [a, w] of Object.entries(W)) { const to = Math.min(t.attrs[a] ?? 0, cap), gain = to - (c.attrs[a] ?? 0); if (gain > 0) cands.push({ t, attr: a, to, kind: "attr", value: gain * w - (held.some((h) => h.attr === a) ? 0 : lost) }); }
       }
       cands.sort((a, b) => b.value - a.value);
       const best = cands[0];
@@ -972,13 +977,22 @@ function register(reg0) {
         id: "mimicry:copy", label: `Mimicry: copy ${best.kind === "power" ? best.rec.name : best.attr}${leech ? " (Power Leech)" : ""}`, cost: "full", kind: "buff", attr: leech ? "fighting" : "presence", power: "Mimicry", targets: "enemy", range: [0, 0],
         score: () => best.value,
         run(s, cc, t, a) {
-          const pick = cands.find((x) => x.t === t) ?? best, tgt = pick.t;
+          const pick = cands.find((x) => x.t === t && x.value > 0) ?? best, tgt = pick.t;
           if (leech) {
             if (typeof a.attack === "function") { if (!touchCore(a, cc, tgt)) return { ok: false, reason: "touch failed" }; }
             else { const r = a.roll(cc, cc.attrs.fighting ?? 0, { kind: "attack", attr: "fighting", push: "auto", target: tgt }), d = defendRoll(a, tgt, "block");
               if ((r.sixes ?? 0) - d < 1) return { ok: false, reason: "touch failed" }; }
           }
-          cc.flags.mimic ??= []; while (cc.flags.mimic.length >= slots) cc.flags.mimic.shift();
+          cc.flags.mimic ??= []; cc.flags.mimicOrder ??= [];
+          const key = pick.kind === "power" ? { power: pick.rec.name } : { attr: pick.attr };
+          const same = cc.flags.mimicOrder.findIndex((h) => h.power === key.power && h.attr === key.attr);
+          if (same >= 0) { cc.flags.mimicOrder.splice(same, 1); cc.flags.mimic = cc.flags.mimic.filter((r) => r.name !== key.power); }
+          while (cc.flags.mimicOrder.length >= slots) {                 // one slot per copy, attribute or power
+            const old = cc.flags.mimicOrder.shift();
+            if (old.attr) { cc.attrs[old.attr] = cc.flags.mimicAttr[old.attr]; delete cc.flags.mimicAttr[old.attr]; }
+            else cc.flags.mimic = cc.flags.mimic.filter((r) => r.name !== old.power);
+          }
+          cc.flags.mimicOrder.push(key);
           if (pick.kind === "power") {
             cc.flags.mimic.push({ ...pick.rec, snap: snapshot(cc) });
             const m = getModel("power", pick.rec.name); m?.prepare?.(cc, innerCtx({ api: a }, pick.rec));
@@ -997,7 +1011,7 @@ function register(reg0) {
     onBroken(c) {
       if (!c.flags) return;
       for (const [k, v] of Object.entries(c.flags.mimicAttr ?? {})) c.attrs[k] = v;
-      c.flags.mimicAttr = {}; c.flags.mimic = [];
+      c.flags.mimicAttr = {}; c.flags.mimic = []; c.flags.mimicOrder = [];
     },
   };
   // Mimicry forwards hooks of its copied power (first record wins for single-value hooks)
