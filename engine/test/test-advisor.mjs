@@ -1,11 +1,13 @@
 // run: node engine/test/test-advisor.mjs   (advisor lands in the band when confirmed by an independent simulation; report object is plain JSON)
 import { ok, eq, near, done } from "./testkit.mjs";
-import { advise, describe, BANDS, applyDescriptors, enumerateEdits, simWin, simWinBatched, prepare, Acc } from "../advisor.mjs";
+import { advise, describe, BANDS, applyDescriptors, applyEdit, enumerateEdits, simWin, simWinBatched, prepare, Acc } from "../advisor.mjs";
 import { buildReport, makeReport } from "../report.mjs";
 import { rateEncounter } from "../model.mjs";
 import { simulate } from "../sim.mjs";
 import { makeMap } from "../zones.mjs";
 import { registerAll } from "../effects/index.mjs";
+import { createState } from "../combat.mjs";
+import { ensureAdapterModel, ADAPTER_GEAR } from "../adapter.mjs";
 registerAll();
 const same = (a, b, m) => ok(a === b, m);
 
@@ -407,5 +409,13 @@ const bigEnc = (n) => { const c = []; for (let i = 0; i < n; i++) c.push(mk("H" 
   const r = advise({ input: easy(), band: [0.02, 0.98], budgetMs: 3000, seed: 5 });
   const s = r.baseline.sim + r.baseline.draw / 2;
   ok(r.baseline.inBand === (s >= r.band[0] && s <= r.band[1]), `baseline.inBand follows win + draw/2 (${s.toFixed(3)})`);
+}
+{ // BH9B: fighters from the scene scan carry their current Health in stats.adapterTarget (applied by the adapter's prepare): the health edit and a fresh copy must reach it
+  ensureAdapterModel();
+  const hurt = () => ({ ...mk("e", "enemy", "z0", {}, 9, 6, { kind: "npc" }), gear: [{ name: ADAPTER_GEAR, kind: "tool" }], stats: { adapterTarget: { health: 2, resolve: 1 } } });
+  const run = (edit) => { const i = prepare({ map: line(), combatants: [mk("h", "friendly", "z0", {}, 6, 6), hurt()] }); applyEdit(i, edit); return createState({ map: i.map, combatants: i.combatants, seed: 1, options: { log: false } }).combatants; };
+  same(run({ type: "health", id: "e", by: 3 }).find((c) => c.id === "e").health.value, 5, "health +3 raises a wounded fighter's current Health");
+  const copy = run({ type: "addFighter", id: "e", by: 1 }).find((c) => c.id === "e+");
+  ok(copy.health.value === copy.health.max && copy.resolve.value === copy.resolve.max, "a copy of a wounded fighter is fresh");
 }
 done("test-advisor");

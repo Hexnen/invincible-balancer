@@ -62,6 +62,7 @@ function addOne(inp, e) {
   // a new fighter is fresh: none of the live state of the one it copies (spent actions, conditions, injuries, flags of the round in progress)
   delete k.startTurn; delete k.live; k.statuses = []; k.crits = []; k.broken = false; k.stressedOut = false; k.dead = false;
   if (k.resolve) k.resolve.value = k.resolve.max ?? k.resolve.value;
+  if (k.stats?.adapterTarget) k.stats.adapterTarget = { health: "full", resolve: "full" };      // the adapter's scanned current values are applied in prepare: a fresh copy is full
   if (k.flags) { const { sceneActions, ko, fled, dying, unaware, ...keep } = k.flags; k.flags = keep; }
   inp.combatants.push(k);
 }
@@ -71,7 +72,7 @@ const APPLY = {
   removeFighter(inp, e) { inp.combatants = inp.combatants.filter((x) => x.id !== e.id); },
   attr(inp, e) { find(inp, e.id).attrs[e.attr] += e.by; },
   armor(inp, e) { const c = find(inp, e.id); c.armor = (c.armor ?? 0) + e.by; },
-  health(inp, e) { const x = find(inp, e.id); x.health.max = Math.max(1, (x.health.max ?? x.health.value) + e.by); x.health.value = Math.max(1, x.health.value + e.by); },
+  health(inp, e) { const x = find(inp, e.id); x.health.max = Math.max(1, (x.health.max ?? x.health.value) + e.by); x.health.value = Math.max(1, x.health.value + e.by); const t = x.stats?.adapterTarget; if (typeof t?.health === "number") t.health = Math.max(1, t.health + e.by); },
   power(inp, e) { const x = find(inp, e.id).powers.find((q) => q.name === e.power); x.level = LEVELS[Math.max(0, Math.min(LEVELS.length - 1, LEVELS.indexOf(x.level ?? "basic") + e.by))]; },
   timeLimit(inp, e) { const c = chOf(inp, e.challenge); c.timeLimit += e.by; if (c.timeLeft != null) c.timeLeft += e.by; },
   cr(inp, e) { const c = chOf(inp, e.challenge); c.cr = (c.cr ?? 0) + e.by; if (c.maxCr != null) c.maxCr += e.by; },
