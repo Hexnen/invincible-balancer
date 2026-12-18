@@ -157,7 +157,7 @@ function profileOf(state, c, i, P) {
     i, c, id: c.id, name: c.name, side: c.side, kind, zone: c.zone, alt: c.alt, hp: Math.max(0, c.health.value) * (kind === "hero" || major ? P.heroHp : kind === "minions" ? 1 : P.npcHp) + (kind === "minions" ? 0 : (P.resolveHp * Math.max(0, resv))),
     hp0: Math.max(1, c.health.value), armor, pushBase, canFlee, res: Math.max(0, resv), presence: Math.max(1, c.attrs.presence - critPenalty(c, "presence")), speed: Math.max(1, c.speed ?? 1), pushW, attacks: [], utils: [], obj: [], minions: kind === "minions",
     attrs: c.attrs, pen: Object.fromEntries(ATTR_LIST.map((a) => [a, critPenalty(c, a)])),
-    out: c.broken || c.dead || c.health.value <= 0 && kind !== "minions",
+    out: kind === "vehicle" || c.broken || c.dead || c.health.value <= 0 && kind !== "minions",   // vehicles never keep a side in the fight (as in combat.mjs sideLive)
     mv: 1, threat: 0, offense: 0, res0: Math.max(1, c.resolve?.max ?? resv), huge: !!c.huge,
   };
   if (p.minions) { p.hp = c.minions?.count ?? c.health.value; p.hp0 = Math.max(1, p.hp); }

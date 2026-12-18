@@ -34,7 +34,7 @@ export function simulate({ build, runs = 1000, seed = 1, policy = null, options 
     const input = san.input;
     const g0 = modelErrors().length;
     const state = createState({ ...input, seed: mix(seed, i), options: { log: false, ...(input.options ?? {}), ...(options ?? {}) }, policy: policy ?? input.policy });
-    const alive0 = new Set(state.combatants.filter((c) => c.side === "friendly" && !c.dead && !c.broken && !c.flags?.ko && !c.flags?.fled).map((c) => c.id));
+    const alive0 = new Set(state.combatants.filter((c) => c.side === "friendly" && c.kind !== "vehicle" && !c.dead && !c.broken && !c.flags?.ko && !c.flags?.fled).map((c) => c.id));
     const res = runFight(state);
     // errors of the model hooks: the core's per-fight list (state.errors / result.errors) when it has one, else the global log's growth during this fight
     const own = Array.isArray(state.errors) && state.errors.length ? state.errors : Array.isArray(res?.errors) && res.errors.length ? res.errors : null;

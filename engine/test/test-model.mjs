@@ -317,4 +317,14 @@ ok(labelOf(0.05).level === "even" && labelOf(-0.7).favors === "enemy" && labelOf
   ok(Math.abs(ev.total.bias) < 0.08 && ra.agree > 0.85, `tempo set: bias ${(ev.total.bias * 100).toFixed(1)}pp, ranking agreement ${(ra.agree * 100).toFixed(0)}% over ${ra.pairs} pairs`);
 }
 
+// ---- a vehicle token (no crew in the model) does not keep a side in the fight
+{
+  const car = (side) => ({ ...fighter(side, { fighting: 0, agility: 0, strength: 0 }, { kind: "vehicle", id: "car-" + side, hp: 12, armor: 6 }) });
+  const base = () => enc([fighter("friendly", { fighting: 5, strength: 6 })], [fighter("enemy", {}, { kind: "npc", hp: 6 })]);
+  const plain = rateEncounter(base()), withCar = base();
+  withCar.combatants.push(car("enemy"));
+  near(rateEncounter(withCar).pWin, plain.pWin, 0.02, "crewless enemy vehicle does not change pWin");
+  eq(rateEncounter(enc([car("friendly")], [fighter("enemy")])).pWin, 0, "a side with only a vehicle cannot win");
+}
+
 done("test-model");
