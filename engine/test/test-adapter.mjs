@@ -527,4 +527,16 @@ const ms = (f) => { const t = performance.now(); f(); return performance.now() -
   ok(st.byId.get("x").powers[0].destination === "C", "the destination survives createState");
 }
 
+/* ============ BH9B: empty system.level -> the automation names, like the system's sheet (InvinciblePower.setPowerLevel) ============ */
+{
+  const lv = (names, level = "") => {
+    const automations = Object.fromEntries(names.map((n, i) => [`a${i}`, { name: n.replace(/^!/, ""), type: "usePower", showAsSelection: !n.startsWith("!") }]));
+    return conv(blank({ items: [item("power", "Flight", { system: { level, automations } })] })).powers[0].level;
+  };
+  eq(lv(["Major Flight - 4 zones", "Major Flight - 8 zones"]), "major", "level from the automation names");
+  eq(lv(["basic Flight", "Massive Flight", "!Monstrous Flight"]), "massive", "highest selectable one wins, unselectable ones do not count");
+  eq(lv(["Flight - Basic", "Flight - Major", "Flight - Massive", "Flight - Monstrous"]), "basic", "the all-levels template stays basic");
+  eq(lv(["Major Flight"], "massive"), "massive", "explicit level still wins");
+}
+
 done("adapter");

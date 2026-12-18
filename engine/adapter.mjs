@@ -9,7 +9,7 @@
      (gear models run after powers/talents/drawbacks): value = min(target, final max), or the final max for "full". Without it the talents'
      `stat()` helper would turn every bar above the base max into a full bar (an injured Omni-Man 18/21 would come out 21/21).
    - Level of a power: system.level; when empty it is inferred from the item text (Blast/Distress "Damage N", Protection/Barrier/Defiance "Armor N",
-     Strike "+N", Signature Item "+N dice"), else "basic" (the pack leaves the level empty for basic powers).
+     Strike "+N", Signature Item "+N dice"), else "basic"; before the text: the automation names, as the system reads them (the pack leaves the level empty for basic powers).
    - Minions: the BOOK rule (1 Health per member, count = current Health, attack bonus through helping) is the default; `minionRule: "system"`
      caps the group at the system's forced Health 10 and sets flags.systemMinionBonus (the engine does not read it yet). */
 import { WEAPONS, ARMORS, TOOLS, INERT_GEAR } from "./effects/talents-drawbacks-gear.mjs";
@@ -166,13 +166,27 @@ function levelFromChanges(name, changes) {
   return null;
 }
 
-/* -> { level, inferred, unknown? }: explicit level word first; then the effect changes (Strike / Extra Limb(s) / Size Alteration) and the text; an explicit but unreadable level
+/* the system's own rule for an empty level (InvinciblePower.setPowerLevel): the highest level word in the names of the selectable automations.
+   A list reaching from basic to monstrous is the pack's generic template (all four to choose from) and says nothing about this actor. */
+function levelFromAutomations(automations) {
+  const found = new Set();
+  for (const a of Object.values(isObj(automations) ? automations : {})) {
+    if (!isObj(a) || !a.showAsSelection) continue;
+    const n = norm(a.name);
+    for (const l of LEVELS) if (n.includes(l)) found.add(l);
+  }
+  if (found.has("basic") && found.has("monstrous")) return null;
+  const top = [...LEVELS].reverse().find((l) => found.has(l));
+  return top && top !== "basic" ? top : null;
+}
+
+/* -> { level, inferred, unknown? }: explicit level word first; then the effect changes (Strike / Extra Limb(s) / Size Alteration), the automation names and the text; an explicit but unreadable level
    is guessed (unknown = the raw text) when nothing else says, always reported */
-export function inferLevel(name, desc, explicit, changes = null) {
+export function inferLevel(name, desc, explicit, changes = null, automations = null) {
   const e = norm(explicit);
   if (LEVELS.includes(e)) return { level: e, inferred: false };
   const bad = e && !LEVELS.includes(e) ? String(explicit) : null;
-  const fc = levelFromChanges(name, changes);
+  const fc = levelFromChanges(name, changes) ?? levelFromAutomations(automations);
   if (fc) return { level: fc, inferred: true, ...(bad ? { unknown: bad } : {}) };
   const r = inferFromText(name, desc);
   if (r.inferred) return bad ? { ...r, unknown: bad } : r;
@@ -481,7 +495,7 @@ export function actorToCombatant(actorData, opts = {}) {
     const name = r?.name ?? p.name;
     if (skip("power", name)) continue;
     const sysLevel = p.system?.level, explicit = LEVELS.includes(norm(sysLevel)) ? sysLevel : (r?.level ?? sysLevel);
-    const lv = inferLevel(name, p.system?.description, explicit === null || explicit === undefined || explicit === false ? "" : explicit, allChanges(p));
+    const lv = inferLevel(name, p.system?.description, explicit === null || explicit === undefined || explicit === false ? "" : explicit, allChanges(p), p.system?.automations);
     if (lv.inferred) rep.inferredLevels.push(`${name} -> ${lv.level}`);
     if (lv.unknown !== undefined) warn(`power "${p.name}": unknown power level ${JSON.stringify(lv.unknown)}, read as ${lv.level}${lv.guessed ? " (closest level word)" : ""}`);
     const power = { name, level: lv.level, boosts: [], limits: [] };
